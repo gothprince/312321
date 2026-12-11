@@ -1,0 +1,77 @@
+/* Верста — визуальные токены */
+:root {
+  --ink: #17251f;
+  --ink-soft: #35473f;
+  --muted: #5c6b63;
+  --faint: #5f6d65;
+  --paper: #f3efe4;
+  --paper-deep: #e9e2d1;
+  --surface: #fffcf5;
+  --surface-2: #f8f3e8;
+  --surface-3: #efe8d8;
+  --line: #ddd2bc;
+  --line-strong: #c3b69c;
+  --primary: #1f5c4a;
+  --primary-2: #174639;
+  --primary-3: #0f3329;
+  --primary-soft: #dcebe4;
+  --accent: #e8b44a;
+  --accent-2: #c89227;
+  --accent-soft: #f8eac7;
+  --danger: #a93b2e;
+  --danger-soft: #f7e0db;
+  --danger-line: #e7b9b1;
+  --success: #2c6e49;
+  --success-soft: #ddede3;
+  --info: #2d5c8a;
+  --info-soft: #e0eaf4;
+  --focus: #2d5c8a;
+
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: clamp(1.55rem, 1.25rem + 1.1vw, 2.05rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-hero: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 0 var(--line);
+  --shadow-md: 0 1px 0 var(--line), 0 16px 32px -28px rgba(23, 37, 31, 0.55);
+  --shadow-lg: 0 24px 60px -32px rgba(23, 37, 31, 0.55);
+  --shadow-pop: 0 30px 80px -30px rgba(15, 35, 28, 0.45);
+
+  --ease: cubic-bezier(0.22, 0.7, 0.24, 1);
+  --dur: 180ms;
+  --dur-slow: 320ms;
+
+  --sidebar-w: 258px;
+  --topbar-h: 68px;
+  --content-w: 1120px;
+  --z-modal: 80;
+  --z-toast: 90;
+  --z-topbar: 40;
+  --z-tabbar: 45;
+}

@@ -1,0 +1,17 @@
+# Browser verification artifacts
+.multitool/
+
+# Dependencies (the project has none)
+node_modules/
+
+# Python cache from local tools
+__pycache__/
+*.pyc
+
+# Logs and OS files
+*.log
+Thumbs.db
+.DS_Store
+
+# Generated distribution archive (kept on disk, not in history)
+versta-english-platform.zip

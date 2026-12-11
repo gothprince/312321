@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "answer.a1-01-e01",
+    "text": "I am from Russia.",
+    "file": "answer-a1-01-e01.wav"
+  },
+  {
+    "id": "answer.a1-01-e02",
+    "text": "My sister is a student.",
+    "file": "answer-a1-01-e02.wav"
+  },
+  {
+    "id": "answer.a1-01-e03",
+    "text": "We are ready.",
+    "file": "answer-a1-01-e03.wav"
+  },
+  {
+    "id": "answer.a1-01-e04",
+    "text": "It is cold today.",
+    "file": "answer-a1-01-e04.wav"
+  },
+  {
+    "id": "answer.a1-01-e05",
+    "text": "I am a teacher.",
+    "file": "answer-a1-01-e05.wav"
+  },
+  {
+    "id": "answer.a1-01-e06",
+    "text": "She is not from London.",
+    "file": "answer-a1-01-e06.wav"
+  },
+  {
+    "id": "answer.a1-01-e07",
+    "text": "You are my friend.",
+    "file": "answer-a1-01-e07.wav"
+  },
+  {
+    "id": "answer.a1-01-e08",
+    "text": "He is my brother.",
+    "file": "answer-a1-01-e08.wav"
+  },
+  {
+    "id": "answer.a1-01-e09",
+    "text": "She is at home.",
+    "file": "answer-a1-01-e09.wav"
+  },
+  {
+    "id": "answer.a1-01-e10",
+    "text": "Are they your parents?",
+    "file": "answer-a1-01-e10.wav"
+  },
+  {
+    "id": "answer.a1-02-e01",
+    "text": "This is an apple.",
+    "file": "answer-a1-02-e01.wav"
+  },
+  {
+    "id": "answer.a1-02-e02",
+    "text": "Two boxes are on the table.",
+    "file": "answer-a1-02-e02.wav"
+  },
+  {
+    "id": "answer.a1-02-e03",
+    "text": "One city, two cities.",
+    "file": "answer-a1-02-e03.wav"
+  },
+  {
+    "id": "answer.a1-02-e04",
+    "text": "One child, two children.",
+    "file": "answer-a1-02-e04.wav"
+  },
+  {
+    "id": "answer.a1-02-e05",
+    "text": "These are my books.",
+    "file": "answer-a1-02-e05.wav"
+  },
+  {
+    "id": "answer.a1-02-e06",
+    "text": "This is an apple.",
+    "file": "answer-a1-02-e06.wav"
+  },
+  {
+    "id": "answer.a1-02-e07",
+    "text": "These are my friends.",
+    "file": "answer-a1-02-e07.wav"
+  },
+  {
+    "id": "answer.a1-02-e08",
+    "text": "I see two children.",
+    "file": "answer-a1-02-e08.wav"
+  },
+  {
+    "id": "answer.a1-02-e09",
+    "text": "These are my keys.",
+    "file": "answer-a1-02-e09.wav"
+  },
+  {
+    "id": "answer.a1-02-e10",
+    "text": "There is an orange on the table.",
+    "file": "answer-a1-02-e10.wav"
+  },
+  {
+    "id": "answer.a1-03-e01",
+    "text": "She drinks coffee every morning.",
+    "file": "answer-a1-03-e01.wav"
+  },
+  {
+    "id": "answer.a1-03-e02",
+    "text": "They live in a small town.",
+    "file": "answer-a1-03-e02.wav"
+  },
+  {
+    "id": "answer.a1-03-e03",
+    "text": "He watches TV in the evening.",
+    "file": "answer-a1-03-e03.wav"
+  },
+  {
+    "id": "answer.a1-03-e04",
+    "text": "My brother studies English.",
+    "file": "answer-a1-03-e04.wav"
+  },
+  {
+    "id": "answer.a1-03-e05",
+    "text": "I work in an office.",
+    "file": "answer-a1-03-e05.wav"
+  },
+  {
+    "id": "answer.a1-03-e06",
+    "text": "She lives in Moscow.",
+    "file": "answer-a1-03-e06.wav"
+  },
+  {
+    "id": "answer.a1-03-e07",
+    "text": "He plays football on Sundays.",
+    "file": "answer-a1-03-e07.wav"
+  },
+  {
+    "id": "answer.a1-03-e08",
+    "text": "She goes to school every day.",
+    "file": "answer-a1-03-e08.wav"
+  },
+  {
+    "id": "answer.a1-03-e09",
+    "text": "I get up at seven.",
+    "file": "answer-a1-03-e09.wav"
+  },
+  {
+    "id": "answer.a1-03-e10",
+    "text": "Water boils at 100 degrees.",
+    "file": "answer-a1-03-e10.wav"
+  },
+  {
+    "id": "answer.a1-04-e01",
+    "text": "Do you like tea?",
+    "file": "answer-a1-04-e01.wav"
+  },
+  {
+    "id": "answer.a1-04-e02",
+    "text": "Where does she live?",
+    "file": "answer-a1-04-e02.wav"
+  },
+  {
+    "id": "answer.a1-04-e03",
+    "text": "He does not speak French.",
+    "file": "answer-a1-04-e03.wav"
+  },
+  {
+    "id": "answer.a1-04-e04",
+    "text": "Do they work here?",
+    "file": "answer-a1-04-e04.wav"
+  },
+  {
+    "id": "answer.a1-04-e05",
+    "text": "Do you speak English?",
+    "file": "answer-a1-04-e05.wav"
+  },
+  {
+    "id": "answer.a1-04-e06",
+    "text": "He does not work on Saturday.",
+    "file": "answer-a1-04-e06.wav"
+  },
+  {
+    "id": "answer.a1-04-e07",
+    "text": "What do you do on weekends?",
+    "file": "answer-a1-04-e07.wav"
+  },
+  {
+    "id": "answer.a1-04-e08",
+    "text": "Does she like music?",
+    "file": "answer-a1-04-e08.wav"
+  },
+  {
+    "id": "answer.a1-04-e09",
+    "text": "Do you live near here?",
+    "file": "answer-a1-04-e09.wav"
+  },
+  {
+    "id": "answer.a1-04-e10",
+    "text": "Do your parents speak English?",
+    "file": "answer-a1-04-e10.wav"
+  },
+  {
+    "id": "answer.a1-05-e01",
+    "text": "There is a book on the table.",
+    "file": "answer-a1-05-e01.wav"
+  },
+  {
+    "id": "answer.a1-05-e02",
+    "text": "There are two chairs in the kitchen.",
+    "file": "answer-a1-05-e02.wav"
+  },
+  {
+    "id": "answer.a1-05-e03",
+    "text": "There is not any milk in the fridge.",
+    "file": "answer-a1-05-e03.wav"
+  },
+  {
+    "id": "answer.a1-05-e04",
+    "text": "The cat is on the sofa.",
+    "file": "answer-a1-05-e04.wav"
+  },
+  {
+    "id": "answer.a1-05-e05",
+    "text": "There are two cups on the table.",
+    "file": "answer-a1-05-e05.wav"
+  },
+  {
+    "id": "answer.a1-05-e06",
+    "text": "There is no window in the room.",
+    "file": "answer-a1-05-e06.wav"
+  },
+  {
+    "id": "answer.a1-05-e07",
+    "text": "There is a lamp between the windows.",
+    "file": "answer-a1-05-e07.wav"
+  },
+  {
+    "id": "answer.a1-05-e08",
+    "text": "There is a cat under the table.",
+    "file": "answer-a1-05-e08.wav"
+  },
+  {
+    "id": "answer.a1-05-e09",
+    "text": "The keys are in the drawer.",
+    "file": "answer-a1-05-e09.wav"
+  },
+  {
+    "id": "answer.a1-05-e10",
+    "text": "There are some apples in the bowl.",
+    "file": "answer-a1-05-e10.wav"
+  },
+  {
+    "id": "answer.a1-06-e01",
+    "text": "She can swim very well.",
+    "file": "answer-a1-06-e01.wav"
+  },
+  {
+    "id": "answer.a1-06-e02",
+    "text": "I can't drive a car.",
+    "file": "answer-a1-06-e02.wav"
+  },
+  {
+    "id": "answer.a1-06-e03",
+    "text": "Can you help me, please?",
+    "file": "answer-a1-06-e03.wav"
+  },
+  {
+    "id": "answer.a1-06-e04",
+    "text": "He can cook pasta.",
+    "file": "answer-a1-06-e04.wav"
+  },
+  {
+    "id": "answer.a1-06-e05",
+    "text": "I can't play the guitar.",
+    "file": "answer-a1-06-e05.wav"
+  },
+  {
+    "id": "answer.a1-06-e06",
+    "text": "Can you open the window?",
+    "file": "answer-a1-06-e06.wav"
+  },
+  {
+    "id": "answer.a1-06-e07",
+    "text": "My sister can speak three languages.",
+    "file": "answer-a1-06-e07.wav"
+  },
+  {
+    "id": "answer.a1-06-e08",
+    "text": "She can speak English.",
+    "file": "answer-a1-06-e08.wav"
+  },
+  {
+    "id": "answer.a1-06-e09",
+    "text": "Can you repeat that, please?",
+    "file": "answer-a1-06-e09.wav"
+  },
+  {
+    "id": "answer.a1-06-e10",
+    "text": "Can they come tomorrow?",
+    "file": "answer-a1-06-e10.wav"
+  },
+  {
+    "id": "answer.a2-01-e01",
+    "text": "Yesterday I went to the cinema.",
+    "file": "answer-a2-01-e01.wav"
+  },
+  {
+    "id": "answer.a2-01-e02",
+    "text": "She bought a new phone last week.",
+    "file": "answer-a2-01-e02.wav"
+  },
+  {
+    "id": "answer.a2-01-e03",
+    "text": "We visited our grandparents last Sunday.",
+    "file": "answer-a2-01-e03.wav"
+  },
+  {
+    "id": "answer.a2-01-e04",
+    "text": "He did not see the message.",
+    "file": "answer-a2-01-e04.wav"
+  },
+  {
+    "id": "answer.a2-01-e05",
+    "text": "I was at home yesterday.",
+    "file": "answer-a2-01-e05.wav"
+  },
+  {
+    "id": "answer.a2-01-e06",
+    "text": "They did not come to the meeting.",
+    "file": "answer-a2-01-e06.wav"
+  },
+  {
+    "id": "answer.a2-01-e07",
+    "text": "Did you finish your homework?",
+    "file": "answer-a2-01-e07.wav"
+  },
+  {
+    "id": "answer.a2-01-e08",
+    "text": "She went to the shop.",
+    "file": "answer-a2-01-e08.wav"
+  },
+  {
+    "id": "answer.a2-01-e09",
+    "text": "We met them at the station.",
+    "file": "answer-a2-01-e09.wav"
+  },
+  {
+    "id": "answer.a2-01-e10",
+    "text": "Where did you go last night?",
+    "file": "answer-a2-01-e10.wav"
+  },
+  {
+    "id": "answer.a2-02-e01",
+    "text": "At 8 p.m. I was cooking dinner.",
+    "file": "answer-a2-02-e01.wav"
+  },
+  {
+    "id": "answer.a2-02-e02",
+    "text": "They were playing football when it started to rain.",
+    "file": "answer-a2-02-e02.wav"
+  },
+  {
+    "id": "answer.a2-02-e03",
+    "text": "She was reading when I called.",
+    "file": "answer-a2-02-e03.wav"
+  },
+  {
+    "id": "answer.a2-02-e04",
+    "text": "While we were walking home, we saw a fox.",
+    "file": "answer-a2-02-e04.wav"
+  },
+  {
+    "id": "answer.a2-02-e05",
+    "text": "I was sleeping when the phone rang.",
+    "file": "answer-a2-02-e05.wav"
+  },
+  {
+    "id": "answer.a2-02-e06",
+    "text": "We were walking in the park all evening.",
+    "file": "answer-a2-02-e06.wav"
+  },
+  {
+    "id": "answer.a2-02-e07",
+    "text": "He was working when she arrived.",
+    "file": "answer-a2-02-e07.wav"
+  },
+  {
+    "id": "answer.a2-02-e08",
+    "text": "They were watching TV.",
+    "file": "answer-a2-02-e08.wav"
+  },
+  {
+    "id": "answer.a2-02-e09",
+    "text": "I was waiting for the bus.",
+    "file": "answer-a2-02-e09.wav"
+  },
+  {
+    "id": "answer.a2-02-e10",
+    "text": "What were you doing at noon?",
+    "file": "answer-a2-02-e10.wav"
+  },
+  {
+    "id": "answer.a2-03-e01",
+    "text": "We are going to visit our friends this weekend.",
+    "file": "answer-a2-03-e01.wav"
+  },
+  {
+    "id": "answer.a2-03-e02",
+    "text": "I think it will rain tomorrow.",
+    "file": "answer-a2-03-e02.wav"
+  },
+  {
+    "id": "answer.a2-03-e03",
+    "text": "She is going to start a new job next month.",
+    "file": "answer-a2-03-e03.wav"
+  },
+  {
+    "id": "answer.a2-03-e04",
+    "text": "Don't worry, I will help you.",
+    "file": "answer-a2-03-e04.wav"
+  },
+  {
+    "id": "answer.a2-03-e05",
+    "text": "I am going to learn Spanish.",
+    "file": "answer-a2-03-e05.wav"
+  },
+  {
+    "id": "answer.a2-03-e06",
+    "text": "I promise I won't be late.",
+    "file": "answer-a2-03-e06.wav"
+  },
+  {
+    "id": "answer.a2-03-e07",
+    "text": "They are going to move to Berlin.",
+    "file": "answer-a2-03-e07.wav"
+  },
+  {
+    "id": "answer.a2-03-e08",
+    "text": "We are going to travel in June.",
+    "file": "answer-a2-03-e08.wav"
+  },
+  {
+    "id": "answer.a2-03-e09",
+    "text": "I'm going to call her tonight.",
+    "file": "answer-a2-03-e09.wav"
+  },
+  {
+    "id": "answer.a2-03-e10",
+    "text": "Look at those clouds! It is going to snow.",
+    "file": "answer-a2-03-e10.wav"
+  },
+  {
+    "id": "answer.a2-04-e01",
+    "text": "This book is more interesting than that one.",
+    "file": "answer-a2-04-e01.wav"
+  },
+  {
+    "id": "answer.a2-04-e02",
+    "text": "She is the best student in the class.",
+    "file": "answer-a2-04-e02.wav"
+  },
+  {
+    "id": "answer.a2-04-e03",
+    "text": "My car is faster than yours.",
+    "file": "answer-a2-04-e03.wav"
+  },
+  {
+    "id": "answer.a2-04-e04",
+    "text": "It was the worst day of the year.",
+    "file": "answer-a2-04-e04.wav"
+  },
+  {
+    "id": "answer.a2-04-e05",
+    "text": "This city is bigger than mine.",
+    "file": "answer-a2-04-e05.wav"
+  },
+  {
+    "id": "answer.a2-04-e06",
+    "text": "She is the tallest in her family.",
+    "file": "answer-a2-04-e06.wav"
+  },
+  {
+    "id": "answer.a2-04-e07",
+    "text": "London is more expensive than Paris.",
+    "file": "answer-a2-04-e07.wav"
+  },
+  {
+    "id": "answer.a2-04-e08",
+    "text": "He is taller than me.",
+    "file": "answer-a2-04-e08.wav"
+  },
+  {
+    "id": "answer.a2-04-e09",
+    "text": "This is the best coffee in town.",
+    "file": "answer-a2-04-e09.wav"
+  },
+  {
+    "id": "answer.a2-04-e10",
+    "text": "Today is hotter than yesterday.",
+    "file": "answer-a2-04-e10.wav"
+  },
+  {
+    "id": "answer.a2-05-e01",
+    "text": "I have never been to Japan.",
+    "file": "answer-a2-05-e01.wav"
+  },
+  {
+    "id": "answer.a2-05-e02",
+    "text": "She has already finished her work.",
+    "file": "answer-a2-05-e02.wav"
+  },
+  {
+    "id": "answer.a2-05-e03",
+    "text": "Have you ever eaten sushi?",
+    "file": "answer-a2-05-e03.wav"
+  },
+  {
+    "id": "answer.a2-05-e04",
+    "text": "He has not called me yet.",
+    "file": "answer-a2-05-e04.wav"
+  },
+  {
+    "id": "answer.a2-05-e05",
+    "text": "I have just finished the book.",
+    "file": "answer-a2-05-e05.wav"
+  },
+  {
+    "id": "answer.a2-05-e06",
+    "text": "Have you ever been to London?",
+    "file": "answer-a2-05-e06.wav"
+  },
+  {
+    "id": "answer.a2-05-e07",
+    "text": "They have lived here for five years.",
+    "file": "answer-a2-05-e07.wav"
+  },
+  {
+    "id": "answer.a2-05-e08",
+    "text": "She has visited Rome.",
+    "file": "answer-a2-05-e08.wav"
+  },
+  {
+    "id": "answer.a2-05-e09",
+    "text": "I've already seen this film.",
+    "file": "answer-a2-05-e09.wav"
+  },
+  {
+    "id": "answer.a2-05-e10",
+    "text": "We haven't seen him since Monday.",
+    "file": "answer-a2-05-e10.wav"
+  },
+  {
+    "id": "answer.b1-01-e01",
+    "text": "I have lost my keys, so I can't open the door.",
+    "file": "answer-b1-01-e01.wav"
+  },
+  {
+    "id": "answer.b1-01-e02",
+    "text": "She went to Rome in 2019.",
+    "file": "answer-b1-01-e02.wav"
+  },
+  {
+    "id": "answer.b1-01-e03",
+    "text": "We have known each other since school.",
+    "file": "answer-b1-01-e03.wav"
+  },
+  {
+    "id": "answer.b1-01-e04",
+    "text": "He finished the report yesterday.",
+    "file": "answer-b1-01-e04.wav"
+  },
+  {
+    "id": "answer.b1-01-e05",
+    "text": "I have lived here since 2020.",
+    "file": "answer-b1-01-e05.wav"
+  },
+  {
+    "id": "answer.b1-01-e06",
+    "text": "We saw this film last year.",
+    "file": "answer-b1-01-e06.wav"
+  },
+  {
+    "id": "answer.b1-01-e07",
+    "text": "Have you ever worked abroad?",
+    "file": "answer-b1-01-e07.wav"
+  },
+  {
+    "id": "answer.b1-01-e08",
+    "text": "I saw him yesterday.",
+    "file": "answer-b1-01-e08.wav"
+  },
+  {
+    "id": "answer.b1-01-e09",
+    "text": "She has just sent the email.",
+    "file": "answer-b1-01-e09.wav"
+  },
+  {
+    "id": "answer.b1-01-e10",
+    "text": "When did you buy that jacket?",
+    "file": "answer-b1-01-e10.wav"
+  },
+  {
+    "id": "answer.b1-02-e01",
+    "text": "If it rains tomorrow, we will stay at home.",
+    "file": "answer-b1-02-e01.wav"
+  },
+  {
+    "id": "answer.b1-02-e02",
+    "text": "I'll call you as soon as I get home.",
+    "file": "answer-b1-02-e02.wav"
+  },
+  {
+    "id": "answer.b1-02-e03",
+    "text": "If you don't hurry, you will miss the train.",
+    "file": "answer-b1-02-e03.wav"
+  },
+  {
+    "id": "answer.b1-02-e04",
+    "text": "Unless you study, you won't pass the exam.",
+    "file": "answer-b1-02-e04.wav"
+  },
+  {
+    "id": "answer.b1-02-e05",
+    "text": "If I find time, I will call you.",
+    "file": "answer-b1-02-e05.wav"
+  },
+  {
+    "id": "answer.b1-02-e06",
+    "text": "We will go for a walk if it doesn't rain.",
+    "file": "answer-b1-02-e06.wav"
+  },
+  {
+    "id": "answer.b1-02-e07",
+    "text": "If you need help, ask me.",
+    "file": "answer-b1-02-e07.wav"
+  },
+  {
+    "id": "answer.b1-02-e08",
+    "text": "If it rains, we will cancel the trip.",
+    "file": "answer-b1-02-e08.wav"
+  },
+  {
+    "id": "answer.b1-02-e09",
+    "text": "I'll text you when I arrive.",
+    "file": "answer-b1-02-e09.wav"
+  },
+  {
+    "id": "answer.b1-02-e10",
+    "text": "Unless we leave now, we will be late.",
+    "file": "answer-b1-02-e10.wav"
+  },
+  {
+    "id": "answer.b1-03-e01",
+    "text": "You mustn't smoke here.",
+    "file": "answer-b1-03-e01.wav"
+  },
+  {
+    "id": "answer.b1-03-e02",
+    "text": "I have to work on Saturdays.",
+    "file": "answer-b1-03-e02.wav"
+  },
+  {
+    "id": "answer.b1-03-e03",
+    "text": "You should go to bed earlier.",
+    "file": "answer-b1-03-e03.wav"
+  },
+  {
+    "id": "answer.b1-03-e04",
+    "text": "We have to wear a uniform at school.",
+    "file": "answer-b1-03-e04.wav"
+  },
+  {
+    "id": "answer.b1-03-e05",
+    "text": "You don't have to come tomorrow.",
+    "file": "answer-b1-03-e05.wav"
+  },
+  {
+    "id": "answer.b1-03-e06",
+    "text": "You should rest more.",
+    "file": "answer-b1-03-e06.wav"
+  },
+  {
+    "id": "answer.b1-03-e07",
+    "text": "You must show your passport at the airport.",
+    "file": "answer-b1-03-e07.wav"
+  },
+  {
+    "id": "answer.b1-03-e08",
+    "text": "He should study more.",
+    "file": "answer-b1-03-e08.wav"
+  },
+  {
+    "id": "answer.b1-03-e09",
+    "text": "You have to book a table in advance.",
+    "file": "answer-b1-03-e09.wav"
+  },
+  {
+    "id": "answer.b1-03-e10",
+    "text": "You mustn't park here.",
+    "file": "answer-b1-03-e10.wav"
+  },
+  {
+    "id": "answer.b1-04-e01",
+    "text": "This bridge was built in 1998.",
+    "file": "answer-b1-04-e01.wav"
+  },
+  {
+    "id": "answer.b1-04-e02",
+    "text": "English is spoken all over the world.",
+    "file": "answer-b1-04-e02.wav"
+  },
+  {
+    "id": "answer.b1-04-e03",
+    "text": "The letters were sent yesterday.",
+    "file": "answer-b1-04-e03.wav"
+  },
+  {
+    "id": "answer.b1-04-e04",
+    "text": "This song was written by a famous singer.",
+    "file": "answer-b1-04-e04.wav"
+  },
+  {
+    "id": "answer.b1-04-e05",
+    "text": "This book is read in many countries.",
+    "file": "answer-b1-04-e05.wav"
+  },
+  {
+    "id": "answer.b1-04-e06",
+    "text": "The house was built last year.",
+    "file": "answer-b1-04-e06.wav"
+  },
+  {
+    "id": "answer.b1-04-e07",
+    "text": "The room is cleaned every morning.",
+    "file": "answer-b1-04-e07.wav"
+  },
+  {
+    "id": "answer.b1-04-e08",
+    "text": "The letter was written by Tom.",
+    "file": "answer-b1-04-e08.wav"
+  },
+  {
+    "id": "answer.b1-04-e09",
+    "text": "The tickets are sold online.",
+    "file": "answer-b1-04-e09.wav"
+  },
+  {
+    "id": "answer.b1-04-e10",
+    "text": "The museum is visited by thousands of people every year.",
+    "file": "answer-b1-04-e10.wav"
+  },
+  {
+    "id": "example.a1-01.0",
+    "text": "I am from Russia.",
+    "file": "example-a1-01-0.wav"
+  },
+  {
+    "id": "example.a1-01.1",
+    "text": "She is my sister.",
+    "file": "example-a1-01-1.wav"
+  },
+  {
+    "id": "example.a1-01.2",
+    "text": "They are at school.",
+    "file": "example-a1-01-2.wav"
+  },
+  {
+    "id": "example.a1-01.3",
+    "text": "Are you ready?",
+    "file": "example-a1-01-3.wav"
+  },
+  {
+    "id": "example.a1-02.0",
+    "text": "This is an apple.",
+    "file": "example-a1-02-0.wav"
+  },
+  {
+    "id": "example.a1-02.1",
+    "text": "These are my books.",
+    "file": "example-a1-02-1.wav"
+  },
+  {
+    "id": "example.a1-02.2",
+    "text": "There are two children in the garden.",
+    "file": "example-a1-02-2.wav"
+  },
+  {
+    "id": "example.a1-03.0",
+    "text": "I work in an office.",
+    "file": "example-a1-03-0.wav"
+  },
+  {
+    "id": "example.a1-03.1",
+    "text": "She studies English at school.",
+    "file": "example-a1-03-1.wav"
+  },
+  {
+    "id": "example.a1-03.2",
+    "text": "Water boils at 100 °C.",
+    "file": "example-a1-03-2.wav"
+  },
+  {
+    "id": "example.a1-04.0",
+    "text": "Do you speak English?",
+    "file": "example-a1-04-0.wav"
+  },
+  {
+    "id": "example.a1-04.1",
+    "text": "She doesn't work on Sundays.",
+    "file": "example-a1-04-1.wav"
+  },
+  {
+    "id": "example.a1-04.2",
+    "text": "Where do they live?",
+    "file": "example-a1-04-2.wav"
+  },
+  {
+    "id": "example.a1-05.0",
+    "text": "There is a lamp on the table.",
+    "file": "example-a1-05-0.wav"
+  },
+  {
+    "id": "example.a1-05.1",
+    "text": "There are two windows in the room.",
+    "file": "example-a1-05-1.wav"
+  },
+  {
+    "id": "example.a1-05.2",
+    "text": "The cat is under the chair.",
+    "file": "example-a1-05-2.wav"
+  },
+  {
+    "id": "example.a1-06.0",
+    "text": "I can swim.",
+    "file": "example-a1-06-0.wav"
+  },
+  {
+    "id": "example.a1-06.1",
+    "text": "She can't drive a car.",
+    "file": "example-a1-06-1.wav"
+  },
+  {
+    "id": "example.a1-06.2",
+    "text": "Can you help me?",
+    "file": "example-a1-06-2.wav"
+  },
+  {
+    "id": "example.a2-01.0",
+    "text": "I went to the cinema yesterday.",
+    "file": "example-a2-01-0.wav"
+  },
+  {
+    "id": "example.a2-01.1",
+    "text": "She bought a new phone last week.",
+    "file": "example-a2-01-1.wav"
+  },
+  {
+    "id": "example.a2-01.2",
+    "text": "We didn't see the message.",
+    "file": "example-a2-01-2.wav"
+  },
+  {
+    "id": "example.a2-02.0",
+    "text": "I was sleeping when the phone rang.",
+    "file": "example-a2-02-0.wav"
+  },
+  {
+    "id": "example.a2-02.1",
+    "text": "They were playing football at five.",
+    "file": "example-a2-02-1.wav"
+  },
+  {
+    "id": "example.a2-02.2",
+    "text": "While we were walking, it started to rain.",
+    "file": "example-a2-02-2.wav"
+  },
+  {
+    "id": "example.a2-03.0",
+    "text": "We are going to move to Berlin.",
+    "file": "example-a2-03-0.wav"
+  },
+  {
+    "id": "example.a2-03.1",
+    "text": "I'll call you tonight.",
+    "file": "example-a2-03-1.wav"
+  },
+  {
+    "id": "example.a2-03.2",
+    "text": "Look! It is going to snow.",
+    "file": "example-a2-03-2.wav"
+  },
+  {
+    "id": "example.a2-04.0",
+    "text": "This city is bigger than mine.",
+    "file": "example-a2-04-0.wav"
+  },
+  {
+    "id": "example.a2-04.1",
+    "text": "London is more expensive than Paris.",
+    "file": "example-a2-04-1.wav"
+  },
+  {
+    "id": "example.a2-04.2",
+    "text": "She is the tallest in her family.",
+    "file": "example-a2-04-2.wav"
+  },
+  {
+    "id": "example.a2-05.0",
+    "text": "I have just finished the book.",
+    "file": "example-a2-05-0.wav"
+  },
+  {
+    "id": "example.a2-05.1",
+    "text": "Have you ever been to London?",
+    "file": "example-a2-05-1.wav"
+  },
+  {
+    "id": "example.a2-05.2",
+    "text": "She has already finished her work.",
+    "file": "example-a2-05-2.wav"
+  },
+  {
+    "id": "example.b1-01.0",
+    "text": "I have lost my keys, so I can't open the door.",
+    "file": "example-b1-01-0.wav"
+  },
+  {
+    "id": "example.b1-01.1",
+    "text": "She went to Rome in 2019.",
+    "file": "example-b1-01-1.wav"
+  },
+  {
+    "id": "example.b1-01.2",
+    "text": "We have known each other since school.",
+    "file": "example-b1-01-2.wav"
+  },
+  {
+    "id": "example.b1-02.0",
+    "text": "If I find time, I will call you.",
+    "file": "example-b1-02-0.wav"
+  },
+  {
+    "id": "example.b1-02.1",
+    "text": "Unless we leave now, we will be late.",
+    "file": "example-b1-02-1.wav"
+  },
+  {
+    "id": "example.b1-02.2",
+    "text": "I'll text you when I arrive.",
+    "file": "example-b1-02-2.wav"
+  },
+  {
+    "id": "example.b1-03.0",
+    "text": "You must show your passport.",
+    "file": "example-b1-03-0.wav"
+  },
+  {
+    "id": "example.b1-03.1",
+    "text": "I have to work on Saturdays.",
+    "file": "example-b1-03-1.wav"
+  },
+  {
+    "id": "example.b1-03.2",
+    "text": "You should rest more.",
+    "file": "example-b1-03-2.wav"
+  },
+  {
+    "id": "example.b1-04.0",
+    "text": "This bridge was built in 1998.",
+    "file": "example-b1-04-0.wav"
+  },
+  {
+    "id": "example.b1-04.1",
+    "text": "English is spoken all over the world.",
+    "file": "example-b1-04-1.wav"
+  },
+  {
+    "id": "example.b1-04.2",
+    "text": "The letter was written by Tom.",
+    "file": "example-b1-04-2.wav"
+  },
+  {
+    "id": "listen.a1-01-e09",
+    "text": "She is at home.",
+    "file": "listen-a1-01-e09.wav"
+  },
+  {
+    "id": "listen.a1-02-e09",
+    "text": "These are my keys.",
+    "file": "listen-a1-02-e09.wav"
+  },
+  {
+    "id": "listen.a1-03-e09",
+    "text": "I get up at seven.",
+    "file": "listen-a1-03-e09.wav"
+  },
+  {
+    "id": "listen.a1-04-e09",
+    "text": "Do you live near here?",
+    "file": "listen-a1-04-e09.wav"
+  },
+  {
+    "id": "listen.a1-05-e09",
+    "text": "The keys are in the drawer.",
+    "file": "listen-a1-05-e09.wav"
+  },
+  {
+    "id": "listen.a1-06-e09",
+    "text": "Can you repeat that, please?",
+    "file": "listen-a1-06-e09.wav"
+  },
+  {
+    "id": "listen.a2-01-e09",
+    "text": "We met them at the station.",
+    "file": "listen-a2-01-e09.wav"
+  },
+  {
+    "id": "listen.a2-02-e09",
+    "text": "I was waiting for the bus.",
+    "file": "listen-a2-02-e09.wav"
+  },
+  {
+    "id": "listen.a2-03-e09",
+    "text": "I'm going to call her tonight.",
+    "file": "listen-a2-03-e09.wav"
+  },
+  {
+    "id": "listen.a2-04-e09",
+    "text": "This is the best coffee in town.",
+    "file": "listen-a2-04-e09.wav"
+  },
+  {
+    "id": "listen.a2-05-e09",
+    "text": "I've already seen this film.",
+    "file": "listen-a2-05-e09.wav"
+  },
+  {
+    "id": "listen.b1-01-e09",
+    "text": "She has just sent the email.",
+    "file": "listen-b1-01-e09.wav"
+  },
+  {
+    "id": "listen.b1-02-e09",
+    "text": "I'll text you when I arrive.",
+    "file": "listen-b1-02-e09.wav"
+  },
+  {
+    "id": "listen.b1-03-e09",
+    "text": "You have to book a table in advance.",
+    "file": "listen-b1-03-e09.wav"
+  },
+  {
+    "id": "listen.b1-04-e09",
+    "text": "The tickets are sold online.",
+    "file": "listen-b1-04-e09.wav"
+  },
+  {
+    "id": "word.abroad",
+    "text": "abroad",
+    "file": "word-abroad.wav"
+  },
+  {
+    "id": "word.advance",
+    "text": "advance",
+    "file": "word-advance.wav"
+  },
+  {
+    "id": "word.ago",
+    "text": "ago",
+    "file": "word-ago.wav"
+  },
+  {
+    "id": "word.allowed",
+    "text": "allowed",
+    "file": "word-allowed.wav"
+  },
+  {
+    "id": "word.already",
+    "text": "already",
+    "file": "word-already.wav"
+  },
+  {
+    "id": "word.always",
+    "text": "always",
+    "file": "word-always.wav"
+  },
+  {
+    "id": "word.apple",
+    "text": "apple",
+    "file": "word-apple.wav"
+  },
+  {
+    "id": "word.arrive",
+    "text": "arrive",
+    "file": "word-arrive.wav"
+  },
+  {
+    "id": "word.bad",
+    "text": "bad",
+    "file": "word-bad.wav"
+  },
+  {
+    "id": "word.between",
+    "text": "between",
+    "file": "word-between.wav"
+  },
+  {
+    "id": "word.book",
+    "text": "book",
+    "file": "word-book.wav"
+  },
+  {
+    "id": "word.box",
+    "text": "box",
+    "file": "word-box.wav"
+  },
+  {
+    "id": "word.build",
+    "text": "build",
+    "file": "word-build.wav"
+  },
+  {
+    "id": "word.buy",
+    "text": "buy",
+    "file": "word-buy.wav"
+  },
+  {
+    "id": "word.child",
+    "text": "child",
+    "file": "word-child.wav"
+  },
+  {
+    "id": "word.city",
+    "text": "city",
+    "file": "word-city.wav"
+  },
+  {
+    "id": "word.cook",
+    "text": "cook",
+    "file": "word-cook.wav"
+  },
+  {
+    "id": "word.decide",
+    "text": "decide",
+    "file": "word-decide.wav"
+  },
+  {
+    "id": "word.drive",
+    "text": "drive",
+    "file": "word-drive.wav"
+  },
+  {
+    "id": "word.early",
+    "text": "early",
+    "file": "word-early.wav"
+  },
+  {
+    "id": "word.ever",
+    "text": "ever",
+    "file": "word-ever.wav"
+  },
+  {
+    "id": "word.expensive",
+    "text": "expensive",
+    "file": "word-expensive.wav"
+  },
+  {
+    "id": "word.experience",
+    "text": "experience",
+    "file": "word-experience.wav"
+  },
+  {
+    "id": "word.fast",
+    "text": "fast",
+    "file": "word-fast.wav"
+  },
+  {
+    "id": "word.friend",
+    "text": "friend",
+    "file": "word-friend.wav"
+  },
+  {
+    "id": "word.grow",
+    "text": "grow",
+    "file": "word-grow.wav"
+  },
+  {
+    "id": "word.hello",
+    "text": "hello",
+    "file": "word-hello.wav"
+  },
+  {
+    "id": "word.help",
+    "text": "help",
+    "file": "word-help.wav"
+  },
+  {
+    "id": "word.hurry",
+    "text": "hurry",
+    "file": "word-hurry.wav"
+  },
+  {
+    "id": "word.if",
+    "text": "if",
+    "file": "word-if.wav"
+  },
+  {
+    "id": "word.interesting",
+    "text": "interesting",
+    "file": "word-interesting.wav"
+  },
+  {
+    "id": "word.invent",
+    "text": "invent",
+    "file": "word-invent.wav"
+  },
+  {
+    "id": "word.just",
+    "text": "just",
+    "file": "word-just.wav"
+  },
+  {
+    "id": "word.kitchen",
+    "text": "kitchen",
+    "file": "word-kitchen.wav"
+  },
+  {
+    "id": "word.last",
+    "text": "last",
+    "file": "word-last.wav"
+  },
+  {
+    "id": "word.like",
+    "text": "like",
+    "file": "word-like.wav"
+  },
+  {
+    "id": "word.live",
+    "text": "live",
+    "file": "word-live.wav"
+  },
+  {
+    "id": "word.lose",
+    "text": "lose",
+    "file": "word-lose.wav"
+  },
+  {
+    "id": "word.meet",
+    "text": "meet",
+    "file": "word-meet.wav"
+  },
+  {
+    "id": "word.miss",
+    "text": "miss",
+    "file": "word-miss.wav"
+  },
+  {
+    "id": "word.morning",
+    "text": "morning",
+    "file": "word-morning.wav"
+  },
+  {
+    "id": "word.must",
+    "text": "must",
+    "file": "word-must.wav"
+  },
+  {
+    "id": "word.name",
+    "text": "name",
+    "file": "word-name.wav"
+  },
+  {
+    "id": "word.never",
+    "text": "never",
+    "file": "word-never.wav"
+  },
+  {
+    "id": "word.plan",
+    "text": "plan",
+    "file": "word-plan.wav"
+  },
+  {
+    "id": "word.probably",
+    "text": "probably",
+    "file": "word-probably.wav"
+  },
+  {
+    "id": "word.promise",
+    "text": "promise",
+    "file": "word-promise.wav"
+  },
+  {
+    "id": "word.rain",
+    "text": "rain",
+    "file": "word-rain.wav"
+  },
+  {
+    "id": "word.recently",
+    "text": "recently",
+    "file": "word-recently.wav"
+  },
+  {
+    "id": "word.see",
+    "text": "see",
+    "file": "word-see.wav"
+  },
+  {
+    "id": "word.should",
+    "text": "should",
+    "file": "word-should.wav"
+  },
+  {
+    "id": "word.since",
+    "text": "since",
+    "file": "word-since.wav"
+  },
+  {
+    "id": "word.sleep",
+    "text": "sleep",
+    "file": "word-sleep.wav"
+  },
+  {
+    "id": "word.sometimes",
+    "text": "sometimes",
+    "file": "word-sometimes.wav"
+  },
+  {
+    "id": "word.speak",
+    "text": "speak",
+    "file": "word-speak.wav"
+  },
+  {
+    "id": "word.student",
+    "text": "student",
+    "file": "word-student.wav"
+  },
+  {
+    "id": "word.study",
+    "text": "study",
+    "file": "word-study.wav"
+  },
+  {
+    "id": "word.suddenly",
+    "text": "suddenly",
+    "file": "word-suddenly.wav"
+  },
+  {
+    "id": "word.swim",
+    "text": "swim",
+    "file": "word-swim.wav"
+  },
+  {
+    "id": "word.table",
+    "text": "table",
+    "file": "word-table.wav"
+  },
+  {
+    "id": "word.tall",
+    "text": "tall",
+    "file": "word-tall.wav"
+  },
+  {
+    "id": "word.teacher",
+    "text": "teacher",
+    "file": "word-teacher.wav"
+  },
+  {
+    "id": "word.tomorrow",
+    "text": "tomorrow",
+    "file": "word-tomorrow.wav"
+  },
+  {
+    "id": "word.under",
+    "text": "under",
+    "file": "word-under.wav"
+  },
+  {
+    "id": "word.uniform",
+    "text": "uniform",
+    "file": "word-uniform.wav"
+  },
+  {
+    "id": "word.unless",
+    "text": "unless",
+    "file": "word-unless.wav"
+  },
+  {
+    "id": "word.use",
+    "text": "use",
+    "file": "word-use.wav"
+  },
+  {
+    "id": "word.usually",
+    "text": "usually",
+    "file": "word-usually.wav"
+  },
+  {
+    "id": "word.when",
+    "text": "when",
+    "file": "word-when.wav"
+  },
+  {
+    "id": "word.while",
+    "text": "while",
+    "file": "word-while.wav"
+  },
+  {
+    "id": "word.window",
+    "text": "window",
+    "file": "word-window.wav"
+  },
+  {
+    "id": "word.work",
+    "text": "work",
+    "file": "word-work.wav"
+  },
+  {
+    "id": "word.write",
+    "text": "write",
+    "file": "word-write.wav"
+  },
+  {
+    "id": "word.yesterday",
+    "text": "yesterday",
+    "file": "word-yesterday.wav"
+  },
+  {
+    "id": "word.yet",
+    "text": "yet",
+    "file": "word-yet.wav"
+  }
+]
