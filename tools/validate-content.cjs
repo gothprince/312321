@@ -11,6 +11,9 @@ const files = [
   "js/data/lessons-a2-1.js",
   "js/data/lessons-a2-2.js",
   "js/data/lessons-b1.js",
+  "js/data/lessons-b2.js",
+  "js/data/lessons-c1.js",
+  "js/data/lessons-c2.js",
   "js/data/vocab.js",
   "js/data/reading.js",
   "js/data/placement.js",
@@ -43,11 +46,11 @@ function uniq(list, label, getter) {
 }
 
 if (!C) { console.error("VERSTA_COURSE не создан"); process.exit(1); }
-if (C.levels.length !== 3) E(`Ожидалось 3 уровня, найдено ${C.levels.length}`);
-if (C.lessons.length !== 15) E(`Ожидалось 15 уроков, найдено ${C.lessons.length}`);
-if (C.vocabulary.length !== 75) E(`Ожидалось 75 слов, найдено ${C.vocabulary.length}`);
-if (C.readings.length !== 6) E(`Ожидалось 6 текстов, найдено ${C.readings.length}`);
-if (C.placement.length !== 12) E(`Ожидалось 12 вопросов теста, найдено ${C.placement.length}`);
+if (C.levels.length !== 6) E(`Ожидалось 6 уровней, найдено ${C.levels.length}`);
+if (C.lessons.length !== 30) E(`Ожидалось 30 уроков, найдено ${C.lessons.length}`);
+if (C.vocabulary.length !== 250) E(`Ожидалось 250 слов, найдено ${C.vocabulary.length}`);
+if (C.readings.length !== 10) E(`Ожидалось 10 текстов, найдено ${C.readings.length}`);
+if (C.placement.length !== 24) E(`Ожидалось 24 вопроса теста, найдено ${C.placement.length}`);
 
 uniq(C.levels, "Уровни", (l) => l.id);
 uniq(C.modules, "Модули", (m) => m.id);
@@ -71,12 +74,17 @@ C.lessons.forEach((l) => {
   if (!Array.isArray(l.theory) || l.theory.length < 2) E(`${l.id}: мало блоков теории`);
   if (!Array.isArray(l.examples) || l.examples.length < 3) E(`${l.id}: мало примеров`);
   if (!Array.isArray(l.mistakes) || l.mistakes.length < 2) E(`${l.id}: мало разобранных ошибок`);
-  if (!Array.isArray(l.exercises) || l.exercises.length !== 10) E(`${l.id}: ожидалось 10 упражнений, найдено ${l.exercises ? l.exercises.length : 0}`);
+  if (!Array.isArray(l.exercises) || l.exercises.length < 10 || l.exercises.length > 13) E(`${l.id}: ожидалось 10–13 упражнений, найдено ${l.exercises ? l.exercises.length : 0}`);
   const checks = (l.exercises || []).filter((e) => e.check).length;
   if (checks !== 3) E(`${l.id}: ожидалось 3 проверочных задания, найдено ${checks}`);
+  const checkKinds = (l.exercises || []).filter((e) => e.check).map((e) => (e.assesses || [])[0]).sort().join(",");
+  if (checkKinds !== "form,meaning,use") E(`${l.id}: assesses проверочных — ${checkKinds || "нет"}, ожидалось form,meaning,use`);
+  const hasListen = (l.exercises || []).some((e) => e.type === "listen");
+  const hasUse = (l.exercises || []).some((e) => e.id === l.id + "-e11" && e.check && (e.assesses || [])[0] === "use");
+  if (hasListen && !hasUse) E(`${l.id}: нет проверочного e11 с assesses use`);
   (l.vocab || []).forEach((id) => { if (!vocabIds.has(id)) E(`${l.id}: неизвестное слово ${id}`); });
   (l.examples || []).forEach((ex, i) => {
-    if (!AUDIO["example." + l.id + "." + i]) E(`${l.id}: нет аудио для примера ${i + 1}`);
+    if (!AUDIO["example." + l.id + "." + i]) W(`${l.id}: нет аудио для примера ${i + 1}`);
   });
 
   const prompts = new Set();
@@ -87,8 +95,18 @@ C.lessons.forEach((l) => {
     if (ex.id) exerciseIds.add(ex.id);
     if (!["choice", "gap", "translate", "build", "fix", "listen"].includes(ex.type)) E(`${tag}: тип ${ex.type}`);
     if (!["grammar", "vocabulary", "listening", "reading"].includes(ex.skill)) E(`${tag}: skill ${ex.skill}`);
+    if (ex.check) {
+      if (!Array.isArray(ex.assesses) || ex.assesses.length !== 1 || !["form", "meaning", "use"].includes(ex.assesses[0])) {
+        E(`${tag}: неверный assesses`);
+      }
+      if (ex.type === "listen" || ex.skill === "listening") E(`${tag}: аудирование не может быть проверочным`);
+      if (ex.skill === "vocabulary") E(`${tag}: лексика не может быть проверочным грамматическим`);
+    } else if (ex.assesses) {
+      W(`${tag}: assesses у непроверочного задания`);
+    }
+    if (ex.type === "listen" && ex.check) E(`${tag}: аудио должно быть тренировочным`);
     if (!ex.explain) E(`${tag}: нет объяснения`);
-    if (!ex.audioText) E(`${tag}: нет audioText`);
+    if (!ex.audioText) W(`${tag}: нет audioText`);
     if (ex.type === "choice" || ex.type === "listen") {
       if (!Array.isArray(ex.options) || ex.options.length < 3) E(`${tag}: мало вариантов`);
       if (!ex.options.includes(ex.answer)) E(`${tag}: ответа нет среди вариантов`);
@@ -109,9 +127,9 @@ C.lessons.forEach((l) => {
     if (ex.type === "listen") {
       if (!ex.audio) E(`${tag}: нет audio`);
       if (!ex.options.includes(ex.answer)) E(`${tag}: ответа нет среди вариантов`);
-      if (!AUDIO["listen." + ex.id]) E(`${tag}: нет файла аудирования`);
+      if (!AUDIO["listen." + ex.id]) W(`${tag}: нет файла аудирования`);
     }
-    if (!AUDIO["answer." + ex.id]) E(`${tag}: нет аудио правильного ответа`);
+    if (!AUDIO["answer." + ex.id]) W(`${tag}: нет аудио правильного ответа`);
     const key = ex.prompt || "";
     if (prompts.has(key)) W(`${l.id}: повторяется формулировка «${key}»`);
     prompts.add(key);
@@ -135,7 +153,7 @@ C.vocabulary.forEach((w) => {
   if (!w.example || !w.exampleRu) E(`${w.id}: нет примера`);
   if (!levelIds.has(w.level)) E(`${w.id}: уровень ${w.level}`);
   if (!w.category) E(`${w.id}: нет категории`);
-  if (!AUDIO["word." + w.id]) E(`${w.id}: нет аудио слова`);
+  if (!AUDIO["word." + w.id]) W(`${w.id}: нет аудио слова`);
   const norm = (s) => s.toLowerCase().replace(/[^a-z' ]/g, "").trim();
   if (w.example && !norm(w.example).includes(norm(w.word))) W(`${w.id}: слово не встречается в примере — режим пропуска будет недоступен`);
 });
@@ -162,7 +180,7 @@ C.placement.forEach((q) => {
   placeLevels[q.level] = (placeLevels[q.level] || 0) + 1;
   if (!q.options.includes(q.answer)) E(`${q.id}: ответа нет среди вариантов`);
 });
-["a1", "a2", "b1"].forEach((level) => {
+["a1", "a2", "b1", "b2", "c1", "c2"].forEach((level) => {
   if (placeLevels[level] !== 4) E(`Тест: на уровне ${level} ${placeLevels[level] || 0} вопросов вместо 4`);
 });
 

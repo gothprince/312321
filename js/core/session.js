@@ -81,11 +81,74 @@
     return create("mistakes", "mistakes", "Работа над ошибками", items, {});
   }
 
+  function buildPractice(pool, meta) {
+    return create("practice", "practice", "Смешанная тренировка", pool || [], meta || {});
+  }
+
+  function buildMix(reviewWords, exercises) {
+    var review = buildReview(reviewWords || []);
+    var exItems = (exercises || []).map(function (ex) {
+      var item = clone(ex);
+      item.check = false;
+      return item;
+    });
+    var items = [];
+    var wi = 0, ei = 0;
+    while (wi < review.items.length || ei < exItems.length) {
+      if (wi < review.items.length) items.push(review.items[wi++]);
+      if (ei < exItems.length) items.push(exItems[ei++]);
+    }
+    return create("mix", "mix", "Пятиминутка", items, {});
+  }
+
+  function buildGrammarReview(exercises) {
+    var items = (exercises || []).map(function (ex) {
+      var item = clone(ex);
+      item.check = false;
+      item.hint = "";
+      return item;
+    });
+    return create("grammar", "grammar", "Повторение грамматики", items, {});
+  }
+
+  function srsOf(wordId) {
+    if (!V.store || !V.store.get) return null;
+    var st = V.store.get();
+    return st && st.srs ? st.srs[wordId] || null : null;
+  }
+
+  function exampleHasWord(word) {
+    if (!word || !word.example || !word.word) return false;
+    var re = new RegExp("\\b" + String(word.word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+    return re.test(word.example);
+  }
+
+  /* Последовательность по коробкам: 0–1 узнавание, 2–3 припоминание, 4–6 написание/контекст.
+     Новое слово сначала знакомится (intro), затем сразу проверяется узнавание. */
+  function reviewModeFor(word, state) {
+    if (!state || !state.introduced) return "intro";
+    var hasAudio = !!(V.audio && V.audio.has("word." + word.id));
+    if (state.box <= 1) {
+      if (state.box === 1 && hasAudio) return "listen";
+      return "en-ru";
+    }
+    if (state.box <= 3) return "ru-en";
+    return exampleHasWord(word) ? "gap" : "type";
+  }
+
   function buildReview(words) {
     var items = [];
-    var modes = ["en-ru", "ru-en", "listen", "gap", "type"];
-    (words || []).forEach(function (word, i) {
-      var mode = modes[i % modes.length];
+    (words || []).forEach(function (word) {
+      if (!word) return;
+      var state = srsOf(word.id);
+      var mode = reviewModeFor(word, state);
+      if (mode === "intro") {
+        var intro = makeReviewItem(word, "intro");
+        if (intro) items.push(intro);
+        var check = makeReviewItem(word, "en-ru");
+        if (check) items.push(check);
+        return;
+      }
       var item = makeReviewItem(word, mode);
       if (!item) item = makeReviewItem(word, "en-ru");
       if (item) items.push(item);
@@ -108,12 +171,31 @@
   function makeReviewItem(word, mode) {
     var base = {
       id: "srs." + word.id + "." + mode,
+      mode: mode,
       skill: "vocabulary",
       check: true,
       wordId: word.id,
       explain: "«" + word.word + "» — " + word.translation + ". " + word.example + " — " + word.exampleRu
     };
     var pool = V.course.vocabulary;
+
+    if (mode === "intro") {
+      return Object.assign(base, {
+        type: "intro",
+        check: false,
+        prompt: word.word,
+        intro: {
+          word: word.word,
+          transcription: word.transcription || "",
+          translation: word.translation || "",
+          pos: word.pos || "",
+          note: word.note || "",
+          example: word.example || "",
+          exampleRu: word.exampleRu || "",
+          audio: (V.audio && V.audio.has("word." + word.id)) ? "word." + word.id : ""
+        }
+      });
+    }
 
     if (mode === "en-ru") {
       return Object.assign(base, {
@@ -125,41 +207,40 @@
       });
     }
     if (mode === "ru-en") {
+      /* Синонимы с тем же переводом не должны попадать в неправильные варианты. */
+      var ruPool = pool.filter(function (w) { return w.id !== word.id && w.translation !== word.translation; });
       return Object.assign(base, {
         type: "choice",
         prompt: "Как сказать «" + word.translation + "» по-английски?",
-        options: allChoices(word.word, pool, "word", 4),
+        options: allChoices(word.word, ruPool, "word", 4),
         answer: word.word,
         hint: "Первая буква: " + word.word.charAt(0).toUpperCase()
       });
     }
     if (mode === "listen") {
-      if (!V.audio.has("word." + word.id)) mode = "en-ru";
-      else {
-        return Object.assign(base, {
-          type: "listen",
-          prompt: "Какое слово вы услышали?",
-          audio: "word." + word.id,
-          audioText: word.word,
-          options: allChoices(word.word, pool, "word", 4),
-          answer: word.word,
-          hint: "Это слово из темы «" + word.category + "»."
-        });
-      }
+      if (!V.audio || !V.audio.has("word." + word.id)) return makeReviewItem(word, "en-ru");
+      return Object.assign(base, {
+        type: "listen",
+        prompt: "Какое слово вы услышали?",
+        audio: "word." + word.id,
+        audioText: word.word,
+        options: allChoices(word.word, pool, "word", 4),
+        answer: word.word,
+        hint: "Это слово из темы «" + word.category + "»."
+      });
     }
     if (mode === "gap") {
       var re = new RegExp("\\b" + word.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
-      if (!re.test(word.example)) mode = "type";
-      else {
-        return Object.assign(base, {
-          type: "gap",
-          prompt: word.example.replace(re, "___"),
-          answer: word.word,
-          accept: word.accept || [],
-          hint: "Перевод: " + word.translation,
-          audioText: word.example
-        });
-      }
+      if (!re.test(word.example)) return makeReviewItem(word, "type");
+      return Object.assign(base, {
+        type: "gap",
+        prompt: word.example.replace(re, "___"),
+        promptRu: word.exampleRu,
+        answer: word.word,
+        accept: word.accept || [],
+        hint: "Перевод: " + word.translation,
+        audioText: word.example
+      });
     }
     return Object.assign(base, {
       type: "translate",
@@ -171,7 +252,12 @@
   }
 
   function buildPlacement() {
-    var items = (V.course.placement || []).map(function (q) {
+    var all = V.course.placement || [];
+    var ordered = [];
+    ["a1", "a2", "b1", "b2", "c1", "c2"].forEach(function (level) {
+      ordered = ordered.concat(all.filter(function (q) { return q.level === level; }).slice(0, 3));
+    });
+    var items = ordered.map(function (q) {
       var item = clone(q);
       item.type = "choice";
       item.skill = item.skill || "grammar";
@@ -193,16 +279,18 @@
     item._attempts = attemptNo;
     item._given = String(given == null ? "" : given);
     if (usedHint) item._hintUsed = true;
+    item._seconds = item._shownAt ? Math.max(1, Math.round((Date.now() - item._shownAt) / 1000)) : null;
 
     var first = attemptNo === 1;
     if (first) {
-      item._first = { ok: check.ok, given: item._given };
+      item._first = { ok: check.ok, almost: check.almost === true, given: item._given };
       session.results.push({
         exerciseId: item.id,
         wordId: item.wordId || null,
         ok: check.ok,
         given: item._given,
         usedHint: !!item._hintUsed,
+        seconds: item._seconds,
         type: item.type,
         skill: item.skill,
         lessonId: session.kind === "lesson" ? session.id : null
@@ -212,11 +300,12 @@
     }
 
     var isChoice = item.type === "choice" || (item.type === "listen" && item.mode !== "gap");
-    var allowRetry = !check.ok && first && !item.check && !isChoice && session.kind !== "placement";
+    var allowRetry = !check.ok && !check.almost && first && !item.check && !isChoice && !item._gaveUp && session.kind !== "placement";
     var reveal = check.ok || !allowRetry;
 
     return {
       ok: check.ok,
+      almost: check.almost === true,
       first: first,
       attemptNo: attemptNo,
       allowRetry: allowRetry,
@@ -225,6 +314,10 @@
       given: item._given,
       hint: item.hint || "",
       explain: item.explain || "",
+      hintUsed: !!item._hintUsed,
+      seconds: item._seconds,
+      type: item.type,
+      skill: item.skill,
       audioText: item.audioText || item.answer || ""
     };
   }
@@ -242,8 +335,12 @@
     return session.results.filter(function (r) { return r.ok; }).length;
   }
 
+  function scorableTotal(session) {
+    return (session.items || []).filter(function (it) { return it.type !== "intro"; }).length;
+  }
+
   function percent(session) {
-    var total = session.items.length;
+    var total = scorableTotal(session);
     return total ? Math.round(correctCount(session) / total * 100) : 0;
   }
 
@@ -281,12 +378,16 @@
     buildLesson: buildLesson,
     buildCheckpoint: buildCheckpoint,
     buildMistakes: buildMistakes,
+    buildPractice: buildPractice,
+    buildMix: buildMix,
+    buildGrammarReview: buildGrammarReview,
     buildReview: buildReview,
     buildPlacement: buildPlacement,
     current: current,
     submit: submit,
     advance: advance,
     correctCount: correctCount,
+    scorableTotal: scorableTotal,
     percent: percent,
     wrongResults: wrongResults,
     save: save,

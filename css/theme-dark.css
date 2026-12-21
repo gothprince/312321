@@ -1,0 +1,153 @@
+/* Верста — тёмная тема */
+:root[data-theme="dark"] {
+  --ink: #ececec;
+  --ink-soft: #c7c7c7;
+  --muted: #a0a0a0;
+  --faint: #8a8a8a;
+  --paper: #121212;
+  --paper-deep: #0d0d0d;
+  --surface: #1a1a1a;
+  --surface-2: #222222;
+  --surface-3: #2b2b2b;
+  --line: #343434;
+  --line-strong: #4b4b4b;
+  --primary: #3f9275;
+  --primary-2: #4da686;
+  --primary-3: #5dbb99;
+  --primary-soft: #26302c;
+  --accent: #e8b44a;
+  --accent-2: #f2c86b;
+  --accent-soft: #3a2e14;
+  --danger: #e08576;
+  --danger-soft: #3a1f1b;
+  --danger-line: #6b3a32;
+  --success: #7bd0a2;
+  --success-soft: #22302a;
+  --info: #8fb9e8;
+  --info-soft: #1a2a3a;
+  --focus: #8fb9e8;
+  --shadow-sm: 0 1px 0 var(--line);
+  --shadow-md: 0 1px 0 var(--line), 0 16px 32px -28px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 30px 80px -30px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body::before {
+  background-image: radial-gradient(rgba(233, 242, 236, 0.06) 0.7px, transparent 0.7px);
+}
+
+/* Акцентный текст на тёмной «золотой» подложке */
+:root[data-theme="dark"] .badge-accent,
+:root[data-theme="dark"] .onb-route-stop.is-current,
+:root[data-theme="dark"] .marker-current,
+:root[data-theme="dark"] .resume-icon,
+:root[data-theme="dark"] .hint-box,
+:root[data-theme="dark"] .feedback-retry .feedback-head,
+:root[data-theme="dark"] .feedback-hint {
+  color: #f2c86b;
+}
+
+/* Мягкие зелёные подложки */
+:root[data-theme="dark"] .lesson-start-bar,
+:root[data-theme="dark"] .result-hero,
+:root[data-theme="dark"] .review-due,
+:root[data-theme="dark"] .dash-hero,
+:root[data-theme="dark"] .level-head {
+  background: linear-gradient(135deg, var(--surface), var(--surface-2));
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .topic-card.is-weak,
+:root[data-theme="dark"] .ach-card.is-done {
+  background: linear-gradient(135deg, var(--surface), var(--surface-2));
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .checkpoint-card {
+  background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+  border-color: var(--line-strong);
+}
+:root[data-theme="dark"] .checkpoint-card.status-done {
+  background: linear-gradient(135deg, var(--success-soft), var(--surface-2));
+  border-color: var(--line-strong);
+}
+:root[data-theme="dark"] .checkpoint-card.status-done .checkpoint-icon {
+  border-color: var(--line-strong);
+}
+:root[data-theme="dark"] .q-option.is-correct {
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .audio-btn:hover {
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .result-hero.is-failed {
+  background: linear-gradient(135deg, var(--surface), var(--danger-soft));
+  border-color: var(--danger-line);
+}
+
+/* Кнопка темы — всегда в правом нижнем углу */
+.theme-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.theme-fab:hover { background: var(--surface-2); transform: translateY(-1px); }
+.theme-fab .ico { width: 22px; height: 22px; }
+.theme-ico-sun { display: none; }
+:root[data-theme="dark"] .theme-ico-sun { display: block; }
+
+@media (max-width: 960px) {
+  .theme-fab { display: none; }
+}
+:root[data-theme="dark"] .theme-ico-moon { display: none; }
+
+@media (max-width: 860px) {
+  .theme-fab {
+    right: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Тёмные фоны закреплённых панелей */
+:root[data-theme="dark"] .topbar {
+  background: rgba(18, 18, 18, 0.92);
+  border-bottom-color: var(--line);
+}
+:root[data-theme="dark"] .tabbar {
+  background: rgba(18, 18, 18, 0.96);
+  border-top-color: var(--line);
+}
+:root[data-theme="dark"] .sidebar {
+  background: var(--paper-deep);
+  border-right-color: var(--line);
+}
+:root[data-theme="dark"] .nav-item:hover {
+  background: rgba(233, 242, 236, 0.07);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .route-mini {
+  background: rgba(233, 242, 236, 0.04);
+}
+:root[data-theme="dark"] .route-mini:hover {
+  background: var(--surface-2);
+}
+:root[data-theme="dark"] .empty-state {
+  background: rgba(233, 242, 236, 0.03);
+}
+

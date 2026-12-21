@@ -33,21 +33,37 @@
 
   function levelTabs(active) {
     var nav = el("nav", { class: "level-tabs", "aria-label": "Уровни курса" });
+    var groups = [];
     V.course.levels.forEach(function (level) {
-      var open = V.store.isLevelOpen(level.id);
-      var lp = V.store.levelProgress(level.id);
+      var last = groups[groups.length - 1];
+      if (last && last.group === level.gradeGroup) {
+        last.levels.push(level);
+      } else {
+        groups.push({ group: level.gradeGroup || level.id, levels: [level] });
+      }
+    });
+    groups.forEach(function (group) {
+      var first = group.levels[0];
+      var last = group.levels[group.levels.length - 1];
+      var isActive = group.levels.some(function (l) { return l.id === active; });
+      var open = group.levels.some(function (l) { return V.store.isLevelOpen(l.id); });
+      var lp = group.levels.reduce(function (acc, l) {
+        var p = V.store.levelProgress(l.id);
+        acc.done += p.done; acc.total += p.total; return acc;
+      }, { done: 0, total: 0 });
+      var cfg = group.levels.length > 1 ? first : first;
       nav.appendChild(el("a", {
-        class: "level-tab" + (level.id === active ? " is-active" : "") + (open ? "" : " is-locked"),
-        href: "#/course/" + level.id,
-        "aria-current": level.id === active ? "page" : null
+        class: "level-tab" + (isActive ? " is-active" : "") + (open ? "" : " is-locked"),
+        href: "#/course/" + first.id,
+        "aria-current": isActive ? "page" : null
       },
-        el("span", { class: "level-tab-code", text: level.code }),
+        el("span", { class: "level-tab-code", text: group.levels.length > 1 ? V.course.levelLabel(first) : V.course.levelLabel(first) }),
         el("span", { class: "level-tab-body" },
-          el("b", { text: level.title }),
+          el("b", { text: group.levels.length > 1 ? "C1–C2" : first.title }),
           el("small", { text: lp.done + " / " + lp.total + " уроков" })
         ),
         !open ? el("span", { class: "level-tab-lock", html: icon("lock") }) : null,
-        open && lp.percent === 100 ? el("span", { class: "level-tab-check", html: icon("check") }) : null
+        open && lp.done === lp.total ? el("span", { class: "level-tab-check", html: icon("check") }) : null
       ));
     });
     return nav;
@@ -150,10 +166,10 @@
     var cpDone = cp ? V.store.checkpointPassed(level.id) : false;
     return el("section", { class: "level-head card" },
       el("div", { class: "level-head-main" },
-        el("span", { class: "level-big-code", text: level.code }),
+        el("span", { class: "level-big-code", text: V.course.levelLabel(level) }),
         el("div", { class: "level-head-text" },
           el("p", { class: "page-kicker", text: "CEFR · " + level.cefr }),
-          el("h2", { text: level.title }),
+          el("h2", { text: V.course.levelGroupLabel(level) + " · " + level.title }),
           el("p", { class: "level-desc", text: level.desc })
         )
       ),
@@ -188,40 +204,29 @@
       el("div", { class: "page-head-text" },
         el("p", { class: "page-kicker", text: "Учебный маршрут" }),
         el("h1", { text: "Карта курса" }),
-        el("p", { class: "page-sub", text: "Пятнадцать уроков от знакомства до пассива. Уровень открывается после проверки предыдущего." })
+        el("p", { class: "page-sub", text: "Тридцать уроков от начальных классов до 11+. Все уроки открыты: учитесь в удобном порядке, а проверки помогают закрепить уровень." })
       ),
       el("div", { class: "page-actions" },
+        el("a", { class: "btn btn-secondary", href: "#/diagnose" }, el("span", { html: icon("target") }), "Подбор темы"),
+        el("a", { class: "btn btn-ghost", href: "#/topics" }, "Все темы"),
+        el("a", { class: "btn btn-ghost", href: "#/spotlight" }, "Spotlight"),
         el("a", { class: "btn btn-secondary", href: "#/review" }, el("span", { html: icon("repeat") }), "Повторение")
       )
     ));
 
     root.appendChild(levelTabs(level.id));
 
-    if (!V.store.isLevelOpen(level.id)) {
-      var idx = V.course.levelIndex(level.id);
-      var prev = V.course.levels[idx - 1];
-      var cp = prev ? V.course.checkpointOfLevel(prev.id) : null;
-      var cpReady = !!(cp && V.store.checkpointStatus(cp) !== "locked");
-      var locked = el("section", { class: "level-locked card card-pad" },
-        el("span", { class: "level-locked-icon", html: icon("lock") }),
-        el("h2", { text: "Уровень " + level.code + " пока закрыт" }),
-        el("p", { class: "muted", text: prev ? "Сначала пройдите проверку " + prev.code + " на 70% и выше. Она откроется, когда вы завершите все уроки уровня." : "Уровень пока недоступен." }),
-        cp ? el("a", {
-          class: "btn btn-primary",
-          href: cpReady ? "#/checkpoint/" + cp.id : "#/course/" + prev.id
-        }, cpReady ? "К проверке " + prev.code : "К урокам " + prev.code) : null
-      );
-      root.appendChild(locked);
-      root.appendChild(canDo(level));
-      return root;
-    }
+    var shownLevels = level.gradeGroup === "c1-c2"
+      ? V.course.levels.filter(function (l) { return l.gradeGroup === "c1-c2"; })
+      : [level];
 
-    root.appendChild(levelHead(level));
-    root.appendChild(canDo(level));
-
-    V.course.modulesOfLevel(level.id).forEach(function (mod) {
-      if (mod.type === "checkpoint") root.appendChild(checkpointCard(mod));
-      else root.appendChild(moduleCard(mod));
+    shownLevels.forEach(function (lv) {
+      root.appendChild(levelHead(lv));
+      root.appendChild(canDo(lv));
+      V.course.modulesOfLevel(lv.id).forEach(function (mod) {
+        if (mod.type === "checkpoint") root.appendChild(checkpointCard(mod));
+        else root.appendChild(moduleCard(mod));
+      });
     });
 
     root.appendChild(el("p", { class: "course-note" },

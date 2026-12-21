@@ -1,4 +1,40 @@
 /* Верста — визуальные токены */
+@font-face {
+  font-family: "Versta Sans";
+  src: url("../fonts/Sans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Versta Sans";
+  src: url("../fonts/Sans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Versta Sans";
+  src: url("../fonts/Sans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Versta Sans";
+  src: url("../fonts/Sans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Versta Sans";
+  src: url("../fonts/Sans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --ink: #17251f;
   --ink-soft: #35473f;
@@ -26,9 +62,8 @@
   --info: #2d5c8a;
   --info-soft: #e0eaf4;
   --focus: #2d5c8a;
-
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Versta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Versta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
 
   --text-xs: 0.75rem;

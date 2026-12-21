@@ -129,6 +129,27 @@
     return a;
   }
   function sample(list, n) { return shuffle(list).slice(0, n); }
+
+  /* Устойчивая перестановка: один и тот же порядок при повторном рендере. */
+  function seededShuffle(list, seed) {
+    var a = list.slice();
+    var h = 2166136261;
+    var s = String(seed || "");
+    for (var k = 0; k < s.length; k++) {
+      h ^= s.charCodeAt(k);
+      h = Math.imul(h, 16777619);
+    }
+    function rnd() {
+      h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+      return h / 4294967296;
+    }
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
   function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
   function sum(list) { return list.reduce(function (a, b) { return a + b; }, 0); }
 
@@ -177,7 +198,7 @@
     dateKey: dateKey, todayKey: todayKey, parseKey: parseKey, validKey: validKey,
     addDaysKey: addDaysKey, dayDiff: dayDiff, formatDate: formatDate, weekday: weekday,
     todayLabel: todayLabel,
-    plural: plural, shuffle: shuffle, sample: sample, clamp: clamp, sum: sum,
+    plural: plural, shuffle: shuffle, sample: sample, seededShuffle: seededShuffle, clamp: clamp, sum: sum,
     debounce: debounce, downloadText: downloadText, readFile: readFile,
     focusFirst: focusFirst, wordCount: wordCount
   };

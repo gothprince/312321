@@ -107,12 +107,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a1-04-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "Does she likes music?", answer: "Does she like music?",
         explain: "После does глагол теряет -s: Does she like music?",
         audioText: "Does she like music?"
       },
       {
-        id: "a1-04-e09", type: "listen", skill: "listening", check: true,
+        id: "a1-04-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a1-04-e09", audioText: "Do you live near here?",
         options: ["Do you live near here?", "Do you work near here?", "Does he live near here?", "Are you near here?"],
@@ -121,11 +122,30 @@ VERSTA_ADD_LESSONS([
         audioText: "Do you live near here?"
       },
       {
-        id: "a1-04-e10", type: "choice", skill: "grammar", check: true,
-        prompt: "___ your parents speak English?", options: ["Do", "Does", "Are", "Is"], answer: "Do",
-        explain: "Parents — множественное число, поэтому do.",
-        audioText: "Do your parents speak English?"
+        id: "a1-04-e10",
+        type: "choice",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "Ты хочешь спросить о привычке, а не о том, что происходит прямо сейчас. Какой вопрос подходит?",
+        options: ["Does your brother play tennis every Saturday?", "Is your brother playing tennis every Saturday?", "Do your brother play tennis every Saturday?", "Does your brother plays tennis every Saturday?"],
+        answer: "Does your brother play tennis every Saturday?",
+        hint: "Для регулярных действий в Present Simple используется do/does.",
+        explain: "Does your brother play...? — вопрос о регулярном действии. После does основной глагол остаётся в базовой форме."
+      },
+      {
+        id: "a1-04-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Она не любит кофе. Ты любишь чай?",
+        answer: "She doesn't like coffee. Do you like tea?",
+        accept: ["She does not like coffee. Do you like tea?"],
+        hint: "Отрицание с she: doesn't + базовая форма. Вопрос с you: do + подлежащее + базовая форма.",
+        explain: "В Present Simple для he, she, it используется doesn't, а в вопросе с you — do. После вспомогательных глаголов основной глагол остаётся в базовой форме."
       }
+    
     ]
   },
   {
@@ -226,12 +246,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a1-05-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "There are a cat under the table.", answer: "There is a cat under the table.",
         explain: "A cat — единственное число, поэтому there is.",
         audioText: "There is a cat under the table."
       },
       {
-        id: "a1-05-e09", type: "listen", skill: "listening", check: true,
+        id: "a1-05-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a1-05-e09", audioText: "The keys are in the drawer.",
         options: ["The keys are in the drawer.", "The keys are on the drawer.", "The key is in the drawer.", "The keys are under the drawer."],
@@ -240,11 +261,29 @@ VERSTA_ADD_LESSONS([
         audioText: "The keys are in the drawer."
       },
       {
-        id: "a1-05-e10", type: "gap", skill: "grammar", check: true,
-        prompt: "There ___ some apples in the bowl.", answer: "are",
-        explain: "Some apples — множественное число, поэтому there are.",
-        audioText: "There are some apples in the bowl."
+        id: "a1-05-e10",
+        type: "gap",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "Друг спрашивает, какая мебель есть в комнате. There ___ two chairs next to the window.",
+        answer: "are",
+        hint: "Two chairs — несколько предметов.",
+        explain: "There are используется, когда мы сообщаем о наличии нескольких предметов в определённом месте."
+      },
+      {
+        id: "a1-05-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "В моей комнате есть кровать и два стула.",
+        answer: "There is a bed and there are two chairs in my room.",
+        accept: ["There is one bed and there are two chairs in my room."],
+        hint: "Для одного предмета используй there is, для нескольких — there are.",
+        explain: "There is указывает на один предмет, there are — на несколько предметов. Конструкция используется для описания того, что находится в определённом месте."
       }
+    
     ]
   },
   {
@@ -343,12 +382,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a1-06-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "She can speaks English.", answer: "She can speak English.",
         explain: "После can глагол всегда в базовой форме: speak.",
         audioText: "She can speak English."
       },
       {
-        id: "a1-06-e09", type: "listen", skill: "listening", check: true,
+        id: "a1-06-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a1-06-e09", audioText: "Can you repeat that, please?",
         options: ["Can you repeat that, please?", "Can you read that, please?", "Could you repeat that, please?", "Can he repeat that, please?"],
@@ -357,11 +397,28 @@ VERSTA_ADD_LESSONS([
         audioText: "Can you repeat that, please?"
       },
       {
-        id: "a1-06-e10", type: "choice", skill: "grammar", check: true,
-        prompt: "___ they come tomorrow?", options: ["Can", "Do", "Are", "Is"], answer: "Can",
-        explain: "Can they come tomorrow? — «Они могут прийти завтра?»",
-        audioText: "Can they come tomorrow?"
+  id: "a1-06-e10", type: "choice", skill: "grammar", check: true,
+  assesses: ["meaning"],
+  prompt: "Ты просишь разрешения открыть окно. Какой вопрос подходит?",
+  options: ["Can I open the window?", "Do I open the window?", "Am I open the window?", "Is I open the window?"],
+  answer: "Can I open the window?",
+  hint: "Разрешение и просьбы выражает can.",
+  explain: "Can I open the window? — «Можно я открою окно?» Can используется для просьбы и разрешения.",
+  audioText: "Can I open the window?"
+      },
+      {
+        id: "a1-06-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Я умею плавать, но не умею играть на гитаре.",
+        answer: "I can swim, but I can't play the guitar.",
+        accept: ["I can swim, but I cannot play the guitar."],
+        hint: "Can и can't используются с базовой формой глагола.",
+        explain: "Can обозначает умение, а can't — его отсутствие. После обоих вариантов используется глагол без to."
       }
+    
     ]
   }
 ]);

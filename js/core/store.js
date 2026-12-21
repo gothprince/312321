@@ -7,10 +7,26 @@
   var KEY = "versta.v1";
   var BACKUP_KEY = "versta.v1.backup";
   var VERSION = 1;
-  var LEVELS = ["a1", "a2", "b1"];
+  var LEVELS = ["a1", "a2", "b1", "b2", "c1", "c2"];
   var GOALS = [10, 20, 30, 50];
   var INTERVALS = [0, 1, 2, 4, 7, 15, 30];
   var MAX_BOX = INTERVALS.length - 1;
+  var NEW_WORDS_PER_DAY = 5;
+  var ALIASES = { "promise-v": "promise", "unless-c": "unless" };
+  var CONTENT_REVISION = 4;
+  var REVISED_EXERCISES = [
+    "a1-01-e10", "a1-02-e10", "a1-03-e10", "a1-04-e10", "a1-05-e10", "a1-06-e10",
+    "a2-01-e10", "a2-02-e10", "a2-04-e10",
+    "b2-01-e10", "b2-02-e09", "b2-02-e10", "b2-04-e08", "b2-05-e10",
+    "c1-01-e10", "c1-02-e08", "c1-03-e10", "c1-04-e08",
+    "c2-02-e09", "c2-03-e09", "c2-03-e10", "c2-04-e09", "c2-04-e10"
+  ];
+  var REVISED_NODES = [
+    "pronouns-to-be", "articles-plural", "present-simple", "questions-negatives",
+    "there-is-are", "can", "past-simple", "past-continuous", "future-plans",
+    "comparatives", "present-perfect", "perfect-vs-past", "first-conditional",
+    "modals", "passive", "phrasal-verbs", "inversion", "cleft-sentences"
+  ];
   var listeners = [];
   var memory = null;
   var available = probe();
@@ -35,7 +51,7 @@
       v: VERSION,
       createdAt: isoNow(),
       profile: { name: "", level: "a1", maxLevel: "a1", onboarded: false, placement: null },
-      settings: { goal: 20, sound: true, motion: "system" },
+      settings: { goal: 20, sound: true, motion: "system", theme: "system", grade: null },
       xp: 0,
       totals: { answered: 0, correct: 0, resolved: 0 },
       skills: {
@@ -51,9 +67,15 @@
       exercises: {},
       mistakes: {},
       srs: {},
+      pending: [],
+      customWords: [],
+      mastery: {},
+      planner: null,
+      contentRevision: 0,
       achievements: {},
       history: [],
-      lastLessonId: null
+      lastLessonId: null,
+      match: { best: null, date: null }
     };
   }
 
@@ -66,6 +88,11 @@
   function clampInt(x, min, max, def) {
     var n = Math.round(num(x, def));
     return Math.max(min, Math.min(max, n));
+  }
+  function latestKey(a, b) {
+    if (!a) return b || null;
+    if (!b) return a;
+    return a > b ? a : b;
   }
 
   function sanitize(raw) {
@@ -91,6 +118,14 @@
       s.settings.goal = GOALS.indexOf(raw.settings.goal) >= 0 ? raw.settings.goal : 20;
       s.settings.sound = raw.settings.sound !== false;
       s.settings.motion = raw.settings.motion === "reduced" ? "reduced" : "system";
+      s.settings.theme = ["light", "dark", "system"].indexOf(raw.settings.theme) >= 0 ? raw.settings.theme : "system";
+      var g = parseInt(raw.settings.grade, 10);
+      s.settings.grade = g >= 2 && g <= 11 ? g : null;
+    }
+
+    if (isObj(raw.match)) {
+      s.match.best = typeof raw.match.best === "number" && raw.match.best > 0 ? Math.round(raw.match.best) : null;
+      s.match.date = U.validKey(raw.match.date) ? raw.match.date : null;
     }
 
     s.xp = Math.max(0, Math.round(num(raw.xp, 0)));
@@ -174,7 +209,9 @@
           seen: Math.max(0, Math.round(num(ex.seen, 0))),
           correct: Math.max(0, Math.round(num(ex.correct, 0))),
           everCorrect: ex.everCorrect === true,
-          last: U.validKey(ex.last) ? ex.last : null
+          last: U.validKey(ex.last) ? ex.last : null,
+          box: ex.box == null ? null : clampInt(ex.box, 0, MAX_BOX, 0),
+          due: U.validKey(ex.due) ? ex.due : null
         };
       });
     }
@@ -193,26 +230,127 @@
       Object.keys(raw.srs).forEach(function (id) {
         var w = raw.srs[id];
         if (!isObj(w)) return;
-        s.srs[id] = {
-          box: clampInt(w.box, 0, MAX_BOX, 0),
+        var key = ALIASES[id] || id;
+        var box = clampInt(w.box, 0, MAX_BOX, 0);
+        var entry = {
+          box: box,
           due: U.validKey(w.due) ? w.due : U.todayKey(),
           seen: Math.max(0, Math.round(num(w.seen, 0))),
           correct: Math.max(0, Math.round(num(w.correct, 0))),
           wrong: Math.max(0, Math.round(num(w.wrong, 0))),
           last: U.validKey(w.last) ? w.last : null,
-          lastXpDay: U.validKey(w.lastXpDay) ? w.lastXpDay : null
+          lastXpDay: U.validKey(w.lastXpDay) ? w.lastXpDay : null,
+          produced: w.produced === true || (w.produced === undefined && box >= 3),
+          introduced: w.introduced !== false,
+          startedDay: U.validKey(w.startedDay) ? w.startedDay : null,
+          advanceDay: U.validKey(w.advanceDay) ? w.advanceDay : null
         };
+        var prev = s.srs[key];
+        if (!prev) { s.srs[key] = entry; return; }
+        prev.box = Math.max(prev.box, entry.box);
+        prev.due = prev.due <= entry.due ? prev.due : entry.due;
+        prev.seen += entry.seen;
+        prev.correct += entry.correct;
+        prev.wrong += entry.wrong;
+        prev.produced = prev.produced || entry.produced;
+        prev.introduced = prev.introduced || entry.introduced;
+        prev.last = latestKey(prev.last, entry.last);
+        prev.lastXpDay = latestKey(prev.lastXpDay, entry.lastXpDay);
+        prev.startedDay = prev.startedDay || entry.startedDay;
+        prev.advanceDay = latestKey(prev.advanceDay, entry.advanceDay);
       });
+    }
+    if (Array.isArray(raw.pending)) {
+      var seenPending = {};
+      raw.pending.forEach(function (id) {
+        if (typeof id !== "string" || !id) return;
+        var key = ALIASES[id] || id;
+        if (seenPending[key] || s.srs[key]) return;
+        seenPending[key] = true;
+        s.pending.push(key);
+      });
+      if (s.pending.length > 400) s.pending = s.pending.slice(0, 400);
     }
     if (isObj(raw.achievements)) {
       Object.keys(raw.achievements).forEach(function (id) {
         if (U.validKey(raw.achievements[id])) s.achievements[id] = raw.achievements[id];
       });
     }
+    if (Array.isArray(raw.customWords)) {
+      s.customWords = raw.customWords.filter(isObj).slice(0, 300).map(function (w) {
+        var id = str(w.id, "", 60);
+        var word = str(w.word, "", 60).trim();
+        if (!id || !word) return null;
+        return {
+          id: id, word: word, translation: str(w.translation, "", 120).trim(),
+          transcription: str(w.transcription, "", 60),
+          pos: "своё слово", category: "Мои слова", level: "a1", example: "", exampleRu: "", custom: true
+        };
+      }).filter(Boolean);
+    }
+    if (isObj(raw.mastery)) {
+      Object.keys(raw.mastery).forEach(function (id) {
+        var m = raw.mastery[id];
+        if (!isObj(m)) return;
+        s.mastery[id] = {
+          first: Math.max(0, Math.round(num(m.first, 0))),
+          weighted: Math.max(0, num(m.weighted, 0)),
+          weightedCorrect: Math.max(0, num(m.weightedCorrect, 0)),
+          hints: Math.max(0, Math.round(num(m.hints, 0))),
+          types: isObj(m.types) ? m.types : {},
+          assess: isObj(m.assess) ? {
+            form: { first: Math.max(0, Math.round(num(m.assess.form && m.assess.form.first, 0))), correct: Math.max(0, Math.round(num(m.assess.form && m.assess.form.correct, 0))) },
+            meaning: { first: Math.max(0, Math.round(num(m.assess.meaning && m.assess.meaning.first, 0))), correct: Math.max(0, Math.round(num(m.assess.meaning && m.assess.meaning.correct, 0))) },
+            use: { first: Math.max(0, Math.round(num(m.assess.use && m.assess.use.first, 0))), correct: Math.max(0, Math.round(num(m.assess.use && m.assess.use.correct, 0))) }
+          } : {
+            form: { first: 0, correct: 0 },
+            meaning: { first: 0, correct: 0 },
+            use: { first: 0, correct: 0 }
+          },
+          prodAttempts: Math.max(0, Math.round(num(m.prodAttempts, 0))),
+          prodCorrect: Math.max(0, Math.round(num(m.prodCorrect, 0))),
+          days: Array.isArray(m.days) ? m.days.filter(U.validKey).slice(-30) : [],
+          last5: Array.isArray(m.last5) ? m.last5.slice(-5).map(function (x) { return x === true; }) : [],
+          recoverCorrect: Math.max(0, Math.round(num(m.recoverCorrect, 0))),
+          demotedUntil: U.validKey(m.demotedUntil) ? m.demotedUntil : null,
+          retention: isObj(m.retention) ? {
+            due: U.validKey(m.retention.due) ? m.retention.due : null,
+            percent: m.retention.percent == null ? null : clampInt(m.retention.percent, 0, 100, 0),
+            at: U.validKey(m.retention.at) ? m.retention.at : null,
+            directions: isObj(m.retention.directions) ? {
+              form: m.retention.directions.form == null ? null : clampInt(m.retention.directions.form, 0, 100, 0),
+              meaning: m.retention.directions.meaning == null ? null : clampInt(m.retention.directions.meaning, 0, 100, 0),
+              use: m.retention.directions.use == null ? null : clampInt(m.retention.directions.use, 0, 100, 0)
+            } : null
+          } : null,
+          prior: str(m.prior, "", 20) || null,
+          lastAt: str(m.lastAt, "", 40) || null,
+          state: ["not_started", "learning", "practicing", "consolidating", "mastered"].indexOf(m.state) >= 0 ? m.state : "not_started"
+        };
+      });
+    }
+    if (isObj(raw.prior)) {
+      s.prior = {
+        level: LEVELS.indexOf(raw.prior.level) >= 0 ? raw.prior.level : null,
+        score: raw.prior.score == null ? null : clampInt(raw.prior.score, 0, 100, 0),
+        date: U.validKey(raw.prior.date) ? raw.prior.date : null
+      };
+    }
+    s.contentRevision = clampInt(raw.contentRevision, 0, CONTENT_REVISION, 0);
+    if (isObj(raw.planner)) {
+      s.planner = {
+        date: U.validKey(raw.planner.date) ? raw.planner.date : null,
+        minutes: clampInt(raw.planner.minutes, 5, 60, 10),
+        spent: Math.max(0, Math.round(num(raw.planner.spent, 0))),
+        deferredNewDays: Math.max(0, Math.round(num(raw.planner.deferredNewDays, 0))),
+        why: str(raw.planner.why, "", 200),
+        items: Array.isArray(raw.planner.items) ? raw.planner.items.filter(isObj).slice(0, 12) : []
+      };
+    }
     if (Array.isArray(raw.history)) {
       s.history = raw.history.slice(-60).filter(isObj).map(function (h) {
         return {
-          type: ["lesson", "checkpoint", "reading", "review"].indexOf(h.type) >= 0 ? h.type : "lesson",
+          type: ["lesson", "checkpoint", "reading", "review", "practice"].indexOf(h.type) >= 0 ? h.type : "lesson",
           id: str(h.id, "", 80),
           title: str(h.title, "", 140),
           percent: clampInt(h.percent, 0, 100, 0),
@@ -330,7 +468,7 @@
 
     var ex = memory.exercises[id];
     if (!ex) {
-      ex = { seen: 0, correct: 0, everCorrect: false, last: null };
+      ex = { seen: 0, correct: 0, everCorrect: false, last: null, box: null, due: null };
       memory.exercises[id] = ex;
     }
     var firstEverCorrect = correct && !ex.everCorrect;
@@ -338,6 +476,13 @@
     ex.last = U.todayKey();
     if (correct) ex.correct += 1;
     if (correct) ex.everCorrect = true;
+
+    var today = U.todayKey();
+    var box = typeof ex.box === "number" ? ex.box : 0;
+    if (correct) box = Math.min(box + 1, MAX_BOX);
+    else box = 0;
+    ex.box = box;
+    ex.due = U.addDaysKey(today, correct ? INTERVALS[box] : 1);
 
     touchAnswer(correct);
     touchSkill(skill, correct);
@@ -348,21 +493,43 @@
     return { xp: xp, leveledUp: xpResult.leveledUp, level: xpResult.level };
   }
 
-  function recordReview(wordId, correct) {
+  function recordReview(wordId, correct, opts) {
     var item = memory.srs[wordId];
-    if (!item) return { xp: 0 };
+    if (!item) return { xp: 0, skipped: true };
     var today = U.todayKey();
+    var tomorrow = U.addDaysKey(today, 1);
+    var mode = opts && opts.mode ? String(opts.mode) : "";
     item.seen += 1;
     item.last = today;
+    var changed = false;
+
     if (correct) {
       item.correct += 1;
-      item.box = Math.min(item.box + 1, MAX_BOX);
+      /* Продвижение по коробкам — не чаще одного раза в день. */
+      if (item.advanceDay !== today) {
+        item.advanceDay = today;
+        item.box = Math.min(item.box + 1, MAX_BOX);
+        item.due = U.addDaysKey(today, INTERVALS[item.box]);
+        if (item.box === 0) item.due = tomorrow;
+        changed = true;
+      }
+      /* Воспроизведение подтверждается только самостоятельным вводом: type или gap. */
+      if (mode === "type" || mode === "gap") {
+        item.produced = true;
+      }
     } else {
       item.wrong += 1;
-      item.box = 0;
+      /* Ошибка сбрасывает слово, даже если сегодня оно уже продвинулось.
+         Повторные ошибки того же дня не сбрасывают его снова (идемпотентно). */
+      var needsReset = item.box !== 0 || item.produced === true || item.due !== tomorrow;
+      if (needsReset) {
+        item.box = 0;
+        item.produced = false;
+        item.due = tomorrow;
+        item.advanceDay = today;
+        changed = true;
+      }
     }
-    item.due = correct ? U.addDaysKey(today, INTERVALS[item.box]) : U.addDaysKey(today, 1);
-    if (item.box === 0 && correct) item.due = U.addDaysKey(today, 1);
 
     var canXp = correct && item.lastXpDay !== today;
     if (canXp) item.lastXpDay = today;
@@ -374,7 +541,7 @@
     var xp = canXp ? 4 : 0;
     var res = awardXp(xp);
     save();
-    return { xp: xp, box: item.box, due: item.due, leveledUp: res.leveledUp, level: res.level };
+    return { xp: xp, box: item.box, due: item.due, advanced: changed, leveledUp: res.leveledUp, level: res.level };
   }
 
   function addMistake(exerciseId, given) {
@@ -467,7 +634,7 @@
     var bonus = result.percent >= 70 ? (firstMastery ? 25 : 8) : 0;
     var xpResult = awardXp(bonus);
     memory.history.push({
-      type: "checkpoint", id: id, title: "Проверка: " + (V.course.levelById(mod.level) || {}).code,
+      type: "checkpoint", id: id, title: "Проверка: " + (V.course.levelLabel(V.course.levelById(mod.level)) || ""),
       percent: result.percent, date: U.todayKey(), xp: bonus
     });
     trimHistory();
@@ -509,6 +676,15 @@
     save();
   }
 
+  function logPractice(percent, xp, title) {
+    memory.history.push({
+      type: "practice", id: "practice", title: title || "Смешанная тренировка",
+      percent: percent, date: U.todayKey(), xp: xp || 0
+    });
+    trimHistory();
+    save();
+  }
+
   function markTheorySeen(id) {
     var s = memory.lessons[id];
     if (!s) s = memory.lessons[id] = { attempts: 0, best: 0, last: 0, lastCorrect: 0, lastTotal: 0, mastered: false, theorySeen: false, completedAt: null, lastDate: null };
@@ -532,12 +708,7 @@
   }
 
   function isLevelOpen(levelId) {
-    var idx = levelIndex(levelId);
-    var maxIdx = levelIndex(memory.profile.maxLevel);
-    if (idx < 0) return false;
-    if (idx <= maxIdx) return true;
-    var prev = LEVELS[idx - 1];
-    return checkpointPassed(prev);
+    return LEVELS.indexOf(levelId) >= 0;
   }
 
   function isModuleOpen(mod) {
@@ -545,26 +716,11 @@
     if (mod.type === "checkpoint") {
       return isLevelOpen(mod.level) && levelLessonsComplete(mod.level);
     }
-    if (!isLevelOpen(mod.level)) return false;
-    if (levelIndex(mod.level) < levelIndex(memory.profile.maxLevel)) return true;
-    var mods = V.course.modulesOfLevel(mod.level).filter(function (m) { return m.type !== "checkpoint"; });
-    var idx = mods.map(function (m) { return m.id; }).indexOf(mod.id);
-    if (idx <= 0) return true;
-    var prev = mods[idx - 1];
-    return V.course.lessonsOfModule(prev.id).every(function (l) { return isLessonComplete(l.id); });
+    return isLevelOpen(mod.level);
   }
 
   function isLessonUnlocked(lessonId) {
-    var lesson = V.course.lessonById(lessonId);
-    if (!lesson) return false;
-    if (!isLevelOpen(lesson.level)) return false;
-    if (levelIndex(lesson.level) < levelIndex(memory.profile.maxLevel)) return true;
-    var mod = V.course.moduleById(lesson.module);
-    if (!isModuleOpen(mod)) return false;
-    var list = V.course.lessonsOfModule(lesson.module);
-    var idx = list.map(function (l) { return l.id; }).indexOf(lessonId);
-    if (idx <= 0) return true;
-    return isLessonComplete(list[idx - 1].id);
+    return !!V.course.lessonById(lessonId);
   }
 
   function levelLessonsComplete(levelId) {
@@ -643,32 +799,187 @@
   function currentLevel() {
     var step = nextStep();
     if (step && step.levelId) return step.levelId;
-    if (step && step.kind === "review") return "b1";
+    if (step && step.kind === "review") return "c2";
     return memory.profile.level;
   }
 
   /* ---------- SRS ---------- */
+  function matchBest() { return memory.match && memory.match.best ? memory.match.best : null; }
+  function setMatchBest(seconds) {
+    if (!memory.match) memory.match = { best: null, date: null };
+    var s = Math.max(1, Math.round(seconds));
+    if (!memory.match.best || s < memory.match.best) {
+      memory.match.best = s;
+      memory.match.date = U.todayKey();
+      save();
+      return { best: true, seconds: s };
+    }
+    return { best: false, seconds: memory.match.best };
+  }
+
+  /* Единый вход в изучение: слово попадает в очередь pending (идемпотентно).
+     Уже изучаемые слова (srs) и повторно добавленные не меняются. */
   function addWords(ids) {
-    var added = 0, today = U.todayKey();
+    var added = 0;
     (ids || []).forEach(function (id) {
       if (!V.course.vocabById(id)) return;
-      if (!memory.srs[id]) {
-        memory.srs[id] = { box: 0, due: today, seen: 0, correct: 0, wrong: 0, last: null, lastXpDay: null };
-        added += 1;
-      }
+      if (memory.srs[id]) return;
+      if (memory.pending.indexOf(id) >= 0) return;
+      memory.pending.push(id);
+      added += 1;
     });
     if (added) save();
     return added;
   }
 
+  function pendingIds() {
+    var out = [];
+    (memory.pending || []).forEach(function (id) {
+      if (memory.srs[id]) return;
+      if (out.indexOf(id) >= 0) return;
+      if (!V.course.vocabById(id)) return;
+      out.push(id);
+    });
+    return out;
+  }
+
+  function newStartedToday() {
+    var today = U.todayKey();
+    return Object.keys(memory.srs).filter(function (id) {
+      return memory.srs[id].startedDay === today;
+    }).length;
+  }
+
+  function newLimitRemaining() {
+    return Math.max(0, NEW_WORDS_PER_DAY - newStartedToday());
+  }
+
+  /* Приоритет новых слов: текущий урок и его модуль → слова текущего уровня
+     (сначала из очереди) → остальные слова из очереди. */
+  function pickNewWords(limit) {
+    var remaining = newLimitRemaining();
+    var lim = typeof limit === "number" ? Math.min(limit, remaining) : remaining;
+    if (lim <= 0) return [];
+    var pending = pendingIds();
+    var ordered = [], seen = {};
+    function push(id) {
+      if (!id || seen[id] || memory.srs[id]) return;
+      if (!V.course.vocabById(id)) return;
+      seen[id] = true;
+      ordered.push(id);
+    }
+    var lesson = memory.lastLessonId ? V.course.lessonById(memory.lastLessonId) : null;
+    if (lesson) {
+      (lesson.vocab || []).forEach(push);
+      if (lesson.module && V.course.lessonsOfModule) {
+        V.course.lessonsOfModule(lesson.module).forEach(function (l) {
+          (l.vocab || []).forEach(push);
+        });
+      }
+    }
+    var levelId = (memory.profile && memory.profile.level) || (lesson && lesson.level) || "a1";
+    pending.forEach(function (id) {
+      var w = V.course.vocabById(id);
+      if (w && w.level === levelId) push(id);
+    });
+    V.course.vocabulary.forEach(function (w) {
+      if (w.level === levelId) push(w.id);
+    });
+    pending.forEach(push);
+    return ordered.slice(0, lim);
+  }
+
+  /* Начало изучения: переводит слово из очереди в SRS (box 0) в пределах дневного лимита. */
+  function promoteWords(ids) {
+    var today = U.todayKey();
+    var left = newLimitRemaining();
+    var out = [];
+    (ids || []).forEach(function (id) {
+      if (left <= 0) return;
+      if (!id || out.indexOf(id) >= 0) return;
+      if (memory.srs[id]) return;
+      if (!V.course.vocabById(id)) return;
+      var idx = memory.pending.indexOf(id);
+      if (idx >= 0) memory.pending.splice(idx, 1);
+      memory.srs[id] = {
+        box: 0, due: today, seen: 0, correct: 0, wrong: 0,
+        last: null, lastXpDay: null,
+        produced: false, introduced: false, startedDay: today, advanceDay: null
+      };
+      out.push(id);
+      left -= 1;
+    });
+    if (out.length) save();
+    return out;
+  }
+
+  function markIntroduced(wordId) {
+    var item = memory.srs[wordId];
+    if (!item || item.introduced) return false;
+    item.introduced = true;
+    save();
+    return true;
+  }
+
+  /* ---------- свои слова ---------- */
+  var customSeq = 1;
+
+  function customId() {
+    var id = "user-" + customSeq;
+    customSeq += 1;
+    return id;
+  }
+
+  function registerCustomOnCourse() {
+    if (!V.course || !V.course.registerCustomWord) return;
+    (memory.customWords || []).forEach(function (w) {
+      V.course.registerCustomWord(w);
+    });
+    return memory.customWords.length;
+  }
+
+  function customWords() {
+    return (memory.customWords || []).map(function (w) { return V.course.vocabById(w.id); }).filter(Boolean);
+  }
+
+  function addCustomWord(word, translation) {
+    var w = { id: customId(), word: String(word || "").trim(), translation: String(translation || "").trim() };
+    if (!w.word) return null;
+    if (!memory.customWords) memory.customWords = [];
+    memory.customWords.push(w);
+    registerCustomOnCourse();
+    addWords([w.id]);
+    return w.id;
+  }
+
+  function removeCustomWord(id) {
+    memory.customWords = (memory.customWords || []).filter(function (w) { return w.id !== id; });
+    delete memory.srs[id];
+    memory.pending = (memory.pending || []).filter(function (x) { return x !== id; });
+    save();
+    if (V.course && V.course.unregisterCustomWord) V.course.unregisterCustomWord(id);
+    return true;
+  }
+
   function srsCount() { return Object.keys(memory.srs).length; }
   function srsKnown() {
-    return Object.keys(memory.srs).filter(function (id) { return memory.srs[id].box >= 3; }).length;
+    return Object.keys(memory.srs).filter(function (id) {
+      var w = memory.srs[id];
+      return w.box >= 3 && w.produced === true;
+    }).length;
   }
   function dueWords() {
     var today = U.todayKey();
     return Object.keys(memory.srs).filter(function (id) { return memory.srs[id].due <= today; });
   }
+  function dueExercises() {
+    var today = U.todayKey();
+    return Object.keys(memory.exercises).filter(function (id) {
+      var ex = memory.exercises[id];
+      return ex && ex.due && ex.due <= today && !!V.course.exerciseById(id);
+    }).sort(function (a, b) { return memory.exercises[a].due < memory.exercises[b].due ? -1 : 1; });
+  }
+  function grammarDueCount() { return dueExercises().length; }
   function dueCount() { return dueWords().length; }
   function newWordsCount() {
     return V.course.vocabulary.filter(function (w) { return !memory.srs[w.id]; }).length;
@@ -768,6 +1079,12 @@
   }
   function setSound(on) { memory.settings.sound = !!on; save(); }
   function setMotion(mode) { memory.settings.motion = mode === "reduced" ? "reduced" : "system"; save(); }
+  function setTheme(mode) { memory.settings.theme = ["light", "dark"].indexOf(mode) >= 0 ? mode : "system"; save(); }
+  function setGrade(grade) {
+    var g = parseInt(grade, 10);
+    memory.settings.grade = g >= 2 && g <= 11 ? g : null;
+    save();
+  }
 
   function completeOnboarding(data) {
     if (data.name) memory.profile.name = String(data.name).slice(0, 40);
@@ -866,7 +1183,29 @@
     };
   }
 
+  function applyContentRevision() {
+    if (memory.contentRevision >= CONTENT_REVISION) return false;
+    REVISED_EXERCISES.forEach(function (id) {
+      delete memory.exercises[id];
+      delete memory.mistakes[id];
+    });
+    REVISED_NODES.forEach(function (id) { delete memory.mastery[id]; });
+    memory.contentRevision = CONTENT_REVISION;
+    save();
+    return true;
+  }
+
   load();
+  applyContentRevision();
+  (function () {
+    var max = 0;
+    (memory.customWords || []).forEach(function (w) {
+      var m = /^user-(\d+)$/.exec(w.id || "");
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    customSeq = max + 1;
+  })();
+  registerCustomOnCourse();
 
   V.store = {
     KEY: KEY, VERSION: VERSION, LEVELS: LEVELS, GOALS: GOALS,
@@ -875,20 +1214,25 @@
     addMistake: addMistake, resolveMistake: resolveMistake,
     completeLesson: completeLesson, completeCheckpoint: completeCheckpoint,
     completeReading: completeReading, markTheorySeen: markTheorySeen,
-    logReview: logReview,
+    logReview: logReview, logPractice: logPractice,
     lessonState: lessonState, isLessonComplete: isLessonComplete,
     isLevelOpen: isLevelOpen, isModuleOpen: isModuleOpen, isLessonUnlocked: isLessonUnlocked,
     lessonStatus: lessonStatus, checkpointStatus: checkpointStatus,
     levelProgress: levelProgress, courseProgress: courseProgress,
     checkpointPassed: checkpointPassed, checkpointOfLevel: checkpointOfLevel,
     nextStep: nextStep, currentLevel: currentLevel,
-    addWords: addWords, dueWords: dueWords, dueCount: dueCount, srsCount: srsCount,
-    srsKnown: srsKnown, newWordsCount: newWordsCount, srsBoxCounts: srsBoxCounts,
+    addWords: addWords, pendingIds: pendingIds, pickNewWords: pickNewWords, promoteWords: promoteWords,
+    markIntroduced: markIntroduced, newLimitRemaining: newLimitRemaining, newStartedToday: newStartedToday,
+    NEW_WORDS_PER_DAY: NEW_WORDS_PER_DAY,
+    dueWords: dueWords, dueCount: dueCount, srsCount: srsCount,
+    customWords: customWords, addCustomWord: addCustomWord, removeCustomWord: removeCustomWord,
+    dueExercises: dueExercises, grammarDueCount: grammarDueCount,
+    srsKnown: srsKnown, newWordsCount: newWordsCount, srsBoxCounts: srsBoxCounts, matchBest: matchBest, setMatchBest: setMatchBest,
     streak: streak, todayActivity: todayActivity, goalProgress: goalProgress,
     accuracy: accuracy, skillStats: skillStats, lastDays: lastDays,
     weakLessons: weakLessons, nextDueText: nextDueText,
     levelInfo: levelInfo, awardXp: awardXp,
-    setProfile: setProfile, setGoal: setGoal, setSound: setSound, setMotion: setMotion,
+    setProfile: setProfile, setGoal: setGoal, setSound: setSound, setMotion: setMotion, setTheme: setTheme, setGrade: setGrade,
     completeOnboarding: completeOnboarding, savePlacement: savePlacement,
     unlockAchievement: unlockAchievement,
     exportData: exportData, importData: importData, restoreBackup: restoreBackup,

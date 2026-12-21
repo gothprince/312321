@@ -95,12 +95,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-01-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["meaning"],
         prompt: "I have seen him yesterday.", answer: "I saw him yesterday.",
         explain: "Yesterday — законченное время, поэтому Past Simple saw.",
         audioText: "I saw him yesterday."
       },
       {
-        id: "b1-01-e09", type: "listen", skill: "listening", check: true,
+        id: "b1-01-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.b1-01-e09", audioText: "She has just sent the email.",
         options: ["She has just sent the email.", "She just sent the email.", "She has already sent the email.", "She sent the email yesterday."],
@@ -110,10 +111,24 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-01-e10", type: "choice", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "When ___ you buy that jacket?", options: ["did", "do", "have", "are"], answer: "did",
         explain: "When спрашивает о конкретном моменте, поэтому Past Simple: When did you buy…?",
         audioText: "When did you buy that jacket?"
+      },
+      {
+        id: "b1-01-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Я видел этот фильм раньше, но вчера посмотрел его снова.",
+        answer: "I have seen this film before, but I watched it again yesterday.",
+        accept: ["I've seen this film before, but I watched it again yesterday."],
+        hint: "Опыт без конкретного времени — Present Perfect. Вчера — Past Simple.",
+        explain: "Present Perfect описывает предыдущий опыт, а Past Simple — действие, произошедшее в конкретный момент прошлого."
       }
+    
     ]
   },
   {
@@ -208,12 +223,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-02-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "If it will rain, we will cancel the trip.", answer: "If it rains, we will cancel the trip.",
         explain: "После if не ставится will: if it rains.",
         audioText: "If it rains, we will cancel the trip."
       },
       {
-        id: "b1-02-e09", type: "listen", skill: "listening", check: true,
+        id: "b1-02-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.b1-02-e09", audioText: "I'll text you when I arrive.",
         options: ["I'll text you when I arrive.", "I'll text you when I will arrive.", "I text you when I arrive.", "I'll call you when I arrive."],
@@ -223,10 +239,24 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-02-e10", type: "choice", skill: "grammar", check: true,
+        assesses: ["meaning"],
         prompt: "Unless we leave now, we ___ late.", options: ["will be", "are", "be", "would be"], answer: "will be",
         explain: "Главная часть: will be. Unless = if not.",
         audioText: "Unless we leave now, we will be late."
+      },
+      {
+        id: "b1-02-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Если завтра будет солнечно, мы поедем на пляж.",
+        answer: "If it is sunny tomorrow, we will go to the beach.",
+        accept: ["If it is sunny tomorrow, we'll go to the beach."],
+        hint: "После if в First Conditional используется Present Simple, в главной части — will.",
+        explain: "First Conditional описывает реальную возможную ситуацию в будущем: if + Present Simple, will + V1."
       }
+    
     ]
   },
   {
@@ -325,12 +355,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-03-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "He should to study more.", answer: "He should study more.",
         explain: "После should не нужен to.",
         audioText: "He should study more."
       },
       {
-        id: "b1-03-e09", type: "listen", skill: "listening", check: true,
+        id: "b1-03-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.b1-03-e09", audioText: "You have to book a table in advance.",
         options: ["You have to book a table in advance.", "You must book a table in advance.", "You should book a table in advance.", "You don't have to book a table."],
@@ -340,10 +371,24 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-03-e10", type: "choice", skill: "grammar", check: true,
+        assesses: ["meaning"],
         prompt: "You ___ park here. It's not allowed.", options: ["mustn't", "don't have to", "shouldn't", "needn't"], answer: "mustn't",
         explain: "Not allowed — запрещено, поэтому mustn't.",
         audioText: "You mustn't park here."
+      },
+      {
+        id: "b1-03-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Тебе не обязательно приходить рано, но тебе следует принести паспорт.",
+        answer: "You don't have to come early, but you should bring your passport.",
+        accept: ["You do not have to come early, but you should bring your passport."],
+        hint: "Отсутствие обязанности — don't have to. Совет — should.",
+        explain: "Don't have to означает отсутствие необходимости, а should используется для рекомендации или совета."
       }
+    
     ]
   },
   {
@@ -444,12 +489,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-04-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "The letter was wrote by Tom.", answer: "The letter was written by Tom.",
         explain: "Write → written. После was нужна третья форма.",
         audioText: "The letter was written by Tom."
       },
       {
-        id: "b1-04-e09", type: "listen", skill: "listening", check: true,
+        id: "b1-04-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.b1-04-e09", audioText: "The tickets are sold online.",
         options: ["The tickets are sold online.", "The tickets sell online.", "The tickets were sold online.", "The ticket is sold online."],
@@ -459,10 +505,23 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "b1-04-e10", type: "choice", skill: "grammar", check: true,
+        assesses: ["meaning"],
         prompt: "The museum ___ by thousands of people every year.", options: ["is visited", "visits", "visited", "is visiting"], answer: "is visited",
         explain: "Музей не посещает сам — его посещают. Present Simple Passive: is visited.",
         audioText: "The museum is visited by thousands of people every year."
+      },
+      {
+        id: "b1-04-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Эти письма отправляют каждый понедельник.",
+        answer: "These letters are sent every Monday.",
+        hint: "Письма получают действие. Для Present Simple Passive используется are + V3.",
+        explain: "Passive Voice используется, когда важно действие над объектом, а не тот, кто его выполняет. Present Simple Passive: am/is/are + V3."
       }
+    
     ]
   }
 ]);

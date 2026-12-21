@@ -5,7 +5,7 @@
 
   C.levels = [
     {
-      id: "a1", code: "A1", cefr: "Beginner", title: "Первые шаги",
+      id: "a1", code: "A1", cefr: "Beginner", title: "Первые шаги", grade: "2–5",
       desc: "Простое настоящее, знакомство, дом и повседневные умения.",
       canDo: [
         "Представиться и рассказать о себе",
@@ -15,7 +15,7 @@
       ]
     },
     {
-      id: "a2", code: "A2", cefr: "Elementary", title: "Быт и прошлое",
+      id: "a2", code: "A2", cefr: "Elementary", title: "Быт и прошлое", grade: "6–7",
       desc: "Прошлое, планы, сравнения и первый опыт.",
       canDo: [
         "Рассказать, что было вчера",
@@ -26,13 +26,46 @@
       ]
     },
     {
-      id: "b1", code: "B1", cefr: "Intermediate", title: "Свободнее",
+      id: "b1", code: "B1", cefr: "Intermediate", title: "Свободнее", grade: "8–9",
       desc: "Точность времён, условия, обязанности и пассив.",
       canDo: [
         "Различать завершённое прошлое и результат",
         "Обсуждать условия и последствия",
         "Говорить об обязанностях и советах",
         "Понимать и строить пассивные конструкции"
+      ]
+    },
+    {
+      id: "b2", code: "B2", cefr: "Upper-Intermediate", title: "Уверенно и тонко", grade: "10–11",
+      desc: "Косвенная речь, сложные условия, придаточные, герундий и модальность.",
+      canDo: [
+        "Передавать чужие слова точно",
+        "Обсуждать нереальные условия",
+        "Строить сложные придаточные",
+        "Выбирать between gerund and infinitive",
+        "Предполагать, что было в прошлом"
+      ]
+    },
+    {
+      id: "c1", code: "C1", cefr: "Advanced", title: "Свободно и точно", grade: "11+", gradeGroup: "c1-c2",
+      desc: "Нарративные времена, инверсия, смешанные условия, эмфаза и смягчение.",
+      canDo: [
+        "Рассказывать о прошлом с точной последовательностью",
+        "Делать акцент на важном с помощью инверсии",
+        "Строить смешанные условные предложения",
+        "Выделять мысль через cleft-конструкции",
+        "Смягчать и уточнять высказывания"
+      ]
+    },
+    {
+      id: "c2", code: "C2", cefr: "Mastery", title: "Мастерство", grade: "11+", gradeGroup: "c1-c2",
+      desc: "Сослагательное наклонение, эллипсис, идиомы, стиль и регистр.",
+      canDo: [
+        "Использовать сослагательное наклонение",
+        "Сокращать предложения без потери смысла",
+        "Применять фразовые глаголы в стиле",
+        "Употреблять устойчивые сочетания и идиомы",
+        "Менять регистр речи по ситуации"
       ]
     }
   ];
@@ -80,6 +113,45 @@
       id: "b1-check", level: "b1", type: "checkpoint", title: "Проверка B1",
       desc: "Десять заданий по всему уровню без подсказок.",
       sourceModules: ["b1-m1", "b1-m2"]
+    },
+    {
+      id: "b2-m1", level: "b2", type: "module", number: "08", title: "Тонкость",
+      desc: "Косвенная речь и сложные условия."
+    },
+    {
+      id: "b2-m2", level: "b2", type: "module", number: "09", title: "Стиль",
+      desc: "Придаточные, герундий и модальность."
+    },
+    {
+      id: "b2-check", level: "b2", type: "checkpoint", title: "Проверка B2",
+      desc: "Десять заданий по всему уровню без подсказок.",
+      sourceModules: ["b2-m1", "b2-m2"]
+    },
+    {
+      id: "c1-m1", level: "c1", type: "module", number: "10", title: "Нюансы",
+      desc: "Нарративные времена, инверсия и смешанные условия."
+    },
+    {
+      id: "c1-m2", level: "c1", type: "module", number: "11", title: "Речь и стиль",
+      desc: "Cleft-конструкции, смягчение и уточнение."
+    },
+    {
+      id: "c1-check", level: "c1", type: "checkpoint", title: "Проверка C1",
+      desc: "Десять заданий по всему уровню без подсказок.",
+      sourceModules: ["c1-m1", "c1-m2"]
+    },
+    {
+      id: "c2-m1", level: "c2", type: "module", number: "12", title: "Точность",
+      desc: "Сослагательное наклонение, эллипсис и фразовые глаголы."
+    },
+    {
+      id: "c2-m2", level: "c2", type: "module", number: "13", title: "Гибкость",
+      desc: "Устойчивые сочетания, идиомы и регистр речи."
+    },
+    {
+      id: "c2-check", level: "c2", type: "checkpoint", title: "Проверка C2",
+      desc: "Десять заданий по всему уровню без подсказок.",
+      sourceModules: ["c2-m1", "c2-m2"]
     }
   ];
 
@@ -87,6 +159,7 @@
   C.vocabulary = [];
   C.readings = [];
   C.placement = [];
+  C.topics = [];
 
   var lessonMap = null, moduleMap = null, levelMap = null, exerciseMap = null, vocabMap = null, readingMap = null;
 
@@ -101,6 +174,11 @@
   function ensure() { if (!lessonMap) buildMaps(); }
 
   C.levelById = function (id) { ensure(); return levelMap[id] || null; };
+  C.levelLabel = function (level) { return level && level.grade ? level.grade : (level ? level.code : ""); };
+  C.levelGroupLabel = function (level) {
+    if (!level) return "";
+    return level.gradeGroup === "c1-c2" ? "C1–C2" : level.code;
+  };
   C.moduleById = function (id) { ensure(); return moduleMap[id] || null; };
   C.lessonById = function (id) { ensure(); return lessonMap[id] || null; };
   C.exerciseById = function (id) { ensure(); return exerciseMap[id] || null; };
@@ -130,6 +208,28 @@
   };
   C.vocabForLesson = function (lesson) {
     return (lesson.vocab || []).map(function (id) { return C.vocabById(id); }).filter(Boolean);
+  };
+  C.registerCustomWord = function (w) {
+    ensure();
+    if (!w || !w.id || !w.word) return;
+    if (!vocabMap[w.id]) {
+      var full = {
+        id: w.id, word: w.word, translation: w.translation || "", transcription: w.transcription || "",
+        pos: "своё слово", category: "Мои слова", level: "a1", example: "", exampleRu: "",
+        custom: true, ru: w.ru || ""
+      };
+      C.vocabulary.push(full);
+      vocabMap[w.id] = full;
+    } else if (vocabMap[w.id]) {
+      vocabMap[w.id].word = w.word;
+      vocabMap[w.id].translation = w.translation || "";
+    }
+  };
+  C.unregisterCustomWord = function (id) {
+    ensure();
+    var idx = C.vocabulary.indexOf(vocabMap[id]);
+    if (idx >= 0) C.vocabulary.splice(idx, 1);
+    delete vocabMap[id];
   };
   C.catalogue = function () { ensure(); return { lessons: lessonMap, exercises: exerciseMap, vocab: vocabMap }; };
 

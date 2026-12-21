@@ -22,6 +22,7 @@
   }
 
   var openModals = 0;
+  var closeStack = [];
 
   function modal(opts) {
     var root = document.getElementById("modalRoot");
@@ -80,6 +81,8 @@
     function close() {
       if (closed) return;
       closed = true;
+      var at = closeStack.indexOf(close);
+      if (at >= 0) closeStack.splice(at, 1);
       document.removeEventListener("keydown", onKey);
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       openModals = Math.max(0, openModals - 1);
@@ -87,12 +90,19 @@
       if (previous && previous.focus) { try { previous.focus({ preventScroll: true }); } catch (e) {} }
       if (opts.onClose) opts.onClose();
     }
+    closeStack.push(close);
 
     overlay.addEventListener("mousedown", function (e) {
       if (e.target === overlay) close();
     });
     setTimeout(function () { U.focusFirst(box); }, 20);
     return { close: close, element: box, body: body };
+  }
+
+  function closeModals() {
+    closeStack.slice().forEach(function (close) {
+      try { close(); } catch (e) {}
+    });
   }
 
   function confirm(opts) {
@@ -182,6 +192,7 @@
       V.audio.play(id, { text: text, slow: o.slow }).then(function (res) {
         if (!res || res.ok) return;
         if (res.reason === "muted") toast("Звук выключен. Включите его в настройках.", "info");
+        else if (res.reason === "no-tts") toast("Озвучка недоступна в этом браузере.", "info");
         else if (res.reason === "missing" || res.reason === "playback") toast("Аудиофайл не найден. Проверьте папку audio.", "error");
         else toast("Браузер не смог воспроизвести звук.", "error");
       });
@@ -236,6 +247,7 @@
   V.ui = {
     toast: toast,
     modal: modal,
+    closeModals: closeModals,
     confirm: confirm,
     progress: progress,
     ring: ring,

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Верста">
 <meta name="theme-color" content="#1F5C4A">
 <meta name="description" content="Верста — офлайн-платформа для изучения английского по уровням A1, A2 и B1: короткие уроки, практика с объяснениями, повторение слов и честный прогресс.">
 <title>Верста — английский шаг за шагом</title>
@@ -12,6 +16,19 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/screens.css">
 <link rel="stylesheet" href="css/lesson.css">
+<link rel="stylesheet" href="css/theme-dark.css">
+<script>
+(function () {
+  try {
+    var raw = localStorage.getItem("versta.v1");
+    var theme = raw ? (JSON.parse(raw).settings || {}).theme : "";
+    var system = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (theme === "dark" || (!theme && system) || theme === "system" && system) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#view">Перейти к содержимому</a>
@@ -50,6 +67,9 @@
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8.5V15"/></symbol>
 </svg>
 
 <div class="app-shell" id="appShell">
@@ -64,16 +84,11 @@
     </div>
 
     <nav class="side-nav" aria-label="Основная навигация">
-      <p class="nav-label">Учёба</p>
+      <p class="nav-label">Главное</p>
       <a class="nav-item" href="#/" data-nav="home"><svg class="ico"><use href="#i-home"/></svg><span>Главная</span></a>
-      <a class="nav-item" href="#/course" data-nav="course"><svg class="ico"><use href="#i-map"/></svg><span>Карта курса</span></a>
-      <a class="nav-item" href="#/review" data-nav="review"><svg class="ico"><use href="#i-repeat"/></svg><span>Повторение</span><b class="nav-badge" id="navDue" hidden>0</b></a>
-      <p class="nav-label">Библиотека</p>
-      <a class="nav-item" href="#/dictionary" data-nav="dictionary"><svg class="ico"><use href="#i-book"/></svg><span>Словарь</span></a>
-      <a class="nav-item" href="#/reading" data-nav="reading"><svg class="ico"><use href="#i-read"/></svg><span>Чтение</span></a>
-      <p class="nav-label">Прогресс</p>
-      <a class="nav-item" href="#/stats" data-nav="stats"><svg class="ico"><use href="#i-chart"/></svg><span>Статистика</span></a>
-      <a class="nav-item" href="#/achievements" data-nav="achievements"><svg class="ico"><use href="#i-medal"/></svg><span>Достижения</span></a>
+      <a class="nav-item" href="#/course" data-nav="course"><svg class="ico"><use href="#i-map"/></svg><span>Учиться</span></a>
+      <a class="nav-item" href="#/review" data-nav="review"><svg class="ico"><use href="#i-repeat"/></svg><span>Повторить</span><b class="nav-badge" id="navDue" hidden>0</b></a>
+      <button type="button" class="nav-item" id="moreBtnSide" aria-haspopup="dialog"><svg class="ico"><use href="#i-more"/></svg><span>Ещё</span></button>
     </nav>
 
     <div class="sidebar-foot">
@@ -99,14 +114,15 @@
       </div>
       <div class="topbar-right">
         <span class="metric" id="streakChip" title="Дни занятий подряд">
-          <svg class="ico"><use href="#i-spark"/></svg><b id="streakValue">0</b><span class="metric-cap">дней</span>
+          <svg class="ico"><use href="#i-spark"/></svg><b id="streakValue">0</b><span class="metric-cap" id="streakCap">дней</span>
         </span>
         <span class="metric" id="xpChip" title="Опыт">
-          <span class="xp-mark">XP</span><b id="xpValue">0</b>
+          <span class="xp-mark">Опыт</span><b id="xpValue">0</b>
         </span>
         <span class="metric metric-level" id="levelChip" title="Уровень">
           <span class="level-mark" id="levelValue">1</span><span class="metric-cap">уровень</span>
         </span>
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Поиск по курсу (Ctrl+K)" title="Поиск (Ctrl+K)"><svg class="ico"><use href="#i-search"/></svg></button>
         <a class="icon-btn" href="#/settings" aria-label="Настройки"><svg class="ico"><use href="#i-settings"/></svg></a>
       </div>
     </header>
@@ -127,11 +143,15 @@
 
 <nav class="tabbar" id="tabbar" aria-label="Навигация">
   <a href="#/" data-nav="home"><svg class="ico"><use href="#i-home"/></svg><span>Главная</span></a>
-  <a href="#/course" data-nav="course"><svg class="ico"><use href="#i-map"/></svg><span>Курс</span></a>
+  <a href="#/course" data-nav="course"><svg class="ico"><use href="#i-map"/></svg><span>Учиться</span></a>
   <a href="#/review" data-nav="review"><span class="tab-icon-wrap"><svg class="ico"><use href="#i-repeat"/></svg><b class="tab-dot" id="tabDue" hidden>0</b></span><span>Повтор</span></a>
-  <a href="#/dictionary" data-nav="dictionary"><svg class="ico"><use href="#i-book"/></svg><span>Слова</span></a>
   <button type="button" id="moreBtn" aria-haspopup="dialog"><svg class="ico"><use href="#i-more"/></svg><span>Ещё</span></button>
 </nav>
+
+<button class="theme-fab" type="button" id="themeBtn" aria-label="Переключить тему" title="Светлая или тёмная тема">
+  <svg class="ico theme-ico-sun"><use href="#i-sun"/></svg>
+  <svg class="ico theme-ico-moon"><use href="#i-moon"/></svg>
+</button>
 
 <div id="modalRoot"></div>
 <div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
@@ -142,27 +162,45 @@
 <script src="js/data/lessons-a2-1.js"></script>
 <script src="js/data/lessons-a2-2.js"></script>
 <script src="js/data/lessons-b1.js"></script>
+<script src="js/data/lessons-b2.js"></script>
+<script src="js/data/lessons-c1.js"></script>
+<script src="js/data/lessons-c2.js"></script>
+<script src="js/data/topics.js"></script>
+<script src="js/data/spotlight.js"></script>
 <script src="js/data/vocab.js"></script>
+<script src="js/data/vocab-ru.js"></script>
 <script src="js/data/reading.js"></script>
 <script src="js/data/placement.js"></script>
 <script src="js/data/audio-manifest.js"></script>
 <script src="js/core/util.js"></script>
 <script src="js/core/grading.js"></script>
 <script src="js/core/store.js"></script>
+<script src="js/core/knowledge.js"></script>
+<script src="js/core/mastery.js"></script>
+<script src="js/core/planner.js"></script>
 <script src="js/core/achievements.js"></script>
 <script src="js/core/audio.js"></script>
 <script src="js/core/session.js"></script>
 <script src="js/core/components.js"></script>
+<script src="js/core/search.js"></script>
 <script src="js/core/runner.js"></script>
 <script src="js/screens/onboarding.js"></script>
 <script src="js/screens/dashboard.js"></script>
 <script src="js/screens/course.js"></script>
 <script src="js/screens/lesson.js"></script>
+<script src="js/screens/practice.js"></script>
+<script src="js/screens/topics.js"></script>
+<script src="js/screens/spotlight.js"></script>
+<script src="js/screens/diagnose.js"></script>
 <script src="js/screens/review.js"></script>
 <script src="js/screens/dictionary.js"></script>
+<script src="js/screens/cards.js"></script>
+<script src="js/screens/match.js"></script>
 <script src="js/screens/reading.js"></script>
 <script src="js/screens/placement.js"></script>
 <script src="js/screens/stats.js"></script>
+<script src="js/screens/knowledge.js"></script>
+<script src="js/screens/games.js"></script>
 <script src="js/screens/achievements.js"></script>
 <script src="js/screens/settings.js"></script>
 <script src="js/app.js"></script>

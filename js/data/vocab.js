@@ -1,4 +1,4 @@
-/* Верста — словарь курса: 75 единиц */
+/* Верста — словарь курса: 250 единиц (promise-v и unless-c объединены с promise и unless) */
 (function () {
   "use strict";
   var words = [
@@ -53,14 +53,14 @@
     { id: "plan", word: "plan", translation: "план", transcription: "/plæn/", pos: "существительное", example: "We have a plan for the weekend.", exampleRu: "У нас есть план на выходные.", category: "Планы", level: "a2", note: "Plan — также глагол «планировать»." },
     { id: "decide", word: "decide", translation: "решать", transcription: "/dɪˈsaɪd/", pos: "глагол", example: "I can't decide what to order.", exampleRu: "Я не могу решить, что заказать.", category: "Планы", level: "a2" },
     { id: "tomorrow", word: "tomorrow", translation: "завтра", transcription: "/təˈmɒrəʊ/", pos: "наречие", example: "I will call you tomorrow.", exampleRu: "Я позвоню тебе завтра.", category: "Время", level: "a2" },
-    { id: "probably", word: "probably", translation: "вероятно", transcription: "/ˈprɒbəbli/", pos: "наречие", example: "It will probably rain later.", exampleRu: "Вероятно, позже пойдёт дождь.", category: "Время", level: "a2" },
+    { id: "probably", word: "probably", translation: "вероятно", transcription: "/ˈprɒbəbli/", pos: "наречие", example: "It will probably rain later.", exampleRu: "Вероятно, позже пойдёт дождь.", category: "Модальность", level: "a2" },
     { id: "promise", word: "promise", translation: "обещать", transcription: "/ˈprɒmɪs/", pos: "глагол", example: "I promise I won't be late.", exampleRu: "Обещаю, я не опоздаю.", category: "Общение", level: "a2", note: "Promise — также существительное «обещание»." },
 
     { id: "fast", word: "fast", translation: "быстрый", transcription: "/fɑːst/", pos: "прилагательное", example: "This train is fast.", exampleRu: "Этот поезд быстрый.", category: "Сравнения", level: "a2", accept: ["quick"], note: "Fast — и прилагательное, и наречие." },
     { id: "expensive", word: "expensive", translation: "дорогой", transcription: "/ɪkˈspensɪv/", pos: "прилагательное", example: "This watch is very expensive.", exampleRu: "Эти часы очень дорогие.", category: "Сравнения", level: "a2" },
     { id: "tall", word: "tall", translation: "высокий", transcription: "/tɔːl/", pos: "прилагательное", example: "My brother is very tall.", exampleRu: "Мой брат очень высокий.", category: "Сравнения", level: "a2", note: "Tall — о людях и зданиях; high — о горах и уровнях." },
     { id: "bad", word: "bad", translation: "плохой", transcription: "/bæd/", pos: "прилагательное", example: "The weather is bad today.", exampleRu: "Сегодня плохая погода.", category: "Сравнения", level: "a2", note: "Сравнения: worse — the worst." },
-    { id: "interesting", word: "interesting", translation: "интересный", transcription: "/ˈɪntrəstɪŋ/", pos: "прилагательное", example: "This book is very interesting.", exampleRu: "Эта книга очень интересная.", category: "Сравнения", level: "a2" },
+    { id: "interesting", word: "interesting", translation: "интересный", transcription: "/ˈɪntrəstɪŋ/", pos: "прилагательное", example: "She told an interesting story.", exampleRu: "Она рассказала интересную историю.", category: "Сравнения", level: "a2" },
 
     { id: "ever", word: "ever", translation: "когда-либо", transcription: "/ˈevə/", pos: "наречие", example: "Have you ever been to London?", exampleRu: "Ты когда-нибудь был в Лондоне?", category: "Опыт", level: "a2" },
     { id: "already", word: "already", translation: "уже", transcription: "/ɔːlˈredi/", pos: "наречие", example: "She has already finished her work.", exampleRu: "Она уже закончила работу.", category: "Опыт", level: "a2" },
@@ -78,13 +78,13 @@
     { id: "unless", word: "unless", translation: "если не", transcription: "/ənˈles/", pos: "союз", example: "Unless you study, you won't pass.", exampleRu: "Если не будешь учиться, не сдашь.", category: "Грамматика", level: "b1" },
     { id: "arrive", word: "arrive", translation: "прибывать", transcription: "/əˈraɪv/", pos: "глагол", example: "I'll text you when I arrive.", exampleRu: "Я напишу тебе, когда приеду.", category: "Путешествия", level: "b1" },
     { id: "hurry", word: "hurry", translation: "торопиться", transcription: "/ˈhʌri/", pos: "глагол", example: "If you don't hurry, you'll miss the train.", exampleRu: "Если не поторопишься, опоздаешь на поезд.", category: "Действия", level: "b1", accept: ["rush"] },
-    { id: "miss", word: "miss", translation: "пропустить", transcription: "/mɪs/", pos: "глагол", example: "Hurry up or you'll miss the bus.", exampleRu: "Поторопись, иначе опоздаешь на автобус.", category: "Действия", level: "b1", note: "Miss — пропустить; скучать по кому-то." },
+    { id: "miss", word: "miss", translation: "пропустить", transcription: "/mɪs/", pos: "глагол", example: "Hurry up or you'll miss the bus.", exampleRu: "Поторопись, иначе пропустишь автобус.", category: "Действия", level: "b1", note: "Miss — пропустить; скучать по кому-то." },
 
     { id: "must", word: "must", translation: "должен", transcription: "/mʌst/", pos: "модальный глагол", example: "You must show your passport.", exampleRu: "Вы должны показать паспорт.", category: "Грамматика", level: "b1" },
     { id: "should", word: "should", translation: "следует", transcription: "/ʃʊd/", pos: "модальный глагол", example: "You should rest more.", exampleRu: "Тебе следует больше отдыхать.", category: "Грамматика", level: "b1" },
-    { id: "allowed", word: "allowed", translation: "разрешено", transcription: "/əˈlaʊd/", pos: "прилагательное", example: "You are not allowed to park here.", exampleRu: "Здесь нельзя парковаться.", category: "Грамматика", level: "b1", accept: ["permitted"] },
+    { id: "allowed", word: "allowed", translation: "разрешённый, разрешено", transcription: "/əˈlaʊd/", pos: "прилагательное", example: "You are not allowed to park here.", exampleRu: "Здесь нельзя парковаться.", category: "Грамматика", level: "b1", accept: ["permitted"] },
     { id: "uniform", word: "uniform", translation: "форма", transcription: "/ˈjuːnɪfɔːm/", pos: "существительное", example: "We have to wear a uniform at school.", exampleRu: "Мы должны носить форму в школе.", category: "Быт", level: "b1" },
-    { id: "advance", word: "advance", translation: "заранее", transcription: "/ədˈvɑːns/", pos: "существительное", example: "You have to book a table in advance.", exampleRu: "Столик нужно бронировать заранее.", category: "Время", level: "b1", note: "In advance — заранее." },
+    { id: "advance", word: "advance", translation: "продвижение, аванс; in advance — заранее", transcription: "/ədˈvɑːns/", pos: "существительное", example: "You have to book a table in advance.", exampleRu: "Столик нужно бронировать заранее (in advance).", category: "Время", level: "b1", note: "In advance — заранее; отдельное существительное advance — продвижение, аванс." },
 
     { id: "build", word: "build", translation: "строить", transcription: "/bɪld/", pos: "глагол", example: "They plan to build a new school.", exampleRu: "Они планируют построить новую школу.", category: "Действия", level: "b1", accept: ["construct"], note: "Build → built → built." },
     { id: "write", word: "write", translation: "писать", transcription: "/raɪt/", pos: "глагол", example: "I write emails every day.", exampleRu: "Я пишу письма каждый день.", category: "Действия", level: "b1", note: "Write → wrote → written." },
@@ -94,4 +94,217 @@
   ];
 
   window.VERSTA_COURSE.vocabulary.push.apply(window.VERSTA_COURSE.vocabulary, words);
+  window.VERSTA_COURSE.vocabulary.push.apply(
+    window.VERSTA_COURSE.vocabulary,
+    [
+      { id: "claim", word: "claim", translation: "утверждать", transcription: "/kleɪm/", pos: "глагол", example: "He didn't claim to be innocent.", exampleRu: "Он не утверждал, что невиновен.", category: "Слова и мысли", level: "b2" },
+      { id: "admit", word: "admit", translation: "признавать", transcription: "/ədˈmɪt/", pos: "глагол", example: "She had to admit her mistake.", exampleRu: "Ей пришлось признать свою ошибку.", category: "Слова и мысли", level: "b2" },
+      { id: "deny", word: "deny", translation: "отрицать", transcription: "/dɪˈnaɪ/", pos: "глагол", example: "He chose to deny everything.", exampleRu: "Он решил всё отрицать.", category: "Слова и мысли", level: "b2" },
+      { id: "mention", word: "mention", translation: "упоминать", transcription: "/ˈmenʃn/", pos: "глагол", example: "She will mention the change in her report.", exampleRu: "Она упомянет изменение в своём отчёте.", category: "Слова и мысли", level: "b2" },
+
+      { id: "provided", word: "provided", translation: "при условии, что", transcription: "/prəˈvaɪdɪd/", pos: "союз", example: "You can borrow the car provided that you return it.", exampleRu: "Ты можешь взять машину при условии, что вернёшь её.", category: "Связки", level: "b2" },
+      { id: "regret", word: "regret", translation: "сожалеть", transcription: "/rɪˈɡret/", pos: "глагол", example: "I regret not studying harder.", exampleRu: "Я сожалею, что не учился усерднее.", category: "Чувства", level: "b2" },
+      { id: "warn", word: "warn", translation: "предупреждать", transcription: "/wɔːn/", pos: "глагол", example: "I must warn you about the storm.", exampleRu: "Я должен предупредить вас о шторме.", category: "Слова и мысли", level: "b2" },
+      { id: "suppose", word: "suppose", translation: "полагать", transcription: "/səˈpəʊz/", pos: "глагол", example: "I suppose he is right.", exampleRu: "Я полагаю, он прав.", category: "Слова и мысли", level: "b2" },
+
+      { id: "whose", word: "whose", translation: "чей", transcription: "/huːz/", pos: "местоимение", example: "Whose jacket is this?", exampleRu: "Чья это куртка?", category: "Связки", level: "b2" },
+      { id: "alternatively", word: "alternatively", translation: "в качестве альтернативы", transcription: "/ɔːlˈtɜːnətɪvli/", pos: "наречие", example: "We can walk, or alternatively take a taxi.", exampleRu: "Мы можем пойти пешком или, как вариант, взять такси.", category: "Связки", level: "b2" },
+      { id: "however", word: "however", translation: "однако", transcription: "/haʊˈevə/", pos: "наречие", example: "It was expensive; however, it was worth it.", exampleRu: "Это было дорого; однако оно того стоило.", category: "Связки", level: "b2" },
+      { id: "relative", word: "relative", translation: "родственник", transcription: "/ˈrelətɪv/", pos: "существительное", example: "Every relative came to the family dinner.", exampleRu: "Каждый родственник пришёл на семейный ужин.", category: "Люди", level: "b2" },
+      { id: "where", word: "where", translation: "где", transcription: "/weə/", pos: "наречие", example: "This is the shop where I work.", exampleRu: "Это магазин, где я работаю.", category: "Связки", level: "b2" },
+
+      { id: "suggest", word: "suggest", translation: "предлагать, советовать", transcription: "/səˈdʒest/", pos: "глагол", example: "I suggest taking a short break.", exampleRu: "Я предлагаю сделать короткий перерыв.", category: "Слова и мысли", level: "b2" },
+      { id: "recommend", word: "recommend", translation: "рекомендовать", transcription: "/ˌrekəˈmend/", pos: "глагол", example: "I recommend reading this book.", exampleRu: "Я рекомендую прочитать эту книгу.", category: "Слова и мысли", level: "b2" },
+      { id: "avoid", word: "avoid", translation: "избегать", transcription: "/əˈvɔɪd/", pos: "глагол", example: "Try to avoid driving in rush hour.", exampleRu: "Старайся избегать поездок в час пик.", category: "Действия", level: "b2" },
+      { id: "offer", word: "offer", translation: "предлагать, угощать", transcription: "/ˈɒfə/", pos: "глагол", example: "They offer free coffee in the office.", exampleRu: "В офисе предлагают бесплатный кофе.", category: "Действия", level: "b2", note: "Offer — ещё и существительное «предложение»." },
+      { id: "manage", word: "manage", translation: "удаваться, справляться", transcription: "/ˈmænɪdʒ/", pos: "глагол", example: "I don't know how to manage all these tasks.", exampleRu: "Я не знаю, как справиться со всеми этими задачами.", category: "Действия", level: "b2" },
+
+      { id: "might", word: "might", translation: "мог бы, возможно", transcription: "/maɪt/", pos: "модальный глагол", example: "She might be at home.", exampleRu: "Возможно, она дома.", category: "Модальность", level: "b2" },
+      { id: "doubt", word: "doubt", translation: "сомнение", transcription: "/daʊt/", pos: "существительное", example: "There is no doubt about it.", exampleRu: "В этом нет сомнений.", category: "Слова и мысли", level: "b2" },
+      { id: "certainly", word: "certainly", translation: "определённо", transcription: "/ˈsɜːtnli/", pos: "наречие", example: "He will certainly come.", exampleRu: "Он определённо придёт.", category: "Модальность", level: "b2" },
+      { id: "deduce", word: "deduce", translation: "делать вывод", transcription: "/dɪˈdjuːs/", pos: "глагол", example: "We can deduce the answer from the clues.", exampleRu: "Мы можем вывести ответ из подсказок.", category: "Слова и мысли", level: "b2" },
+      { id: "perhaps", word: "perhaps", translation: "возможно, может быть", transcription: "/pəˈhæps/", pos: "наречие", example: "Perhaps we should leave now.", exampleRu: "Возможно, нам пора уходить.", category: "Модальность", level: "b2" },
+
+      { id: "memory", word: "memory", translation: "память", transcription: "/ˈmeməri/", pos: "существительное", example: "He has a good memory for names.", exampleRu: "У него хорошая память на имена.", category: "Слова и мысли", level: "b2" },
+      { id: "repeat", word: "repeat", translation: "повторять", transcription: "/rɪˈpiːt/", pos: "глагол", example: "Please repeat the question.", exampleRu: "Пожалуйста, повторите вопрос.", category: "Действия", level: "b2" },
+      { id: "recall", word: "recall", translation: "вспоминать", transcription: "/rɪˈkɔːl/", pos: "глагол", example: "I can't recall his name.", exampleRu: "Я не могу вспомнить его имя.", category: "Слова и мысли", level: "b2" },
+      { id: "rule", word: "rule", translation: "правило", transcription: "/ruːl/", pos: "существительное", example: "There is a simple rule for this case.", exampleRu: "Для этого случая есть простое правило.", category: "Учёба и работа", level: "b2" },
+      { id: "practice", word: "practice", translation: "практика, тренировка", transcription: "/ˈpræktɪs/", pos: "существительное", example: "Practice makes perfect.", exampleRu: "Практика ведёт к совершенству.", category: "Учёба и работа", level: "b2", note: "Practice — ещё и глагол «тренироваться, практиковать»." },
+
+      { id: "planner", word: "planner", translation: "планировщик, проектировщик", transcription: "/ˈplænə/", pos: "существительное", example: "The city planner showed us the new district.", exampleRu: "Городской проектировщик показал нам новый район.", category: "Дом и город", level: "b2" },
+      { id: "environment", word: "environment", translation: "окружающая среда", transcription: "/ɪnˈvaɪrənmənt/", pos: "существительное", example: "We should protect the environment.", exampleRu: "Мы должны защищать окружающую среду.", category: "Природа", level: "b2" },
+      { id: "journey", word: "journey", translation: "поездка, путь", transcription: "/ˈdʒɜːni/", pos: "существительное", example: "The journey took two hours.", exampleRu: "Дорога заняла два часа.", category: "Город и путешествия", level: "b2" },
+      { id: "network", word: "network", translation: "сеть", transcription: "/ˈnetwɜːk/", pos: "существительное", example: "The city has a good transport network.", exampleRu: "В городе хорошая транспортная сеть.", category: "Дом и город", level: "b2" },
+      { id: "citizen", word: "citizen", translation: "гражданин, житель", transcription: "/ˈsɪtɪzn/", pos: "существительное", example: "Every citizen can vote.", exampleRu: "Каждый гражданин может голосовать.", category: "Люди", level: "b2" },
+
+      { id: "meanwhile", word: "meanwhile", translation: "тем временем", transcription: "/ˈmiːnwaɪl/", pos: "наречие", example: "Meanwhile, the others were waiting.", exampleRu: "Тем временем остальные ждали.", category: "Время", level: "c1" },
+      { id: "eventually", word: "eventually", translation: "в конечном счёте", transcription: "/ɪˈventʃuəli/", pos: "наречие", example: "Eventually, they found a solution.", exampleRu: "В конечном счёте они нашли решение.", category: "Время", level: "c1" },
+      { id: "previously", word: "previously", translation: "ранее", transcription: "/ˈpriːviəsli/", pos: "наречие", example: "She had previously worked in London.", exampleRu: "Ранее она работала в Лондоне.", category: "Время", level: "c1" },
+      { id: "afterwards", word: "afterwards", translation: "после, потом", transcription: "/ˈɑːftəwədz/", pos: "наречие", example: "We had dinner and went for a walk afterwards.", exampleRu: "Мы поужинали, а потом пошли гулять.", category: "Время", level: "c1" },
+      { id: "finally", word: "finally", translation: "наконец", transcription: "/ˈfaɪnəli/", pos: "наречие", example: "Finally, the bus arrived.", exampleRu: "Наконец пришёл автобус.", category: "Время", level: "c1" },
+
+      { id: "barely", word: "barely", translation: "едва", transcription: "/ˈbeəli/", pos: "наречие", example: "We barely had enough time.", exampleRu: "У нас едва хватило времени.", category: "Связки", level: "c1" },
+      { id: "hardly", word: "hardly", translation: "почти не", transcription: "/ˈhɑːdli/", pos: "наречие", example: "He could hardly hear her.", exampleRu: "Он почти не слышал её.", category: "Связки", level: "c1" },
+      { id: "scarcely", word: "scarcely", translation: "едва, почти не", transcription: "/ˈskeəsli/", pos: "наречие", example: "Scarcely had we left when it rained.", exampleRu: "Едва мы вышли, как пошёл дождь.", category: "Связки", level: "c1" },
+      { id: "seldom", word: "seldom", translation: "редко", transcription: "/ˈseldəm/", pos: "наречие", example: "She seldom complains.", exampleRu: "Она редко жалуется.", category: "Время", level: "c1" },
+      { id: "rarely", word: "rarely", translation: "редко", transcription: "/ˈreəli/", pos: "наречие", example: "They rarely go out.", exampleRu: "Они редко выходят куда-то.", category: "Время", level: "c1" },
+
+      { id: "otherwise", word: "otherwise", translation: "иначе, в противном случае", transcription: "/ˈʌðəwaɪz/", pos: "наречие", example: "Hurry up, otherwise we'll be late.", exampleRu: "Поторопись, иначе мы опоздаем.", category: "Связки", level: "c1" },
+      { id: "possibility", word: "possibility", translation: "возможность", transcription: "/ˌpɒsəˈbɪləti/", pos: "существительное", example: "There is a possibility of rain.", exampleRu: "Возможен дождь.", category: "Слова и мысли", level: "c1" },
+      { id: "assumption", word: "assumption", translation: "предположение", transcription: "/əˈsʌmpʃn/", pos: "существительное", example: "That was a wrong assumption.", exampleRu: "Это было ошибочное предположение.", category: "Слова и мысли", level: "c1" },
+      { id: "outcome", word: "outcome", translation: "результат, исход", transcription: "/ˈaʊtkʌm/", pos: "существительное", example: "The outcome of the talks was positive.", exampleRu: "Итог переговоров был положительным.", category: "Слова и мысли", level: "c1" },
+      { id: "coincidence", word: "coincidence", translation: "совпадение", transcription: "/kəʊˈɪnsɪdəns/", pos: "существительное", example: "It was pure coincidence.", exampleRu: "Это было чистое совпадение.", category: "Слова и мысли", level: "c1" },
+
+      { id: "emphasis", word: "emphasis", translation: "акцент, выделение", transcription: "/ˈemfəsɪs/", pos: "существительное", example: "The course puts emphasis on speaking.", exampleRu: "Курс делает акцент на разговорной речи.", category: "Слова и мысли", level: "c1" },
+      { id: "highlight", word: "highlight", translation: "главное, изюминка", transcription: "/ˈhaɪlaɪt/", pos: "существительное", example: "The highlight of the trip was the beach.", exampleRu: "Изюминкой поездки был пляж.", category: "Слова и мысли", level: "c1", note: "Highlight — ещё и глагол «выделять, подчёркивать»." },
+      { id: "focus", word: "focus", translation: "фокус, центр внимания", transcription: "/ˈfəʊkəs/", pos: "существительное", example: "The focus of the talk was innovation.", exampleRu: "В центре разговора были инновации.", category: "Слова и мысли", level: "c1", note: "Focus — ещё и глагол «сосредоточиваться»." },
+      { id: "crucial", word: "crucial", translation: "решающий, ключевой", transcription: "/ˈkruːʃl/", pos: "прилагательное", example: "Timing is crucial here.", exampleRu: "Здесь решающее значение имеет момент.", category: "Слова и мысли", level: "c1" },
+      { id: "priority", word: "priority", translation: "приоритет", transcription: "/praɪˈɒrəti/", pos: "существительное", example: "Safety is our top priority.", exampleRu: "Безопасность — наш главный приоритет.", category: "Учёба и работа", level: "c1" },
+
+      { id: "arguably", word: "arguably", translation: "возможно, по всей видимости", transcription: "/ˈɑːɡjuəbli/", pos: "наречие", example: "It is arguably the best film of the year.", exampleRu: "Это, пожалуй, лучший фильм года.", category: "Связки", level: "c1" },
+      { id: "roughly", word: "roughly", translation: "примерно", transcription: "/ˈrʌfli/", pos: "наречие", example: "Roughly fifty people came.", exampleRu: "Пришло примерно пятьдесят человек.", category: "Связки", level: "c1" },
+      { id: "apparently", word: "apparently", translation: "по-видимому", transcription: "/əˈpærəntli/", pos: "наречие", example: "Apparently, the train is late.", exampleRu: "По-видимому, поезд опаздывает.", category: "Связки", level: "c1" },
+      { id: "presumably", word: "presumably", translation: "предположительно", transcription: "/prɪˈzjuːməbli/", pos: "наречие", example: "Presumably, they have already left.", exampleRu: "Предположительно, они уже уехали.", category: "Связки", level: "c1" },
+      { id: "somewhat", word: "somewhat", translation: "несколько, отчасти", transcription: "/ˈsʌmwɒt/", pos: "наречие", example: "The situation is somewhat unusual.", exampleRu: "Ситуация несколько необычна.", category: "Связки", level: "c1" },
+
+      { id: "insist", word: "insist", translation: "настаивать", transcription: "/ɪnˈsɪst/", pos: "глагол", example: "I insist on paying for dinner.", exampleRu: "Я настаиваю на том, чтобы заплатить за ужин.", category: "Слова и мысли", level: "c2" },
+      { id: "demand", word: "demand", translation: "требовать", transcription: "/dɪˈmɑːnd/", pos: "глагол", example: "They demand a full refund.", exampleRu: "Они требуют полный возврат денег.", category: "Слова и мысли", level: "c2", note: "Demand — ещё и существительное «требование, спрос»." },
+      { id: "essential", word: "essential", translation: "необходимый, существенный", transcription: "/ɪˈsenʃl/", pos: "прилагательное", example: "Water is essential for life.", exampleRu: "Вода необходима для жизни.", category: "Слова и мысли", level: "c2" },
+      { id: "urgency", word: "urgency", translation: "срочность", transcription: "/ˈɜːdʒənsi/", pos: "существительное", example: "This is a matter of great urgency.", exampleRu: "Это очень срочный вопрос.", category: "Слова и мысли", level: "c2" },
+      { id: "mandate", word: "mandate", translation: "полномочие, мандат", transcription: "/ˈmændeɪt/", pos: "существительное", example: "The team has a clear mandate.", exampleRu: "У команды чёткий мандат.", category: "Учёба и работа", level: "c2" },
+
+      { id: "omit", word: "omit", translation: "опускать", transcription: "/əˈmɪt/", pos: "глагол", example: "You can omit this paragraph.", exampleRu: "Этот абзац можно опустить.", category: "Действия", level: "c2" },
+      { id: "replace", word: "replace", translation: "заменять", transcription: "/rɪˈpleɪs/", pos: "глагол", example: "Please replace the old light bulb.", exampleRu: "Пожалуйста, замените старую лампочку.", category: "Действия", level: "c2" },
+      { id: "substitute", word: "substitute", translation: "замещать", transcription: "/ˈsʌbstɪtjuːt/", pos: "глагол", example: "You can substitute honey for sugar.", exampleRu: "Можно заменить сахар мёдом.", category: "Действия", level: "c2" },
+      { id: "refer", word: "refer", translation: "ссылаться, относиться", transcription: "/rɪˈfɜː/", pos: "глагол", example: "These rules refer to all students.", exampleRu: "Эти правила относятся ко всем студентам.", category: "Слова и мысли", level: "c2" },
+      { id: "context", word: "context", translation: "контекст", transcription: "/ˈkɒntekst/", pos: "существительное", example: "Try to understand the word in context.", exampleRu: "Старайтесь понимать слово в контексте.", category: "Слова и мысли", level: "c2" },
+
+      { id: "postpone", word: "postpone", translation: "откладывать", transcription: "/pəˈspəʊn/", pos: "глагол", example: "We need to postpone the meeting until Friday.", exampleRu: "Нам нужно отложить встречу до пятницы.", category: "Действия", level: "c2" },
+      { id: "abandon", word: "abandon", translation: "оставлять, отказываться", transcription: "/əˈbændən/", pos: "глагол", example: "They plan to abandon the old house.", exampleRu: "Они планируют оставить старый дом.", category: "Действия", level: "c2" },
+      { id: "conduct", word: "conduct", translation: "проводить", transcription: "/kənˈdʌkt/", pos: "глагол", example: "We will conduct a survey next week.", exampleRu: "На следующей неделе мы проведём опрос.", category: "Действия", level: "c2" },
+      { id: "discover", word: "discover", translation: "обнаруживать", transcription: "/dɪˈskʌvə/", pos: "глагол", example: "Scientists discover new species every year.", exampleRu: "Учёные каждый год обнаруживают новые виды.", category: "Действия", level: "c2" },
+      { id: "expand", word: "expand", translation: "расширять", transcription: "/ɪkˈspænd/", pos: "глагол", example: "They plan to expand the business.", exampleRu: "Они планируют расширить бизнес.", category: "Действия", level: "c2" },
+
+      { id: "impression", word: "impression", translation: "впечатление", transcription: "/ɪmˈpreʃn/", pos: "существительное", example: "She made a good impression.", exampleRu: "Она произвела хорошее впечатление.", category: "Чувства", level: "c2" },
+      { id: "decision", word: "decision", translation: "решение", transcription: "/dɪˈsɪʒn/", pos: "существительное", example: "It was a difficult decision.", exampleRu: "Это было трудное решение.", category: "Слова и мысли", level: "c2" },
+      { id: "risk", word: "risk", translation: "риск", transcription: "/rɪsk/", pos: "существительное", example: "Taking a risk can be useful.", exampleRu: "Идти на риск иногда полезно.", category: "Слова и мысли", level: "c2", note: "Risk — ещё и глагол «рисковать»." },
+      { id: "responsibility", word: "responsibility", translation: "ответственность", transcription: "/rɪˌspɒnsəˈbɪləti/", pos: "существительное", example: "He has responsibility for the project.", exampleRu: "Он отвечает за проект.", category: "Учёба и работа", level: "c2" },
+      { id: "opportunity", word: "opportunity", translation: "возможность, шанс", transcription: "/ˌɒpəˈtjuːnəti/", pos: "существительное", example: "This is a great opportunity.", exampleRu: "Это отличная возможность.", category: "Слова и мысли", level: "c2" },
+
+      { id: "inform", word: "inform", translation: "сообщать, информировать", transcription: "/ɪnˈfɔːm/", pos: "глагол", example: "Please inform us of any changes.", exampleRu: "Пожалуйста, сообщайте нам о любых изменениях.", category: "Слова и мысли", level: "c2" },
+      { id: "gratitude", word: "gratitude", translation: "благодарность", transcription: "/ˈɡrætɪtjuːd/", pos: "существительное", example: "We express our deep gratitude.", exampleRu: "Мы выражаем глубокую благодарность.", category: "Чувства", level: "c2" },
+      { id: "appreciate", word: "appreciate", translation: "ценить, быть благодарным", transcription: "/əˈpriːʃieɪt/", pos: "глагол", example: "I appreciate your help.", exampleRu: "Я ценю вашу помощь.", category: "Чувства", level: "c2" },
+      { id: "sincerity", word: "sincerity", translation: "искренность", transcription: "/sɪnˈserəti/", pos: "существительное", example: "She spoke with sincerity.", exampleRu: "Она говорила искренне.", category: "Чувства", level: "c2" },
+      { id: "courtesy", word: "courtesy", translation: "вежливость, любезность", transcription: "/ˈkɜːtəsi/", pos: "существительное", example: "He treated everyone with courtesy.", exampleRu: "Он был вежлив со всеми.", category: "Чувства", level: "c2" }
+    ]
+  );
+
+  window.VERSTA_COURSE.vocabulary.push.apply(
+    window.VERSTA_COURSE.vocabulary,
+    [
+      { id: "family", word: "family", translation: "семья", transcription: "/ˈfæməli/", pos: "существительное", example: "My family is big.", exampleRu: "Моя семья большая.", category: "Знакомство и люди", level: "a1" },
+      { id: "mother", word: "mother", translation: "мама", transcription: "/ˈmʌðə/", pos: "существительное", example: "My mother works at school.", exampleRu: "Моя мама работает в школе.", category: "Знакомство и люди", level: "a1" },
+      { id: "father", word: "father", translation: "папа", transcription: "/ˈfɑːðə/", pos: "существительное", example: "My father cooks dinner.", exampleRu: "Мой папа готовит ужин.", category: "Знакомство и люди", level: "a1" },
+      { id: "sister", word: "sister", translation: "сестра", transcription: "/ˈsɪstə/", pos: "существительное", example: "My sister is ten.", exampleRu: "Моей сестре десять.", category: "Знакомство и люди", level: "a1" },
+      { id: "brother", word: "brother", translation: "брат", transcription: "/ˈbrʌðə/", pos: "существительное", example: "My brother plays football.", exampleRu: "Мой брат играет в футбол.", category: "Знакомство и люди", level: "a1" },
+      { id: "school", word: "school", translation: "школа", transcription: "/skuːl/", pos: "существительное", example: "I go to school by bus.", exampleRu: "Я езжу в школу на автобусе.", category: "Учёба и работа", level: "a1" },
+      { id: "class", word: "class", translation: "класс", transcription: "/klɑːs/", pos: "существительное", example: "Our class is friendly.", exampleRu: "Наш класс дружный.", category: "Учёба и работа", level: "a1" },
+      { id: "pen", word: "pen", translation: "ручка", transcription: "/pen/", pos: "существительное", example: "Can I borrow your pen?", exampleRu: "Можно взять твою ручку?", category: "Учёба и работа", level: "a1" },
+      { id: "pencil", word: "pencil", translation: "карандаш", transcription: "/ˈpensl/", pos: "существительное", example: "Draw with a pencil.", exampleRu: "Рисуй карандашом.", category: "Учёба и работа", level: "a1" },
+      { id: "bag", word: "bag", translation: "сумка", transcription: "/bæɡ/", pos: "существительное", example: "My bag is on the chair.", exampleRu: "Моя сумка на стуле.", category: "Дом и город", level: "a1" },
+      { id: "desk", word: "desk", translation: "письменный стол", transcription: "/desk/", pos: "существительное", example: "The book is on the desk.", exampleRu: "Книга на письменном столе.", category: "Дом и город", level: "a1" },
+      { id: "chair", word: "chair", translation: "стул", transcription: "/tʃeə/", pos: "существительное", example: "Sit on the chair, please.", exampleRu: "Сядь на стул, пожалуйста.", category: "Дом и город", level: "a1" },
+      { id: "door", word: "door", translation: "дверь", transcription: "/dɔː/", pos: "существительное", example: "Please close the door.", exampleRu: "Пожалуйста, закрой дверь.", category: "Дом и город", level: "a1" },
+      { id: "water", word: "water", translation: "вода", transcription: "/ˈwɔːtə/", pos: "существительное", example: "I drink water every day.", exampleRu: "Я пью воду каждый день.", category: "Еда", level: "a1" },
+      { id: "bread", word: "bread", translation: "хлеб", transcription: "/bred/", pos: "существительное", example: "We buy bread in the morning.", exampleRu: "Мы покупаем хлеб утром.", category: "Еда", level: "a1" },
+
+      { id: "travel", word: "travel", translation: "путешествовать", transcription: "/ˈtrævl/", pos: "глагол", example: "I want to travel to London.", exampleRu: "Я хочу поехать в Лондон.", category: "Путешествия", level: "a2", note: "Travel — ещё и существительное «путешествие»." },
+      { id: "ticket", word: "ticket", translation: "билет", transcription: "/ˈtɪkɪt/", pos: "существительное", example: "I bought a train ticket.", exampleRu: "Я купил билет на поезд.", category: "Путешествия", level: "a2" },
+      { id: "station", word: "station", translation: "станция", transcription: "/ˈsteɪʃn/", pos: "существительное", example: "The station is near the hotel.", exampleRu: "Станция рядом с отелем.", category: "Путешествия", level: "a2" },
+      { id: "airport", word: "airport", translation: "аэропорт", transcription: "/ˈeəpɔːt/", pos: "существительное", example: "We met at the airport.", exampleRu: "Мы встретились в аэропорту.", category: "Путешествия", level: "a2" },
+      { id: "hotel", word: "hotel", translation: "отель", transcription: "/həʊˈtel/", pos: "существительное", example: "The hotel has a nice view.", exampleRu: "У отеля красивый вид.", category: "Путешествия", level: "a2" },
+      { id: "luggage", word: "luggage", translation: "багаж", transcription: "/ˈlʌɡɪdʒ/", pos: "существительное", example: "My luggage is very heavy.", exampleRu: "Мой багаж очень тяжёлый.", category: "Путешествия", level: "a2" },
+      { id: "money", word: "money", translation: "деньги", transcription: "/ˈmʌni/", pos: "существительное", example: "I don't have enough money.", exampleRu: "У меня недостаточно денег.", category: "Быт", level: "a2" },
+      { id: "price", word: "price", translation: "цена", transcription: "/praɪs/", pos: "существительное", example: "The price is too high.", exampleRu: "Цена слишком высокая.", category: "Быт", level: "a2" },
+      { id: "cheap", word: "cheap", translation: "дешёвый", transcription: "/tʃiːp/", pos: "прилагательное", example: "This ticket is cheap.", exampleRu: "Этот билет дешёвый.", category: "Быт", level: "a2" },
+      { id: "choose", word: "choose", translation: "выбирать", transcription: "/tʃuːz/", pos: "глагол", example: "Choose one answer.", exampleRu: "Выберите один ответ.", category: "Действия", level: "a2" },
+      { id: "borrow", word: "borrow", translation: "брать взаймы", transcription: "/ˈbɒrəʊ/", pos: "глагол", example: "Can I borrow your book?", exampleRu: "Можно взять твою книгу?", category: "Общение", level: "a2" },
+      { id: "pay", word: "pay", translation: "платить", transcription: "/peɪ/", pos: "глагол", example: "I will pay by card.", exampleRu: "Я заплачу картой.", category: "Быт", level: "a2" },
+      { id: "tired", word: "tired", translation: "уставший", transcription: "/ˈtaɪəd/", pos: "прилагательное", example: "I am tired after school.", exampleRu: "Я устал после школы.", category: "Чувства", level: "a2" },
+      { id: "worried", word: "worried", translation: "обеспокоенный", transcription: "/ˈwʌrid/", pos: "прилагательное", example: "She is worried about the exam.", exampleRu: "Она волнуется из-за экзамена.", category: "Чувства", level: "a2" },
+      { id: "invite", word: "invite", translation: "приглашать", transcription: "/ɪnˈvaɪt/", pos: "глагол", example: "I want to invite my friends.", exampleRu: "Я хочу пригласить друзей.", category: "Общение", level: "a2" },
+
+      { id: "office", word: "office", translation: "офис", transcription: "/ˈɒfɪs/", pos: "существительное", example: "My office is on the second floor.", exampleRu: "Мой офис на втором этаже.", category: "Учёба и работа", level: "b1" },
+      { id: "meeting", word: "meeting", translation: "встреча", transcription: "/ˈmiːtɪŋ/", pos: "существительное", example: "The meeting starts at ten.", exampleRu: "Встреча начинается в десять.", category: "Учёба и работа", level: "b1" },
+      { id: "project", word: "project", translation: "проект", transcription: "/ˈprɒdʒekt/", pos: "существительное", example: "We finished the project yesterday.", exampleRu: "Мы закончили проект вчера.", category: "Учёба и работа", level: "b1" },
+      { id: "salary", word: "salary", translation: "зарплата", transcription: "/ˈsæləri/", pos: "существительное", example: "He earns a good salary.", exampleRu: "Он получает хорошую зарплату.", category: "Учёба и работа", level: "b1" },
+      { id: "apply", word: "apply", translation: "подавать заявку", transcription: "/əˈplaɪ/", pos: "глагол", example: "I want to apply for this job.", exampleRu: "Я хочу подать заявку на эту работу.", category: "Учёба и работа", level: "b1" },
+      { id: "develop", word: "develop", translation: "разрабатывать", transcription: "/dɪˈveləp/", pos: "глагол", example: "They develop new apps.", exampleRu: "Они разрабатывают новые приложения.", category: "Учёба и работа", level: "b1" },
+      { id: "improve", word: "improve", translation: "улучшать", transcription: "/ɪmˈpruːv/", pos: "глагол", example: "I want to improve my English.", exampleRu: "Я хочу улучшить свой английский.", category: "Учёба и работа", level: "b1" },
+      { id: "responsible", word: "responsible", translation: "ответственный", transcription: "/rɪˈspɒnsəbl/", pos: "прилагательное", example: "She is responsible for the team.", exampleRu: "Она отвечает за команду.", category: "Учёба и работа", level: "b1" },
+      { id: "climate", word: "climate", translation: "климат", transcription: "/ˈklaɪmət/", pos: "существительное", example: "The climate is changing.", exampleRu: "Климат меняется.", category: "Природа", level: "b1" },
+      { id: "pollution", word: "pollution", translation: "загрязнение", transcription: "/pəˈluːʃn/", pos: "существительное", example: "Pollution is a serious problem.", exampleRu: "Загрязнение — серьёзная проблема.", category: "Природа", level: "b1" },
+      { id: "recycle", word: "recycle", translation: "перерабатывать", transcription: "/ˌriːˈsaɪkl/", pos: "глагол", example: "We recycle paper and glass.", exampleRu: "Мы перерабатываем бумагу и стекло.", category: "Природа", level: "b1" },
+      { id: "energy", word: "energy", translation: "энергия", transcription: "/ˈenədʒi/", pos: "существительное", example: "Solar energy is clean.", exampleRu: "Солнечная энергия чистая.", category: "Природа", level: "b1" },
+      { id: "device", word: "device", translation: "устройство", transcription: "/dɪˈvaɪs/", pos: "существительное", example: "This device works without wires.", exampleRu: "Это устройство работает без проводов.", category: "Технологии", level: "b1" },
+      { id: "message", word: "message", translation: "сообщение", transcription: "/ˈmesɪdʒ/", pos: "существительное", example: "I sent you a message.", exampleRu: "Я отправил тебе сообщение.", category: "Общение", level: "b1" },
+      { id: "download", word: "download", translation: "скачивать", transcription: "/ˌdaʊnˈləʊd/", pos: "глагол", example: "Download the file before Friday.", exampleRu: "Скачай файл до пятницы.", category: "Технологии", level: "b1" },
+
+      { id: "society", word: "society", translation: "общество", transcription: "/səˈsaɪəti/", pos: "существительное", example: "Society is changing quickly.", exampleRu: "Общество быстро меняется.", category: "Общество", level: "b2" },
+      { id: "government", word: "government", translation: "правительство", transcription: "/ˈɡʌvənmənt/", pos: "существительное", example: "The government announced new rules.", exampleRu: "Правительство объявило новые правила.", category: "Общество", level: "b2" },
+      { id: "election", word: "election", translation: "выборы", transcription: "/ɪˈlekʃn/", pos: "существительное", example: "The election is next month.", exampleRu: "Выборы в следующем месяце.", category: "Общество", level: "b2" },
+      { id: "media", word: "media", translation: "СМИ", transcription: "/ˈmiːdiə/", pos: "существительное", example: "The media reported the news.", exampleRu: "СМИ сообщили новость.", category: "Общество", level: "b2" },
+      { id: "article", word: "article", translation: "статья", transcription: "/ˈɑːtɪkl/", pos: "существительное", example: "I read an interesting article.", exampleRu: "Я прочитал интересную статью.", category: "Слова и мысли", level: "b2" },
+      { id: "advertise", word: "advertise", translation: "рекламировать", transcription: "/ˈædvətaɪz/", pos: "глагол", example: "They advertise the product online.", exampleRu: "Они рекламируют продукт в интернете.", category: "Общество", level: "b2" },
+      { id: "audience", word: "audience", translation: "аудитория, публика", transcription: "/ˈɔːdiəns/", pos: "существительное", example: "The audience applauded loudly.", exampleRu: "Публика громко аплодировала.", category: "Общество", level: "b2" },
+      { id: "influence", word: "influence", translation: "влиять", transcription: "/ˈɪnfluəns/", pos: "глагол", example: "Music can influence our mood.", exampleRu: "Музыка может влиять на настроение.", category: "Слова и мысли", level: "b2", note: "Influence — ещё и существительное «влияние»." },
+      { id: "argue", word: "argue", translation: "спорить", transcription: "/ˈɑːɡjuː/", pos: "глагол", example: "They often argue about politics.", exampleRu: "Они часто спорят о политике.", category: "Общение", level: "b2" },
+      { id: "evidence", word: "evidence", translation: "доказательство", transcription: "/ˈevɪdəns/", pos: "существительное", example: "There is no evidence for this.", exampleRu: "Для этого нет доказательств.", category: "Слова и мысли", level: "b2" },
+      { id: "reliable", word: "reliable", translation: "надёжный", transcription: "/rɪˈlaɪəbl/", pos: "прилагательное", example: "This source is reliable.", exampleRu: "Этот источник надёжный.", category: "Слова и мысли", level: "b2" },
+      { id: "source", word: "source", translation: "источник", transcription: "/sɔːs/", pos: "существительное", example: "Find a reliable source.", exampleRu: "Найди надёжный источник.", category: "Слова и мысли", level: "b2" },
+      { id: "trend", word: "trend", translation: "тенденция", transcription: "/trend/", pos: "существительное", example: "This trend is growing.", exampleRu: "Эта тенденция растёт.", category: "Общество", level: "b2" },
+      { id: "benefit", word: "benefit", translation: "польза", transcription: "/ˈbenɪfɪt/", pos: "существительное", example: "The main benefit of exercise is better health.", exampleRu: "Главная польза от упражнений — крепкое здоровье.", category: "Здоровье", level: "b2" },
+      { id: "consequence", word: "consequence", translation: "последствие", transcription: "/ˈkɒnsɪkwəns/", pos: "существительное", example: "Every choice has a consequence.", exampleRu: "У каждого выбора есть последствие.", category: "Слова и мысли", level: "b2" },
+
+      { id: "approach", word: "approach", translation: "подход", transcription: "/əˈprəʊtʃ/", pos: "существительное", example: "We need a new approach.", exampleRu: "Нужен новый подход.", category: "Слова и мысли", level: "c1" },
+      { id: "establish", word: "establish", translation: "основывать, устанавливать", transcription: "/ɪˈstæblɪʃ/", pos: "глагол", example: "They plan to establish a small company.", exampleRu: "Они планируют основать небольшую компанию.", category: "Слова и мысли", level: "c1" },
+      { id: "require", word: "require", translation: "требовать, нуждаться", transcription: "/rɪˈkwaɪə/", pos: "глагол", example: "They require more time.", exampleRu: "Им требуется больше времени.", category: "Слова и мысли", level: "c1" },
+      { id: "significant", word: "significant", translation: "значительный", transcription: "/sɪɡˈnɪfɪkənt/", pos: "прилагательное", example: "This is a significant change.", exampleRu: "Это значительное изменение.", category: "Слова и мысли", level: "c1" },
+      { id: "factor", word: "factor", translation: "фактор", transcription: "/ˈfæktə/", pos: "существительное", example: "Price is an important factor.", exampleRu: "Цена — важный фактор.", category: "Слова и мысли", level: "c1" },
+      { id: "assess", word: "assess", translation: "оценивать", transcription: "/əˈses/", pos: "глагол", example: "We need to assess the risk.", exampleRu: "Нужно оценить риск.", category: "Учёба и работа", level: "c1" },
+      { id: "contribute", word: "contribute", translation: "вносить вклад", transcription: "/kənˈtrɪbjuːt/", pos: "глагол", example: "Many people contribute to the project.", exampleRu: "Многие вносят вклад в проект.", category: "Слова и мысли", level: "c1" },
+      { id: "maintain", word: "maintain", translation: "поддерживать", transcription: "/meɪnˈteɪn/", pos: "глагол", example: "It is hard to maintain this pace.", exampleRu: "Трудно поддерживать этот темп.", category: "Действия", level: "c1" },
+      { id: "perceive", word: "perceive", translation: "воспринимать", transcription: "/pəˈsiːv/", pos: "глагол", example: "People perceive colours differently.", exampleRu: "Люди воспринимают цвета по-разному.", category: "Слова и мысли", level: "c1" },
+      { id: "assume", word: "assume", translation: "предполагать", transcription: "/əˈsjuːm/", pos: "глагол", example: "I assume you are ready.", exampleRu: "Я предполагаю, что ты готов.", category: "Слова и мысли", level: "c1" },
+      { id: "relevant", word: "relevant", translation: "актуальный, уместный", transcription: "/ˈreləvənt/", pos: "прилагательное", example: "This information is relevant.", exampleRu: "Эта информация актуальна.", category: "Слова и мысли", level: "c1" },
+      { id: "derive", word: "derive", translation: "происходить, выводить", transcription: "/dɪˈraɪv/", pos: "глагол", example: "Many English words derive from Latin.", exampleRu: "Многие английские слова происходят из латыни.", category: "Слова и мысли", level: "c1" },
+      { id: "framework", word: "framework", translation: "структура, основа", transcription: "/ˈfreɪmwɜːk/", pos: "существительное", example: "The framework is clear.", exampleRu: "Структура понятна.", category: "Слова и мысли", level: "c1" },
+      { id: "imply", word: "imply", translation: "подразумевать", transcription: "/ɪmˈplaɪ/", pos: "глагол", example: "Silence does not imply agreement.", exampleRu: "Молчание не означает согласия.", category: "Слова и мысли", level: "c1" },
+      { id: "principle", word: "principle", translation: "принцип", transcription: "/ˈprɪnsəpl/", pos: "существительное", example: "This principle is simple.", exampleRu: "Этот принцип прост.", category: "Слова и мысли", level: "c1" },
+
+      { id: "ambiguous", word: "ambiguous", translation: "двусмысленный", transcription: "/æmˈbɪɡjuəs/", pos: "прилагательное", example: "The answer is ambiguous.", exampleRu: "Ответ двусмысленный.", category: "Слова и мысли", level: "c2" },
+      { id: "inevitable", word: "inevitable", translation: "неизбежный", transcription: "/ɪnˈevɪtəbl/", pos: "прилагательное", example: "Change is inevitable.", exampleRu: "Перемены неизбежны.", category: "Слова и мысли", level: "c2" },
+      { id: "subtle", word: "subtle", translation: "тонкий, едва заметный", transcription: "/ˈsʌtl/", pos: "прилагательное", example: "There is a subtle difference.", exampleRu: "Есть тонкое различие.", category: "Слова и мысли", level: "c2" },
+      { id: "coherent", word: "coherent", translation: "связный, логичный", transcription: "/kəʊˈhɪərənt/", pos: "прилагательное", example: "She gave a coherent answer.", exampleRu: "Она дала связный ответ.", category: "Слова и мысли", level: "c2" },
+      { id: "impartial", word: "impartial", translation: "беспристрастный", transcription: "/ɪmˈpɑːʃl/", pos: "прилагательное", example: "A judge must be impartial.", exampleRu: "Судья должен быть беспристрастным.", category: "Слова и мысли", level: "c2" },
+      { id: "comply", word: "comply", translation: "соблюдать", transcription: "/kəmˈplaɪ/", pos: "глагол", example: "Companies must comply with the law.", exampleRu: "Компании должны соблюдать закон.", category: "Общество", level: "c2" },
+      { id: "undermine", word: "undermine", translation: "подрывать", transcription: "/ˌʌndəˈmaɪn/", pos: "глагол", example: "Constant criticism can undermine confidence.", exampleRu: "Постоянная критика подрывает уверенность.", category: "Слова и мысли", level: "c2" },
+      { id: "feasible", word: "feasible", translation: "осуществимый", transcription: "/ˈfiːzəbl/", pos: "прилагательное", example: "This plan is feasible.", exampleRu: "Этот план осуществим.", category: "Слова и мысли", level: "c2" },
+      { id: "controversial", word: "controversial", translation: "спорный", transcription: "/ˌkɒntrəˈvɜːʃl/", pos: "прилагательное", example: "It is a controversial decision.", exampleRu: "Это спорное решение.", category: "Общество", level: "c2" },
+      { id: "scrutiny", word: "scrutiny", translation: "тщательная проверка", transcription: "/ˈskruːtəni/", pos: "существительное", example: "The plan is under scrutiny.", exampleRu: "План находится под тщательной проверкой.", category: "Слова и мысли", level: "c2" }
+    ]
+  );
+
+  window.VERSTA_COURSE.vocabulary.push.apply(
+    window.VERSTA_COURSE.vocabulary,
+    [
+      { id: "i", word: "I", translation: "я", transcription: "/aɪ/", pos: "местоимение", example: "I am a student.", exampleRu: "Я — студент.", category: "Местоимения", level: "a1" },
+      { id: "you", word: "you", translation: "ты, вы", transcription: "/juː/", pos: "местоимение", example: "You are my friend.", exampleRu: "Ты — мой друг.", category: "Местоимения", level: "a1" },
+      { id: "he", word: "he", translation: "он", transcription: "/hiː/", pos: "местоимение", example: "He is a teacher.", exampleRu: "Он — учитель.", category: "Местоимения", level: "a1" },
+      { id: "she", word: "she", translation: "она", transcription: "/ʃiː/", pos: "местоимение", example: "She is my sister.", exampleRu: "Она — моя сестра.", category: "Местоимения", level: "a1" },
+      { id: "it", word: "it", translation: "оно, это", transcription: "/ɪt/", pos: "местоимение", example: "It is cold today.", exampleRu: "Сегодня холодно.", category: "Местоимения", level: "a1", note: "It is cold — «холодно»: it здесь не переводится как «оно»." },
+      { id: "we", word: "we", translation: "мы", transcription: "/wiː/", pos: "местоимение", example: "We are ready.", exampleRu: "Мы готовы.", category: "Местоимения", level: "a1" },
+      { id: "they", word: "they", translation: "они", transcription: "/ðeɪ/", pos: "местоимение", example: "They are at school.", exampleRu: "Они в школе.", category: "Местоимения", level: "a1" }
+    ]
+  );
 })();

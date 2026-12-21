@@ -14,7 +14,7 @@
   function breadcrumb(levelId, label) {
     var level = V.course.levelById(levelId);
     return el("nav", { class: "breadcrumb", "aria-label": "Путь" },
-      el("a", { href: "#/course/" + levelId }, level ? "Уровень " + level.code : "Курс"),
+      el("a", { href: "#/course/" + levelId }, level ? "Классы " + V.course.levelLabel(level) : "Курс"),
       el("span", { class: "breadcrumb-sep", text: "/" }),
       el("span", { text: label })
     );
@@ -91,6 +91,7 @@
         el("div", { class: "lesson-vocab-text" },
           el("b", { lang: "en", text: w.word }),
           el("span", { class: "ipa", text: w.transcription }),
+          w.ru ? el("span", { class: "ipa-ru", text: "[" + w.ru + "]", lang: "ru" }) : null,
           el("small", { text: w.translation })
         ),
         V.ui.audioButton("word." + w.id, w.word, { ariaLabel: "Прослушать слово " + w.word })
@@ -112,7 +113,7 @@
       el("div", { class: "lesson-head-text" },
         el("div", { class: "inline lesson-tags" },
           V.ui.badge("Урок " + V.course.lessonNumber(lesson.id), "neutral"),
-          V.ui.badge(level ? level.code + " · " + level.cefr : "", "primary"),
+          V.ui.badge(level ? "Классы " + V.course.levelLabel(level) + " · " + level.cefr : "", "primary"),
           st && st.mastered ? V.ui.badge("Пройден · " + st.best + "%", "success", "check") : null
         ),
         el("h1", { text: lesson.title }),
@@ -133,7 +134,7 @@
     var layout = el("div", { class: "lesson-layout" });
     var main = el("div", { class: "lesson-main" });
 
-    var theory = el("section", { class: "theory" });
+    var theory = el("section", { class: "theory", id: "rule", tabindex: "-1" });
     lesson.theory.forEach(function (block) { theory.appendChild(theoryBlock(block)); });
     main.appendChild(theory);
 
@@ -152,12 +153,13 @@
       el("div", { class: "mistake-list" }, lesson.mistakes.map(mistakeRow))
     ));
 
+    var savedLesson = V.session.load("lesson", lesson.id);
     var startBar = el("div", { class: "lesson-start-bar card" },
       el("div", {},
-        el("b", { text: st && st.mastered ? "Повторить урок" : "Готовы попробовать?" }),
-        el("p", { class: "muted small", text: "10 заданий: сначала практика с подсказками, затем три проверочных." })
+        el("b", { text: savedLesson ? "Продолжить урок" : st && st.mastered ? "Повторить урок" : "Готовы попробовать?" }),
+        el("p", { class: "muted small", text: savedLesson ? "Незаконченная практика сохранена — можно вернуться к ней." : "10 заданий: сначала практика с подсказками, затем три проверочных." })
       ),
-      el("button", { type: "button", class: "btn btn-primary btn-lg", onclick: startPractice }, st && st.mastered ? "Пройти заново" : "Начать практику", el("span", { html: icon("arrow-right") }))
+      el("button", { type: "button", class: "btn btn-primary btn-lg", onclick: primaryAction }, savedLesson ? "Продолжить практику" : st && st.mastered ? "Пройти заново" : "Начать практику", el("span", { html: icon("arrow-right") }))
     );
     main.appendChild(startBar);
 
@@ -172,8 +174,8 @@
     );
     plan.appendChild(el("button", {
       type: "button", class: "btn btn-primary btn-block aside-cta",
-      onclick: startPractice
-    }, st && st.mastered ? "Пройти заново" : "Начать практику", el("span", { html: icon("arrow-right") })));
+      onclick: primaryAction
+    }, savedLesson ? "Продолжить практику" : st && st.mastered ? "Пройти заново" : "Начать практику", el("span", { html: icon("arrow-right") })));
     aside.appendChild(plan);
     var va = vocabAside(lesson);
     if (va) aside.appendChild(va);
@@ -182,14 +184,97 @@
     layout.appendChild(aside);
     page.appendChild(layout);
 
-    function startPractice() {
-      V.store.markTheorySeen(lesson.id);
-      var session = V.session.buildLesson(lesson);
-      session.meta.startXp = V.store.get().xp;
-      V.session.save(session);
-      V.app.show(renderPractice(lesson, session, { resumed: false }), lesson.title + " · практика");
+    try {
+      if (window.sessionStorage.getItem("versta.ruleTarget") === lesson.id) {
+        window.sessionStorage.removeItem("versta.ruleTarget");
+        setTimeout(function () {
+          var rule = document.getElementById("rule");
+          if (rule) {
+            var root = document.documentElement;
+            var prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            window.scrollTo(0, rule.getBoundingClientRect().top + window.scrollY - 76);
+            root.style.scrollBehavior = prev;
+            try { rule.focus({ preventScroll: true }); } catch (e) {}
+          }
+        }, 80);
+      }
+    } catch (e) {}
+
+    function primaryAction() {
+      if (savedLesson) {
+        V.app.show(renderPractice(lesson, savedLesson, { resumed: true }), lesson.title + " · практика");
+        return;
+      }
+      startPractice();
     }
 
+    function startPractice() {
+      V.store.markTheorySeen(lesson.id);
+      var words = V.course.vocabForLesson(lesson);
+      if (words.length && !V.store.isLessonComplete(lesson.id)) {
+        V.app.show(renderWordsPreview(lesson), lesson.title + " · слова");
+        return;
+      }
+      launchPractice(lesson);
+    }
+
+    function launchPractice(lessonToStart) {
+      var session = V.session.buildLesson(lessonToStart);
+      session.meta.startXp = V.store.get().xp;
+      V.session.save(session);
+      V.app.show(renderPractice(lessonToStart, session, { resumed: false }), lessonToStart.title + " · практика");
+    }
+
+    return page;
+  }
+
+  function renderWordsPreview(lesson) {
+    var words = V.course.vocabForLesson(lesson);
+    var level = V.course.levelById(lesson.level);
+    var page = el("div", { class: "lesson-page words-preview" });
+    page.appendChild(breadcrumb(lesson.level, lesson.title));
+    page.appendChild(V.ui.pageHeader({
+      kicker: "Сначала слова",
+      title: "Слова урока",
+      sub: "Это слова, которые встретятся в упражнениях. Послушайте и прочитайте перевод — потом начнём практику.",
+      actions: el("span", { class: "small muted", text: words.length + " " + U.plural(words.length, "слово", "слова", "слов") })
+    }));
+
+    var list = el("div", { class: "words-preview-list" });
+    words.forEach(function (w) {
+      list.appendChild(el("div", { class: "words-preview-row" },
+        el("div", { class: "words-preview-text" },
+          el("b", { lang: "en", text: w.word }),
+          el("span", { class: "ipa", text: w.transcription }),
+          w.ru ? el("span", { class: "ipa-ru", text: "[" + w.ru + "]", lang: "ru" }) : null,
+          el("span", { class: "words-preview-translation", text: w.translation })
+        ),
+        V.ui.audioButton("word." + w.id, w.word, { ariaLabel: "Прослушать " + w.word })
+      ));
+    });
+    page.appendChild(list);
+
+    var startWrap = el("div", { class: "words-preview-start" },
+      el("button", {
+        type: "button", class: "btn btn-primary btn-lg",
+        onclick: function () {
+        var session2 = V.session.buildLesson(lesson);
+        session2.meta.startXp = V.store.get().xp;
+        V.session.save(session2);
+        V.app.show(renderPractice(lesson, session2, { resumed: false }), lesson.title + " · практика");
+      }
+      }, "Запомнил, начать", el("span", { html: icon("arrow-right") })),
+      el("button", {
+        type: "button", class: "btn btn-ghost",
+        onclick: function () {
+          var target = "#/lesson/" + lesson.id;
+          if (location.hash === target) V.app.renderNow();
+          else location.hash = target;
+        }
+      }, "Сначала теория")
+    );
+    page.appendChild(startWrap);
     return page;
   }
 
@@ -242,6 +327,7 @@
             skill: item.skill,
             correct: res.ok
           });
+          if (V.mastery) V.mastery.recordItem(item, res);
           if (res.ok) V.store.resolveMistake(item.id);
           else V.store.addMistake(item.id, res.given);
         },
@@ -427,7 +513,7 @@
     page.appendChild(el("header", { class: "checkpoint-head" },
       el("div", { class: "inline lesson-tags" },
         V.ui.badge("Проверка уровня", "accent", "flag"),
-        V.ui.badge(level ? level.code + " · " + level.cefr : "", "primary")
+        V.ui.badge(level ? "Классы " + V.course.levelLabel(level) + " · " + level.cefr : "", "primary")
       ),
       el("h1", { text: mod.title }),
       el("p", { class: "lesson-subtitle", text: "Десять заданий из пройденных модулей. Без подсказок. Порог — 70%." })
@@ -487,7 +573,9 @@
       return lockedPage(lesson.title, reason, lesson.level);
     }
     var saved = V.session.load("lesson", lesson.id);
-    if (saved) return renderPractice(lesson, saved, { resumed: true });
+    var ruleTarget = null;
+    try { ruleTarget = window.sessionStorage.getItem("versta.ruleTarget"); } catch (e) {}
+    if (saved && ruleTarget !== lesson.id) return renderPractice(lesson, saved, { resumed: true });
     return renderTheory(lesson);
   }
 

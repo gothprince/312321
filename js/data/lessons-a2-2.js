@@ -96,12 +96,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-03-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "We will going to travel in June.", answer: "We are going to travel in June.",
         explain: "Will и going to не используются вместе. Для плана — are going to.",
         audioText: "We are going to travel in June."
       },
       {
-        id: "a2-03-e09", type: "listen", skill: "listening", check: true,
+        id: "a2-03-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a2-03-e09", audioText: "I'm going to call her tonight.",
         options: ["I'm going to call her tonight.", "I'll call her tonight.", "I'm calling her tonight.", "I called her tonight."],
@@ -111,10 +112,24 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-03-e10", type: "choice", skill: "grammar", check: true,
+        assesses: ["meaning"],
         prompt: "Look at those clouds! It ___ snow.", options: ["will", "is going to", "rains", "snows"], answer: "is going to",
         explain: "Признак уже виден, поэтому is going to snow, а не will.",
         audioText: "Look at those clouds! It is going to snow."
+      },
+      {
+        id: "a2-03-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Я обещаю, что помогу тебе после школы.",
+        answer: "I promise I will help you after school.",
+        accept: ["I promise I'll help you after school."],
+        hint: "Обещание, данное в момент речи, обычно выражается через will.",
+        explain: "Will используется для обещаний, спонтанных решений и предсказаний. Going to чаще используется для заранее намеченных планов."
       }
+    
     ]
   },
   {
@@ -214,12 +229,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-04-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "He is more taller than me.", answer: "He is taller than me.",
         explain: "Нельзя использовать more и -er одновременно.",
         audioText: "He is taller than me."
       },
       {
-        id: "a2-04-e09", type: "listen", skill: "listening", check: true,
+        id: "a2-04-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a2-04-e09", audioText: "This is the best coffee in town.",
         options: ["This is the best coffee in town.", "This is better coffee in town.", "This is the worst coffee in town.", "This coffee is the best in town."],
@@ -228,11 +244,30 @@ VERSTA_ADD_LESSONS([
         audioText: "This is the best coffee in town."
       },
       {
-        id: "a2-04-e10", type: "gap", skill: "grammar", check: true,
-        prompt: "Today is ___ (hot) than yesterday.", answer: "hotter",
-        explain: "Hot → hotter: короткий слог, согласная удваивается.",
-        audioText: "Today is hotter than yesterday."
+        id: "a2-04-e10",
+        type: "choice",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "Есть три маршрута: A — 20 км, B — 15 км, C — 30 км. Как правильно сказать, что маршрут B самый короткий?",
+        options: ["Route B is the shortest of the three.", "Route B is shorter of the three.", "Route B is the most short of the three.", "Route B is shorter than all the three."],
+        answer: "Route B is the shortest of the three.",
+        hint: "При сравнении одного предмета со всей группой используется превосходная степень.",
+        explain: "The shortest — превосходная степень короткого прилагательного. Она используется при сравнении с группой из трёх и более объектов."
+      },
+      {
+        id: "a2-04-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Из трёх книг эта самая интересная, но та толще этой.",
+        answer: "Of the three books, this one is the most interesting, but that one is thicker than this one.",
+        accept: ["This is the most interesting of the three books, but that one is thicker than this one."],
+        hint: "Для сравнения двух предметов используй comparative, для выбора из группы — superlative.",
+        explain: "More interesting — превосходная степень длинного прилагательного с the. Thicker than — сравнительная степень короткого прилагательного."
       }
+    
     ]
   },
   {
@@ -332,12 +367,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-05-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "She have visited Rome.", answer: "She has visited Rome.",
         explain: "She → has. Have используется с I, you, we, they.",
         audioText: "She has visited Rome."
       },
       {
-        id: "a2-05-e09", type: "listen", skill: "listening", check: true,
+        id: "a2-05-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a2-05-e09", audioText: "I've already seen this film.",
         options: ["I've already seen this film.", "I already saw this film.", "I've just seen this film.", "I haven't seen this film."],
@@ -347,10 +383,24 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-05-e10", type: "choice", skill: "grammar", check: true,
+        assesses: ["meaning"],
         prompt: "We haven't seen him ___ Monday.", options: ["since", "for", "ago", "yet"], answer: "since",
         explain: "Since + точка отсчёта (Monday). For + период (for three days).",
         audioText: "We haven't seen him since Monday."
+      },
+      {
+        id: "a2-05-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Я никогда не был в Лондоне, но всегда хотел туда поехать.",
+        answer: "I have never been to London, but I have always wanted to go there.",
+        accept: ["I've never been to London, but I've always wanted to go there."],
+        hint: "Опыт и желание, актуальные к настоящему моменту: have/has + V3.",
+        explain: "Present Perfect используется для описания жизненного опыта и действий, связанных с настоящим."
       }
+    
     ]
   }
 ]);

@@ -97,6 +97,74 @@
         { id: "r6-q3", prompt: "Почему владельцы магазинов волновались?", options: ["Думали, что люди перестанут приезжать", "У них не было машин", "Им не нравились туристы", "Они хотели больше парковок"], answer: "Думали, что люди перестанут приезжать", explain: "«They thought that people would stop coming to the centre»." },
         { id: "r6-q4", prompt: "Что произошло в итоге?", options: ["Центр наполнился людьми, город стал тише и чище", "Магазины закрылись", "Туристы перестали приезжать", "Город вернул машины в центр"], answer: "Центр наполнился людьми, город стал тише и чище", explain: "«Today the centre is full of people… The city is quieter and cleaner»." }
       ]
+    },
+    {
+      id: "r7", level: "b2", title: "Как мы запоминаем", minutes: 6,
+      lead: "Короткий текст о памяти и привычках.",
+      paragraphs: [
+        "Memory works better when we repeat information at intervals. Psychologists call this spaced repetition. If you meet a word once, you will probably forget it quickly. If you review it after a day, then after a week, it moves into long-term memory.",
+        "Another useful trick is retrieval. Instead of reading the word again, try to recall it. Scientists found that even a small test after learning helps people remember more. The same idea is used in many language apps.",
+        "However, there is a difference between understanding and remembering. You may understand a rule perfectly in the lesson and still make mistakes next week. That is normal: the brain needs practice, not just explanation.",
+        "So the best routine is short regular practice: a little every day, with words or rules that come back at the right moment."
+      ],
+      glossary: ["memory", "repeat", "recall", "rule", "practice"],
+      questions: [
+        { id: "r7-q1", prompt: "Что помогает запоминать информацию?", options: ["Повторение с интервалами", "Многократное чтение без пауз", "Запись длинных текстов", "Объяснение один раз"], answer: "Повторение с интервалами", explain: "Spaced repetition — повторение с интервалами: через день, затем через неделю." },
+        { id: "r7-q2", prompt: "Что такое retrieval?", options: ["Попытка вспомнить информацию", "Заучивание вслух", "Запись правил", "Просмотр видео"], answer: "Попытка вспомнить информацию", explain: "Retrieval — вместо перечитывания попытаться вспомнить." },
+        { id: "r7-q3", prompt: "Что сказано о понимании и запоминании?", options: ["Понимание не значит запоминание", "Понимание всегда ведёт к запоминанию", "Они одинаковы", "Память не зависит от практики"], answer: "Понимание не значит запоминание", explain: "Disparity: понимание правила не гарантирует, что через неделю не будет ошибок." },
+        { id: "r7-q4", prompt: "Какой режим лучше?", options: ["Короткая регулярная практика", "Несколько часов раз в месяц", "Только чтение", "Никаких повторений"], answer: "Короткая регулярная практика", explain: "Ключевая рекомендация: немного каждый день." }
+      ]
+    },
+    {
+      id: "r8", level: "b2", title: "Город будущего", minutes: 6,
+      lead: "Размышление о том, как города будут меняться.",
+      paragraphs: [
+        "Cities are growing, and planners have to think about transport, housing and the environment at the same time. Many experts believe that the future belongs to mixed districts: places where people can live, work and shop without long journeys.",
+        "Technology will play a large role. Traffic lights will be connected to cars, and public transport will react to demand. If a bus is full, another one will be sent automatically. This sounds futuristic, but some systems already work in pilot projects.",
+        "There is also a risk. If we do not design carefully, technology can make cities less equal. People without access to the network might feel excluded. That is why the most important part is not the device but the citizen.",
+        "In short, a good city of the future is not the one with the most gadgets. It is the one where people can move easily, breathe clean air and meet each other."
+      ],
+      glossary: ["planner", "environment", "journey", "network", "citizen"],
+      questions: [
+        { id: "r8-q1", prompt: "Что считается будущим для городов?", options: ["Смешанные районы", "Только небоскрёбы", "Города без транспорта", "Полный запрет машин"], answer: "Смешанные районы", explain: "Mixed districts — где можно жить, работать и покупать без долгих поездок." },
+        { id: "r8-q2", prompt: "Что может делать транспорт будущего?", options: ["Реагировать на спрос", "Работать только ночью", "Обслуживать один район", "Не использовать сеть"], answer: "Реагировать на спрос", explain: "Public transport will react to demand — например, дополнительный автобус." },
+        { id: "r8-q3", prompt: "Какой риск упомянут?", options: ["Неравенство из-за технологий", "Слишком много парков", "Отказ от интернета", "Резкое похолодание"], answer: "Неравенство из-за технологий", explain: "Если не продумать, технологии могут исключить людей без доступа к сети." },
+        { id: "r8-q4", prompt: "Что главное в городе будущего?", options: ["Люди, а не устройства", "Количество гаджетов", "Скорость машин", "Красота фасадов"], answer: "Люди, а не устройства", explain: "Главное не самый высокотехнологичный город, а удобный для людей." }
+      ]
+    },
+    {
+      id: "r9", level: "c1", title: "Сила рассказов", minutes: 6,
+      lead: "Почему истории запоминаются лучше фактов.",
+      paragraphs: [
+        "Stories are everywhere. We use them at work, at home and in the news. But why do we remember a good story so easily? The answer is not only about interest: a story gives events a sequence and a reason. When our brain sees before and after, it builds a clearer memory.",
+        "Narrative tenses help to keep this sequence clear. Past Continuous creates the background, Past Simple marks the main events, and Past Perfect shows what happened earlier. With this toolkit, a speaker can place every action in the right moment.",
+        "Yet precision has a price. If we over-explain, the story loses energy. The skill is to choose the moment that matters and leave the rest out. After all, the most memorable details are often the ones we consciously omit.",
+        "So the next time you present an idea, try a small story. Keep it short, keep the sequence clear, and trust your listener's imagination."
+      ],
+      glossary: ["eventually", "previously", "afterwards", "finally", "outcome"],
+      questions: [
+        { id: "r9-q1", prompt: "Почему истории запоминаются?", options: ["У них есть последовательность и причина", "Они всегда длинные", "Они содержат факты", "Они не требуют внимания"], answer: "У них есть последовательность и причина", explain: "История даёт событиям последовательность и причину — мозг строит более ясную память." },
+        { id: "r9-q2", prompt: "Что делает Past Continuous в рассказе?", options: ["Создаёт фон", "Показывает главные события", "Заменяет Past Perfect", "Всегда стоит первым"], answer: "Создаёт фон", explain: "Past Continuous создаёт фон, Past Simple отмечает события, Past Perfect — более раннее." },
+        { id: "r9-q3", prompt: "Какая цена точности упомянута?", options: ["История теряет энергию от чрезмерных объяснений", "Точность всегда бесполезна", "Фон исчезает", "События путаются"], answer: "История теряет энергию от чрезмерных объяснений", explain: "Если переобъяснять, история теряет энергию; важно выбирать момент." },
+        { id: "r9-q4", prompt: "Что советует автор при презентации?", options: ["Рассказать короткую историю с ясной последовательностью", "Привести как можно больше цифр", "Прочитать текст дословно", "Убрать примеры"], answer: "Рассказать короткую историю с ясной последовательностью", explain: "Попробуйте маленькую историю: коротко, с ясной последовательностью." }
+      ]
+    },
+    {
+      id: "r10", level: "c2", title: "Язык вежливости", minutes: 6,
+      lead: "Как регистр меняет смысл одних и тех же слов.",
+      paragraphs: [
+        "The same idea can sound different depending on the register. 'Send me the report' is direct; 'Could you possibly send me the report?' is softer; 'We would appreciate receiving the report' sounds formal. None of these is wrong — each fits a different relationship.",
+        "In international workplaces, formality is a tool of respect, not distance. People often choose hedged forms to leave room for negotiation: 'This might be a problem' invites discussion, while 'This is a problem' closes it.",
+        "Collocations also carry style. 'Make a decision' and 'take a decision' both exist, but one sounds natural in one office and odd in another. The same with idioms: a piece of cake is friendly, rocket science is a joke, but in a legal contract you need precision instead.",
+        "Mastery means having all three registers ready. The goal is not to sound formal all the time, but to choose the right distance at the right moment."
+      ],
+      glossary: ["inform", "gratitude", "appreciate", "sincerity", "courtesy"],
+      questions: [
+        { id: "r10-q1", prompt: "Что определяет выбор фразы?", options: ["Регистр и отношения", "Только длина предложения", "Количество слов", "Скорость речи"], answer: "Регистр и отношения", explain: "Одна и та же мысль звучит по-разному в зависимости от регистра и отношений." },
+        { id: "r10-q2", prompt: "Зачем используют смягчённые формы?", options: ["Оставить пространство для обсуждения", "Сделать текст короче", "Убрать грамматику", "Показать слабость"], answer: "Оставить пространство для обсуждения", explain: "Hedged forms оставляют место для переговоров — 'might be a problem' приглашает к дискуссии." },
+        { id: "r10-q3", prompt: "Почему коллокации важны?", options: ["Они несут стилистический оттенок", "Они всегда формальны", "Они делают речь медленнее", "Они заменяют грамматику"], answer: "Они несут стилистический оттенок", explain: "Make a decision и take a decision звучат по-разному в разных коллективах." },
+        { id: "r10-q4", prompt: "Что значит мастерство по мнению автора?", options: ["Иметь все три регистра и выбирать нужный", "Всегда говорить формально", "Избегать идиом", "Использовать только разговорный стиль"], answer: "Иметь все три регистра и выбирать нужный", explain: "Цель — не быть формальным всегда, а выбирать нужную дистанцию." }
+      ]
     }
   ];
 

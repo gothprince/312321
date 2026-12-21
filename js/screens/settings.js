@@ -75,21 +75,21 @@
           if (state.profile.level === level.id) return;
           V.ui.confirm({
             title: "Сменить текущий уровень?",
-            body: "Откроется уровень " + level.code + " (" + level.title + "). Прогресс, слова и статистика сохранятся. Предыдущие уровни останутся доступны.",
-            confirmLabel: "Перейти на " + level.code
+            body: "Откроются классы " + V.course.levelLabel(level) + " (" + level.title + "). Прогресс, слова и статистика сохранятся. Предыдущие уровни останутся доступны.",
+            confirmLabel: "Перейти на классы " + V.course.levelLabel(level)
           }).then(function (ok) {
             if (!ok) return;
             V.store.setProfile({ level: level.id });
-            V.ui.toast("Текущий уровень: " + level.code, "success");
+            V.ui.toast("Текущий уровень: классы " + V.course.levelLabel(level), "success");
             V.app.renderNow();
           });
         }
-      }, level.code));
+      }, V.course.levelLabel(level)));
     });
     grid.appendChild(section("Профиль", "Кто учится", el("div", { class: "settings-stack" },
       row("Имя", "Показывается в приветствии. Можно оставить пустым.", el("div", { class: "inline" }, nameInput, nameBtn)),
       row("Текущий уровень", "Смена уровня не удаляет прогресс. Новый уровень открывается сразу.", levelBox),
-      state.profile.placement ? el("p", { class: "small muted", text: "Последняя проверка: " + state.profile.placement.score + "%, рекомендация — " + (V.course.levelById(state.profile.placement.level) || {}).code + ", " + U.formatDate(state.profile.placement.date) + "." }) : null
+      state.profile.placement ? el("p", { class: "small muted", text: "Последняя проверка: " + state.profile.placement.score + "%, рекомендация — классы " + (V.course.levelLabel(V.course.levelById(state.profile.placement.level)) || "") + ", " + U.formatDate(state.profile.placement.date) + "." }) : null
     )));
 
     // goal
@@ -119,7 +119,24 @@
       V.store.setMotion(on ? "reduced" : "system");
       V.app.applySettings();
     }, "Уменьшение анимации");
+
+    var themeBox = el("div", { class: "seg", role: "group", "aria-label": "Тема оформления" });
+    [["system", "Системная"], ["light", "Светлая"], ["dark", "Тёмная"]].forEach(function (pair) {
+      var btn = el("button", {
+        type: "button",
+        "aria-pressed": (state.settings.theme || "system") === pair[0] ? "true" : "false",
+        onclick: function () {
+          V.store.setTheme(pair[0]);
+          Array.prototype.forEach.call(themeBox.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          V.app.applySettings();
+        }
+      }, pair[1]);
+      themeBox.appendChild(btn);
+    });
+
     grid.appendChild(section("Обучение", "Комфорт", el("div", { class: "settings-stack" },
+      row("Тема", "Светлая, тёмная или как в системе.", themeBox),
       row("Звук", "Озвучка слов, примеров и аудирования. Файлы работают офлайн.", sound),
       row("Меньше анимации", "Отключает переходы и подсветку. Системная настройка тоже учитывается.", motion)
     )));
@@ -206,10 +223,10 @@
 
     // about
     grid.appendChild(section("О проекте", "Верста", el("div", { class: "settings-stack about-text" },
-      el("p", { text: "Верста — офлайн-платформа для изучения английского по уровням A1, A2 и B1. 15 уроков, 150 упражнений, 75 слов, 6 текстов." }),
+      el("p", { text: "Верста — офлайн-платформа для изучения английского за 2–11 классы. 30 уроков, 300 упражнений, 160 слов, 10 текстов." }),
       el("p", { class: "small muted", text: "Проверка ответов учитывает регистр, лишние пробелы, точку в конце и допустимые сокращения. Свободные ответы сверяются с набором вариантов, а не с ИИ: это честно, но не заменяет преподавателя." }),
       el("p", { class: "small muted", text: "Озвучка — заранее сгенерированные WAV-файлы (голос Microsoft Zira). Если файл недоступен, браузер пытается использовать синтез речи." }),
-      el("p", { class: "small muted", text: "Ограничения: нет сервера, регистрации и синхронизации; прогресс привязан к браузеру; курс заканчивается на B1." }),
+      el("p", { class: "small muted", text: "Ограничения: нет сервера, регистрации и синхронизации; прогресс привязан к браузеру; курс заканчивается на C2; новое аудио не генерируется (озвучка есть для A1–B2)." }),
       el("div", { class: "inline" },
         V.ui.badge("Версия 1.0.0", "outline"),
         V.ui.badge("Офлайн", "success", "check"),

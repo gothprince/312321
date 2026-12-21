@@ -77,13 +77,13 @@
         !open ? V.ui.badge("Закрыт", "neutral", "lock") :
         V.ui.badge(lp.done === lp.total ? "Проверка доступна" : "В процессе", "neutral");
       card.appendChild(el("a", { class: "level-stat-row", href: "#/course/" + level.id },
-        el("span", { class: "level-stat-code", text: level.code }),
+        el("span", { class: "level-stat-code", text: V.course.levelLabel(level) }),
         el("span", { class: "level-stat-body" },
           el("span", { class: "level-stat-head" },
             el("b", { text: level.title }),
             el("small", { text: lp.done + " / " + lp.total + " уроков" })
           ),
-          V.ui.progress(lp.percent, { size: "sm", label: "Прогресс " + level.code }),
+          V.ui.progress(lp.percent, { size: "sm", label: "Прогресс " + V.course.levelLabel(level) }),
           el("span", { class: "level-stat-meta" }, status)
         )
       ));
@@ -149,6 +149,40 @@
     return card;
   }
 
+  function knowledgeCard() {
+    var topics = (V.course.topics || []).map(function (topic) {
+      return { topic: topic, stats: V.screens.knowledge.topicStats(topic) };
+    });
+    var measured = topics.filter(function (x) { return x.stats.percent != null; });
+    measured.sort(function (a, b) { return a.stats.percent - b.stats.percent; });
+    var weakest = measured.slice(0, 3);
+    var card = el("section", { class: "card card-pad" },
+      el("div", { class: "card-head" },
+        el("div", {}, el("p", { class: "card-kicker", text: "Темы" }), el("div", { class: "card-title", text: "Карта знаний" })),
+        el("span", { class: "card-icon", html: icon("target") })
+      ),
+      el("p", { class: "card-text", text: measured.length ? "Все 30 тем в одной сетке: видно, что закреплено, а что проседает." : "Пройдите первое задание — на карте появятся результаты по темам." })
+    );
+    if (weakest.length) {
+      var list = el("div", { class: "weak-list" });
+      weakest.forEach(function (x) {
+        list.appendChild(el("a", { class: "weak-row", href: "#/lesson/" + x.topic.lessonId },
+          el("span", { class: "weak-percent", text: x.stats.percent + "%" }),
+          el("span", { class: "weak-body" },
+            el("b", { text: x.topic.title }),
+            el("small", { text: x.stats.correct + " из " + x.stats.seen + " ответов" })
+          ),
+          el("span", { class: "weak-arrow", html: icon("arrow-right") })
+        ));
+      });
+      card.appendChild(list);
+    }
+    card.appendChild(el("div", { class: "card-foot" },
+      el("a", { class: "btn btn-secondary btn-block", href: "#/knowledge" }, "Открыть карту знаний")
+    ));
+    return card;
+  }
+
   function render() {
     var state = V.store.get();
     var course = V.store.courseProgress();
@@ -184,6 +218,7 @@
     grid.appendChild(skillsCard());
     grid.appendChild(levelsCard());
     grid.appendChild(weakCard());
+    grid.appendChild(knowledgeCard());
     root.appendChild(grid);
     root.appendChild(lessonsTable());
 

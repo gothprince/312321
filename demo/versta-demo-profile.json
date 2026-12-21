@@ -1,0 +1,944 @@
+{
+  "app": "versta",
+  "version": 1,
+  "exportedAt": "2026-12-11T10:30:28.401Z",
+  "state": {
+    "v": 1,
+    "createdAt": "2026-11-27",
+    "profile": {
+      "name": "Алекс",
+      "level": "a2",
+      "maxLevel": "a2",
+      "onboarded": true,
+      "placement": null
+    },
+    "settings": {
+      "goal": 20,
+      "sound": true,
+      "motion": "system"
+    },
+    "xp": 800,
+    "totals": {
+      "answered": 79,
+      "correct": 78,
+      "resolved": 0
+    },
+    "skills": {
+      "grammar": {
+        "answered": 64,
+        "correct": 63
+      },
+      "vocabulary": {
+        "answered": 5,
+        "correct": 5
+      },
+      "listening": {
+        "answered": 6,
+        "correct": 6
+      },
+      "reading": {
+        "answered": 4,
+        "correct": 4
+      }
+    },
+    "activity": {
+      "2026-11-28": {
+        "answered": 10,
+        "correct": 10,
+        "xp": 100,
+        "lessons": 1,
+        "reviews": 0
+      },
+      "2026-11-30": {
+        "answered": 10,
+        "correct": 10,
+        "xp": 100,
+        "lessons": 1,
+        "reviews": 0
+      },
+      "2026-12-02": {
+        "answered": 10,
+        "correct": 9,
+        "xp": 90,
+        "lessons": 1,
+        "reviews": 0
+      },
+      "2026-12-04": {
+        "answered": 10,
+        "correct": 10,
+        "xp": 100,
+        "lessons": 1,
+        "reviews": 0
+      },
+      "2026-12-06": {
+        "answered": 10,
+        "correct": 10,
+        "xp": 100,
+        "lessons": 1,
+        "reviews": 0
+      },
+      "2026-12-08": {
+        "answered": 4,
+        "correct": 4,
+        "xp": 40,
+        "lessons": 0,
+        "reviews": 0
+      },
+      "2026-12-09": {
+        "answered": 5,
+        "correct": 5,
+        "xp": 20,
+        "lessons": 0,
+        "reviews": 5
+      },
+      "2026-12-10": {
+        "answered": 10,
+        "correct": 10,
+        "xp": 100,
+        "lessons": 1,
+        "reviews": 0
+      },
+      "2026-12-11": {
+        "answered": 10,
+        "correct": 10,
+        "xp": 150,
+        "lessons": 1,
+        "reviews": 0
+      }
+    },
+    "lessons": {
+      "a1-01": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "lastCorrect": 10,
+        "lastTotal": 10,
+        "mastered": true,
+        "theorySeen": true,
+        "completedAt": "2026-11-28",
+        "lastDate": "2026-11-28"
+      },
+      "a1-02": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "lastCorrect": 10,
+        "lastTotal": 10,
+        "mastered": true,
+        "theorySeen": true,
+        "completedAt": "2026-11-30",
+        "lastDate": "2026-11-30"
+      },
+      "a1-03": {
+        "attempts": 1,
+        "best": 90,
+        "last": 90,
+        "lastCorrect": 9,
+        "lastTotal": 10,
+        "mastered": true,
+        "theorySeen": true,
+        "completedAt": "2026-12-02",
+        "lastDate": "2026-12-02"
+      },
+      "a1-04": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "lastCorrect": 10,
+        "lastTotal": 10,
+        "mastered": true,
+        "theorySeen": true,
+        "completedAt": "2026-12-04",
+        "lastDate": "2026-12-04"
+      },
+      "a1-05": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "lastCorrect": 10,
+        "lastTotal": 10,
+        "mastered": true,
+        "theorySeen": true,
+        "completedAt": "2026-12-06",
+        "lastDate": "2026-12-06"
+      },
+      "a1-06": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "lastCorrect": 10,
+        "lastTotal": 10,
+        "mastered": true,
+        "theorySeen": true,
+        "completedAt": "2026-12-10",
+        "lastDate": "2026-12-10"
+      }
+    },
+    "checkpoints": {
+      "a1-check": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "mastered": true,
+        "completedAt": "2026-12-11"
+      }
+    },
+    "readings": {
+      "r1": {
+        "attempts": 1,
+        "best": 100,
+        "last": 100,
+        "mastered": true,
+        "completedAt": "2026-12-08"
+      }
+    },
+    "exercises": {
+      "a1-01-e01": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e02": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e03": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e04": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e05": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e06": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e07": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e08": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e09": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-01-e10": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-28"
+      },
+      "a1-02-e01": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e02": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e03": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e04": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e05": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e06": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e07": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e08": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e09": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-02-e10": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-11-30"
+      },
+      "a1-03-e01": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e02": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e03": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e04": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e05": {
+        "seen": 1,
+        "correct": 0,
+        "everCorrect": false,
+        "last": "2026-12-02"
+      },
+      "a1-03-e06": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e07": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e08": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e09": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-03-e10": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-02"
+      },
+      "a1-04-e01": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e02": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e03": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e04": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e05": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e06": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e07": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e08": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e09": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-04-e10": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-04"
+      },
+      "a1-05-e01": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e02": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e03": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e04": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e05": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e06": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e07": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e08": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e09": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-05-e10": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-06"
+      },
+      "a1-06-e01": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e02": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e03": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e04": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e05": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e06": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e07": {
+        "seen": 2,
+        "correct": 2,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e08": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e09": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "a1-06-e10": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-10"
+      },
+      "r1-q1": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-08"
+      },
+      "r1-q2": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-08"
+      },
+      "r1-q3": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-08"
+      },
+      "r1-q4": {
+        "seen": 1,
+        "correct": 1,
+        "everCorrect": true,
+        "last": "2026-12-08"
+      }
+    },
+    "mistakes": {
+      "a1-03-e05": {
+        "count": 1,
+        "last": "2026-12-02",
+        "given": "I works in an office."
+      }
+    },
+    "srs": {
+      "hello": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "name": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "friend": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "student": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "teacher": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "apple": {
+        "box": 3,
+        "due": "2026-12-18",
+        "seen": 2,
+        "correct": 2,
+        "wrong": 0,
+        "last": "2026-12-09",
+        "lastXpDay": "2026-12-09"
+      },
+      "book": {
+        "box": 3,
+        "due": "2026-12-18",
+        "seen": 2,
+        "correct": 2,
+        "wrong": 0,
+        "last": "2026-12-09",
+        "lastXpDay": "2026-12-09"
+      },
+      "box": {
+        "box": 3,
+        "due": "2026-12-18",
+        "seen": 2,
+        "correct": 2,
+        "wrong": 0,
+        "last": "2026-12-09",
+        "lastXpDay": "2026-12-09"
+      },
+      "child": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "city": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "work": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "live": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "study": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "like": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "morning": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "always": {
+        "box": 3,
+        "due": "2026-12-18",
+        "seen": 2,
+        "correct": 2,
+        "wrong": 0,
+        "last": "2026-12-09",
+        "lastXpDay": "2026-12-09"
+      },
+      "usually": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "never": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "sometimes": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "early": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "kitchen": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "table": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "window": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "under": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "between": {
+        "box": 3,
+        "due": "2026-12-18",
+        "seen": 2,
+        "correct": 2,
+        "wrong": 0,
+        "last": "2026-12-09",
+        "lastXpDay": "2026-12-09"
+      },
+      "swim": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "cook": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "drive": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "speak": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      },
+      "help": {
+        "box": 0,
+        "due": "2026-12-11",
+        "seen": 0,
+        "correct": 0,
+        "wrong": 0,
+        "last": null,
+        "lastXpDay": null
+      }
+    },
+    "achievements": {
+      "first-step": "2026-11-28",
+      "five-lessons": "2026-12-06",
+      "words-25": "2026-12-06",
+      "streak-3": "2026-12-10",
+      "perfect": "2026-11-28",
+      "a1-complete": "2026-12-11"
+    },
+    "history": [
+      {
+        "type": "lesson",
+        "id": "a1-01",
+        "title": "To be: я, ты, он",
+        "percent": 100,
+        "date": "2026-11-28",
+        "xp": 15
+      },
+      {
+        "type": "lesson",
+        "id": "a1-02",
+        "title": "Артикли и множественное число",
+        "percent": 100,
+        "date": "2026-11-30",
+        "xp": 15
+      },
+      {
+        "type": "lesson",
+        "id": "a1-03",
+        "title": "Present Simple: привычки",
+        "percent": 90,
+        "date": "2026-12-02",
+        "xp": 15
+      },
+      {
+        "type": "lesson",
+        "id": "a1-04",
+        "title": "Вопросы и отрицания",
+        "percent": 100,
+        "date": "2026-12-04",
+        "xp": 15
+      },
+      {
+        "type": "lesson",
+        "id": "a1-05",
+        "title": "There is / There are",
+        "percent": 100,
+        "date": "2026-12-06",
+        "xp": 15
+      },
+      {
+        "type": "reading",
+        "id": "r1",
+        "title": "Обычное утро",
+        "percent": 100,
+        "date": "2026-12-08",
+        "xp": 15
+      },
+      {
+        "type": "review",
+        "id": "review",
+        "title": "Повторение слов",
+        "percent": 100,
+        "date": "2026-12-09",
+        "xp": 20
+      },
+      {
+        "type": "lesson",
+        "id": "a1-06",
+        "title": "Can / can't: что я умею",
+        "percent": 100,
+        "date": "2026-12-10",
+        "xp": 15
+      },
+      {
+        "type": "checkpoint",
+        "id": "a1-check",
+        "title": "Проверка: A1",
+        "percent": 100,
+        "date": "2026-12-11",
+        "xp": 25
+      }
+    ],
+    "lastLessonId": "a1-06"
+  }
+}

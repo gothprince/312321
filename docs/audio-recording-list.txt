@@ -1,0 +1,280 @@
+﻿claim
+admit
+deny
+mention
+promise
+unless
+provided
+regret
+warn
+suppose
+whose
+alternatively
+however
+relative
+where
+suggest
+recommend
+avoid
+offer
+manage
+might
+doubt
+certainly
+deduce
+perhaps
+memory
+repeat
+recall
+rule
+practice
+planner
+environment
+journey
+network
+citizen
+meanwhile
+eventually
+previously
+afterwards
+finally
+barely
+hardly
+scarcely
+seldom
+rarely
+otherwise
+possibility
+assumption
+outcome
+coincidence
+emphasis
+highlight
+focus
+crucial
+priority
+arguably
+roughly
+apparently
+presumably
+somewhat
+insist
+demand
+essential
+urgency
+mandate
+omit
+replace
+substitute
+refer
+context
+postpone
+abandon
+conduct
+discover
+expand
+impression
+decision
+risk
+responsibility
+opportunity
+inform
+gratitude
+appreciate
+sincerity
+courtesy
+She said that she was tired.
+He told me he had already finished the report.
+I asked her whether she would come.
+If I won the lottery, I would travel around the world.
+If she had left earlier, she wouldn't have missed the train.
+If I had studied more, I would be ready now.
+The book which I bought is great.
+The person who helped me was a stranger.
+The city where I grew up is small.
+She suggested going to the park.
+I decided to wait for him.
+I stopped smoking last year.
+He must be tired after the trip.
+She might have forgotten the meeting.
+They can't be serious.
+The film had already started when we arrived.
+She had been living in Rome for five years before she moved.
+While he was driving, his phone rang.
+Never have I seen such a beautiful sunset.
+No sooner had he sat down than the phone rang.
+Had she studied more, she would have passed.
+If I had learned to drive, I would drive to work now.
+If he weren't so lazy, he would have finished.
+If they had booked earlier, they would have a room now.
+It was the manager who approved the plan.
+What I really enjoy is travelling.
+All I need is a good night's sleep.
+The results seem to suggest a clear pattern.
+This could be a sign of a bigger problem.
+It's roughly a ten-minute walk.
+The committee insists that every member vote.
+It is vital that the data be checked twice.
+If I were you, I would accept.
+She speaks French, and her brother does too.
+Will he come? — I hope so.
+These shoes are nice, but I want the black ones.
+We need to cut down on expenses.
+The committee called off the meeting.
+She brought up an interesting point.
+She made a strong impression on everyone.
+Don't take what he says seriously.
+It's not rocket science.
+Please be informed that the office is closed.
+Could you send it to me asap?
+We would appreciate a quick reply.
+was
+had finished
+would come
+was
+She said she was tired.
+He said that he had finished the report.
+He told me that he was busy.
+if
+to help
+She asked where he lived.
+had
+had left
+had known
+would accept
+If I had more time, I would learn to play the guitar.
+If he had known, he would have come.
+If I had known, I would have come.
+would buy
+had studied
+If I were you, I wouldn't agree.
+who
+which
+whose
+where
+The girl who works with us is from Kazan.
+The book which I bought is great.
+The friend I met yesterday is here.
+where
+who
+This is the film which I watched yesterday.
+going
+to wait
+answering
+to help
+I stopped smoking last year.
+She suggested going to the park.
+I enjoy reading in the evening.
+to finish
+waiting
+I suggested waiting for him.
+must
+might
+must have left
+can't be
+She might have forgotten the meeting.
+He must be tired after the trip.
+He must be at work by nine.
+have
+might have gone
+He can't be here — he has already left.
+was playing
+had started
+had worked
+had been walking
+She had already finished the work when I called.
+By the time we arrived the film had started.
+He had known the answer all along.
+was sleeping
+had been waiting
+While he was reading, she was cooking dinner.
+have I tasted
+had we arrived
+did she lose
+Had
+Never have I seen such a clever student.
+Hardly had we left when it started to rain.
+Not only did he pass the exam, he got an A.
+Should
+was
+Were I you, I would accept.
+had been
+were
+had saved
+wouldn't have missed
+If I knew her address, I would write to her now.
+If he had come earlier he would be here now.
+If I had money, I would buy it now.
+would be
+were
+If we had booked a table, we would be having dinner now.
+who
+What
+that
+is
+It was the weather that ruined our day.
+What I like is silence.
+It was the bus that she missed.
+was
+was
+All she did was smile.
+seems
+might
+roughly
+Generally
+This seems to be the best solution.
+This might take roughly an hour.
+He is arguably the strongest candidate.
+kind
+apparently
+I'd say the price is somewhat overpriced.
+arrive
+leave
+be
+apologize
+I recommend that she speak to a doctor.
+It is important that everyone be on time.
+She insisted that he take a break.
+were
+be
+I insist that he come on time.
+can
+did
+so
+one
+She works in a bank, and I do too.
+He is tired and I am too.
+Will she help? — I hope so.
+another
+too
+Buy the green apples, not the red ones.
+called off
+come up
+brought
+out
+We put off the meeting until Monday.
+The company conducted a survey.
+She looked after her sister with great care.
+turned down
+They cancelled the meeting.
+We found out a mistake in the report.
+risk
+make
+heavy
+with
+It was a piece of cake.
+She made a strong impression on me.
+He made a mistake in the test.
+for
+on
+He is responsible for the result.
+regret
+send
+appreciate
+inform
+We request that you provide the documents.
+We would appreciate an early reply.
+Do not hesitate to contact us.
+inform
+gratitude
+We regret that we are unable to help.

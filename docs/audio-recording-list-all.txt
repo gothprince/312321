@@ -1,0 +1,566 @@
+﻿hello
+name
+friend
+student
+teacher
+apple
+book
+box
+child
+city
+work
+live
+study
+like
+morning
+always
+usually
+never
+sometimes
+early
+kitchen
+table
+window
+under
+between
+swim
+cook
+drive
+speak
+help
+yesterday
+ago
+buy
+meet
+see
+while
+when
+suddenly
+rain
+sleep
+plan
+decide
+tomorrow
+probably
+promise
+fast
+expensive
+tall
+bad
+interesting
+ever
+already
+yet
+just
+since
+recently
+last
+experience
+abroad
+lose
+if
+unless
+arrive
+hurry
+miss
+must
+should
+allowed
+uniform
+advance
+build
+write
+invent
+use
+grow
+claim
+admit
+deny
+mention
+promise
+unless
+provided
+regret
+warn
+suppose
+whose
+alternatively
+however
+relative
+where
+suggest
+recommend
+avoid
+offer
+manage
+might
+doubt
+certainly
+deduce
+perhaps
+memory
+repeat
+recall
+rule
+practice
+planner
+environment
+journey
+network
+citizen
+meanwhile
+eventually
+previously
+afterwards
+finally
+barely
+hardly
+scarcely
+seldom
+rarely
+otherwise
+possibility
+assumption
+outcome
+coincidence
+emphasis
+highlight
+focus
+crucial
+priority
+arguably
+roughly
+apparently
+presumably
+somewhat
+insist
+demand
+essential
+urgency
+mandate
+omit
+replace
+substitute
+refer
+context
+postpone
+abandon
+conduct
+discover
+expand
+impression
+decision
+risk
+responsibility
+opportunity
+inform
+gratitude
+appreciate
+sincerity
+courtesy
+I am from Russia.
+She is my sister.
+They are at school.
+Are you ready?
+This is an apple.
+These are my books.
+There are two children in the garden.
+I work in an office.
+She studies English at school.
+Water boils at 100 °C.
+Do you speak English?
+She doesn't work on Sundays.
+Where do they live?
+There is a lamp on the table.
+There are two windows in the room.
+The cat is under the chair.
+I can swim.
+She can't drive a car.
+Can you help me?
+I went to the cinema yesterday.
+She bought a new phone last week.
+We didn't see the message.
+I was sleeping when the phone rang.
+They were playing football at five.
+While we were walking, it started to rain.
+We are going to move to Berlin.
+I'll call you tonight.
+Look! It is going to snow.
+This city is bigger than mine.
+London is more expensive than Paris.
+She is the tallest in her family.
+I have just finished the book.
+Have you ever been to London?
+She has already finished her work.
+I have lost my keys, so I can't open the door.
+She went to Rome in 2019.
+We have known each other since school.
+If I find time, I will call you.
+Unless we leave now, we will be late.
+I'll text you when I arrive.
+You must show your passport.
+I have to work on Saturdays.
+You should rest more.
+This bridge was built in 1998.
+English is spoken all over the world.
+The letter was written by Tom.
+She said that she was tired.
+He told me he had already finished the report.
+I asked her whether she would come.
+If I won the lottery, I would travel around the world.
+If she had left earlier, she wouldn't have missed the train.
+If I had studied more, I would be ready now.
+The book which I bought is great.
+The person who helped me was a stranger.
+The city where I grew up is small.
+She suggested going to the park.
+I decided to wait for him.
+I stopped smoking last year.
+He must be tired after the trip.
+She might have forgotten the meeting.
+They can't be serious.
+The film had already started when we arrived.
+She had been living in Rome for five years before she moved.
+While he was driving, his phone rang.
+Never have I seen such a beautiful sunset.
+No sooner had he sat down than the phone rang.
+Had she studied more, she would have passed.
+If I had learned to drive, I would drive to work now.
+If he weren't so lazy, he would have finished.
+If they had booked earlier, they would have a room now.
+It was the manager who approved the plan.
+What I really enjoy is travelling.
+All I need is a good night's sleep.
+The results seem to suggest a clear pattern.
+This could be a sign of a bigger problem.
+It's roughly a ten-minute walk.
+The committee insists that every member vote.
+It is vital that the data be checked twice.
+If I were you, I would accept.
+She speaks French, and her brother does too.
+Will he come? — I hope so.
+These shoes are nice, but I want the black ones.
+We need to cut down on expenses.
+The committee called off the meeting.
+She brought up an interesting point.
+She made a strong impression on everyone.
+Don't take what he says seriously.
+It's not rocket science.
+Please be informed that the office is closed.
+Could you send it to me asap?
+We would appreciate a quick reply.
+She is at home.
+These are my keys.
+I get up at seven.
+Do you live near here?
+The keys are in the drawer.
+Can you repeat that, please?
+We met them at the station.
+I was waiting for the bus.
+I'm going to call her tonight.
+This is the best coffee in town.
+I've already seen this film.
+She has just sent the email.
+I'll text you when I arrive.
+You have to book a table in advance.
+The tickets are sold online.
+am
+is
+are
+is
+I am a teacher.
+She is not from London.
+You are my friend.
+He is my brother.
+She is at home.
+Are
+an
+boxes
+cities
+children
+These are my books.
+This is an apple.
+These are my friends.
+I see two children.
+These are my keys.
+an
+drinks
+live
+watches
+studies
+I work in an office.
+She lives in Moscow.
+He plays football on Sundays.
+She goes to school every day.
+I get up at seven.
+boils
+Do
+does
+does
+Do
+Do you speak English?
+He does not work on Saturday.
+What do you do on weekends?
+Does she like music?
+Do you live near here?
+Do
+is
+are
+is
+on
+There are two cups on the table.
+There is no window in the room.
+There is a lamp between the windows.
+There is a cat under the table.
+The keys are in the drawer.
+are
+can
+can't
+Can
+cook
+I can't play the guitar.
+Can you open the window?
+My sister can speak three languages.
+She can speak English.
+Can you repeat that, please?
+Can
+went
+bought
+visited
+didn't see
+I was at home yesterday.
+They didn't come to the meeting.
+Did you finish your homework?
+She went to the shop.
+We met them at the station.
+did
+was cooking
+were playing
+was reading
+were walking
+I was sleeping when the phone rang.
+We were walking in the park all evening.
+He was working when she arrived.
+They were watching TV.
+I was waiting for the bus.
+were
+are going to
+will
+is going to start
+will
+I am going to learn Spanish.
+I promise I won't be late.
+They are going to move to Berlin.
+We are going to travel in June.
+I'm going to call her tonight.
+is going to
+more interesting
+best
+faster
+worst
+This city is bigger than mine.
+She is the tallest in her family.
+London is more expensive than Paris.
+He is taller than me.
+This is the best coffee in town.
+hotter
+have
+has
+eaten
+yet
+I have just finished the book.
+Have you ever been to London?
+They have lived here for five years.
+She has visited Rome.
+I've already seen this film.
+since
+have lost
+went
+have known
+finished
+I have lived here since 2020.
+We saw this film last year.
+Have you ever worked abroad?
+I saw him yesterday.
+She has just sent the email.
+did
+rains
+get
+will miss
+Unless
+If I find time, I will call you.
+We will go for a walk if it doesn't rain.
+If you need help, ask me.
+If it rains, we will cancel the trip.
+I'll text you when I arrive.
+will be
+mustn't
+have to
+should
+have to
+You don't have to come tomorrow.
+You should rest more.
+You must show your passport at the airport.
+He should study more.
+You have to book a table in advance.
+mustn't
+was built
+is spoken
+were sent
+was written
+This book is read in many countries.
+The house was built last year.
+The room is cleaned every morning.
+The letter was written by Tom.
+The tickets are sold online.
+is visited
+was
+had finished
+would come
+was
+She said she was tired.
+He said that he had finished the report.
+He told me that he was busy.
+if
+to help
+She asked where he lived.
+had
+had left
+had known
+would accept
+If I had more time, I would learn to play the guitar.
+If he had known, he would have come.
+If I had known, I would have come.
+would buy
+had studied
+If I were you, I wouldn't agree.
+who
+which
+whose
+where
+The girl who works with us is from Kazan.
+The book which I bought is great.
+The friend I met yesterday is here.
+where
+who
+This is the film which I watched yesterday.
+going
+to wait
+answering
+to help
+I stopped smoking last year.
+She suggested going to the park.
+I enjoy reading in the evening.
+to finish
+waiting
+I suggested waiting for him.
+must
+might
+must have left
+can't be
+She might have forgotten the meeting.
+He must be tired after the trip.
+He must be at work by nine.
+have
+might have gone
+He can't be here — he has already left.
+was playing
+had started
+had worked
+had been walking
+She had already finished the work when I called.
+By the time we arrived the film had started.
+He had known the answer all along.
+was sleeping
+had been waiting
+While he was reading, she was cooking dinner.
+have I tasted
+had we arrived
+did she lose
+Had
+Never have I seen such a clever student.
+Hardly had we left when it started to rain.
+Not only did he pass the exam, he got an A.
+Should
+was
+Were I you, I would accept.
+had been
+were
+had saved
+wouldn't have missed
+If I knew her address, I would write to her now.
+If he had come earlier he would be here now.
+If I had money, I would buy it now.
+would be
+were
+If we had booked a table, we would be having dinner now.
+who
+What
+that
+is
+It was the weather that ruined our day.
+What I like is silence.
+It was the bus that she missed.
+was
+was
+All she did was smile.
+seems
+might
+roughly
+Generally
+This seems to be the best solution.
+This might take roughly an hour.
+He is arguably the strongest candidate.
+kind
+apparently
+I'd say the price is somewhat overpriced.
+arrive
+leave
+be
+apologize
+I recommend that she speak to a doctor.
+It is important that everyone be on time.
+She insisted that he take a break.
+were
+be
+I insist that he come on time.
+can
+did
+so
+one
+She works in a bank, and I do too.
+He is tired and I am too.
+Will she help? — I hope so.
+another
+too
+Buy the green apples, not the red ones.
+called off
+come up
+brought
+out
+We put off the meeting until Monday.
+The company conducted a survey.
+She looked after her sister with great care.
+turned down
+They cancelled the meeting.
+We found out a mistake in the report.
+risk
+make
+heavy
+with
+It was a piece of cake.
+She made a strong impression on me.
+He made a mistake in the test.
+for
+on
+He is responsible for the result.
+regret
+send
+appreciate
+inform
+We request that you provide the documents.
+We would appreciate an early reply.
+Do not hesitate to contact us.
+inform
+gratitude
+We regret that we are unable to help.

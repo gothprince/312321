@@ -61,6 +61,66 @@
       id: "pl-12", level: "b1", topic: "Present Perfect и Past Simple",
       prompt: "I ___ my keys, so I can't open the door.", options: ["lost", "have lost", "lose", "am losing"], answer: "have lost",
       explain: "Результат важен сейчас: have lost."
+    },
+    {
+      id: "pl-13", level: "b2", topic: "Косвенная речь",
+      prompt: "She said she ___ tired.", options: ["is", "was", "has been", "will be"], answer: "was",
+      explain: "Вводящий глагол в прошедшем → сдвиг времени, is → was."
+    },
+    {
+      id: "pl-14", level: "b2", topic: "Условные предложения",
+      prompt: "If I ___ more time, I would learn French.", options: ["have", "had", "would have", "will have"], answer: "had",
+      explain: "Second conditional: if + Past Simple."
+    },
+    {
+      id: "pl-15", level: "b2", topic: "Герундий и инфинитив",
+      prompt: "She suggested ___ to the park.", options: ["go", "going", "to go", "went"], answer: "going",
+      explain: "Suggest + -ing."
+    },
+    {
+      id: "pl-16", level: "b2", topic: "Модальные догадки",
+      prompt: "He looks exhausted. He ___ be tired.", options: ["must", "might", "can't", "has to"], answer: "must",
+      explain: "Почти уверен → must."
+    },
+    {
+      id: "pl-17", level: "c1", topic: "Нарративные времена",
+      prompt: "By the time we arrived, the concert ___.", options: ["started", "starts", "had started", "was starting"], answer: "had started",
+      explain: "До другого события — Past Perfect."
+    },
+    {
+      id: "pl-18", level: "c1", topic: "Инверсия",
+      prompt: "Never ___ such a beautiful sunset.", options: ["I have seen", "have I seen", "I saw", "did I see"], answer: "have I seen",
+      explain: "Never + have + подлежащее."
+    },
+    {
+      id: "pl-19", level: "c1", topic: "Смешанные условия",
+      prompt: "If I ___ more careful, I wouldn't have made that mistake.", options: ["was", "had been", "were", "am"], answer: "had been",
+      explain: "Прошлое условие — had + V3."
+    },
+    {
+      id: "pl-20", level: "c1", topic: "Cleft-конструкции",
+      prompt: "It was my brother ___ broke the vase.", options: ["which", "who", "what", "whose"], answer: "who",
+      explain: "Человек — who."
+    },
+    {
+      id: "pl-21", level: "c2", topic: "Сослагательное наклонение",
+      prompt: "I suggest that she ___ earlier.", options: ["arrives", "arrive", "arrived", "has arrived"], answer: "arrive",
+      explain: "После suggest — базовая форма."
+    },
+    {
+      id: "pl-22", level: "c2", topic: "Эллипсис",
+      prompt: "She speaks French, and her brother ___ too.", options: ["does", "do", "speaks", "is"], answer: "does",
+      explain: "Does too вместо повтора speaks French."
+    },
+    {
+      id: "pl-23", level: "c2", topic: "Устойчивые сочетания",
+      prompt: "We need to ___ a decision soon.", options: ["do", "make", "take", "give"], answer: "make",
+      explain: "Make a decision — устойчивое сочетание."
+    },
+    {
+      id: "pl-24", level: "c2", topic: "Формальный регистр",
+      prompt: "Мы просим вас сообщить заранее. — Please ___ us in advance.", options: ["say", "tell", "inform", "let know"], answer: "inform",
+      explain: "Inform — формальный синоним «сообщить»."
     }
   ];
 

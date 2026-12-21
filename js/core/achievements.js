@@ -53,9 +53,9 @@
     },
     {
       id: "all-lessons", title: "Весь маршрут", icon: "medal", tier: "Маршрут",
-      desc: "Завершите все 15 уроков A1–B1.",
-      target: 15, value: masteredLessons,
-      progress: function (v) { return v + " из 15 уроков"; }
+      desc: "Завершите все 30 уроков: классы 2–5 и 11+.",
+      target: 30, value: masteredLessons,
+      progress: function (v) { return v + " из 30 уроков"; }
     },
     {
       id: "words-25", title: "Словарный запас", icon: "book", tier: "Слова",
@@ -122,6 +122,24 @@
       desc: "Пройдите проверку уровня B1.",
       target: 1, value: function () { return V.store.checkpointPassed("b1") ? 1 : 0; },
       progress: function (v) { return v ? "B1 пройден" : "Открывается после A1 и A2"; }
+    },
+    {
+      id: "b2-complete", title: "Финиш B2", icon: "medal", tier: "Уровни",
+      desc: "Пройдите проверку уровня B2.",
+      target: 1, value: function () { return V.store.checkpointPassed("b2") ? 1 : 0; },
+      progress: function (v) { return v ? "B2 пройден" : "Открывается после B1"; }
+    },
+    {
+      id: "c1-complete", title: "Финиш C1", icon: "medal", tier: "Уровни",
+      desc: "Пройдите проверку уровня C1.",
+      target: 1, value: function () { return V.store.checkpointPassed("c1") ? 1 : 0; },
+      progress: function (v) { return v ? "C1 пройден" : "Открывается после B2"; }
+    },
+    {
+      id: "c2-complete", title: "Финиш C2", icon: "medal", tier: "Уровни",
+      desc: "Пройдите проверку уровня C2.",
+      target: 1, value: function () { return V.store.checkpointPassed("c2") ? 1 : 0; },
+      progress: function (v) { return v ? "C2 пройден" : "Открывается после C1"; }
     }
   ];
 

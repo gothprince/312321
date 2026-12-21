@@ -95,12 +95,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-01-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "She goed to the shop.", answer: "She went to the shop.",
         explain: "Go — неправильный глагол. Прошедшая форма — went.",
         audioText: "She went to the shop."
       },
       {
-        id: "a2-01-e09", type: "listen", skill: "listening", check: true,
+        id: "a2-01-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a2-01-e09", audioText: "We met them at the station.",
         options: ["We met them at the station.", "We meet them at the station.", "We met him at the station.", "They met us at the station."],
@@ -109,11 +110,30 @@ VERSTA_ADD_LESSONS([
         audioText: "We met them at the station."
       },
       {
-        id: "a2-01-e10", type: "gap", skill: "grammar", check: true,
-        prompt: "Where ___ you go last night?", answer: "did",
-        explain: "Вопрос в Past Simple: Where did you go…? После did — go.",
-        audioText: "Where did you go last night?"
+        id: "a2-01-e10",
+        type: "choice",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "Ты спрашиваешь друга о завершённой поездке, которая состоялась вчера. Выбери правильный вопрос.",
+        options: ["Where did you go yesterday?", "Where have you gone yesterday?", "Where do you go yesterday?", "Where were you go yesterday?"],
+        answer: "Where did you go yesterday?",
+        hint: "Yesterday указывает на завершённое прошлое. Вопрос строится через did.",
+        explain: "Past Simple используется с завершённым временем в прошлом. После did основной глагол используется в базовой форме."
+      },
+      {
+        id: "a2-01-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Вчера они купили новый телефон и встретили друзей.",
+        answer: "They bought a new phone and met their friends yesterday.",
+        accept: ["They bought a new phone and met some friends yesterday."],
+        hint: "Yesterday указывает на завершённое прошлое. Buy → bought, meet → met.",
+        explain: "Past Simple используется для завершённых действий в прошлом. Bought и met — неправильные формы глаголов buy и meet."
       }
+    
     ]
   },
   {
@@ -212,12 +232,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a2-02-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "They was watching TV.", answer: "They were watching TV.",
         explain: "They → were, а не was.",
         audioText: "They were watching TV."
       },
       {
-        id: "a2-02-e09", type: "listen", skill: "listening", check: true,
+        id: "a2-02-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a2-02-e09", audioText: "I was waiting for the bus.",
         options: ["I was waiting for the bus.", "I waited for the bus.", "I am waiting for the bus.", "I was waiting for the train."],
@@ -226,11 +247,30 @@ VERSTA_ADD_LESSONS([
         audioText: "I was waiting for the bus."
       },
       {
-        id: "a2-02-e10", type: "choice", skill: "grammar", check: true,
-        prompt: "What ___ you doing at noon?", options: ["was", "were", "are", "did"], answer: "were",
-        explain: "You → were. What were you doing…?",
-        audioText: "What were you doing at noon?"
+        id: "a2-02-e10",
+        type: "choice",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "The phone rang while I ___ dinner. Выбери форму, которая показывает, что действие уже происходило.",
+        options: ["was cooking", "cooked", "have cooked", "am cooking"],
+        answer: "was cooking",
+        hint: "Одно действие уже продолжалось, когда произошло другое.",
+        explain: "Past Continuous описывает действие в процессе в определённый момент прошлого. Past Simple используется для события, которое его прервало."
+      },
+      {
+        id: "a2-02-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Когда я вошёл в комнату, мои родители смотрели телевизор.",
+        answer: "When I entered the room, my parents were watching TV.",
+        accept: ["When I came into the room, my parents were watching TV."],
+        hint: "Действие уже происходило в момент другого события: was/were + V-ing.",
+        explain: "Past Continuous описывает действие, которое уже продолжалось в прошлом, когда произошло другое событие. Entered — Past Simple, were watching — Past Continuous."
       }
+    
     ]
   }
 ]);

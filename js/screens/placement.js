@@ -7,14 +7,16 @@
   var icon = U.icon;
 
   function recommend(results) {
-    var counts = { a1: 0, a2: 0, b1: 0 };
+    var counts = { a1: 0, a2: 0, b1: 0, b2: 0, c1: 0, c2: 0 };
     results.forEach(function (r) {
       var q = V.course.placement.filter(function (x) { return x.id === r.exerciseId; })[0];
       if (q && r.ok) counts[q.level] += 1;
     });
+    var order = ["a1", "a2", "b1", "b2", "c1", "c2"];
     var level = "a1";
-    if (counts.a2 >= 3 && counts.a1 >= 3) level = "a2";
-    if (counts.b1 >= 3 && counts.a2 >= 3) level = "b1";
+    order.forEach(function (id) {
+      if (counts[id] >= 2) level = id;
+    });
     return { level: level, counts: counts, score: Math.round(results.filter(function (r) { return r.ok; }).length / results.length * 100) };
   }
 
@@ -26,7 +28,7 @@
     root.appendChild(V.ui.pageHeader({
       kicker: "Диагностика",
       title: "Проверка уровня",
-      sub: "12 вопросов по грамматике и лексике A1–B1. Без подсказок и без влияния на статистику. Это ориентир, а не экзамен.",
+      sub: "18 вопросов по грамматике и лексике за 2–11 классы. Без подсказок и без влияния на статистику. Это ориентир, а не экзамен.",
       actions: el("a", { class: "btn btn-secondary", href: "#/" }, "На главную")
     }));
 
@@ -44,7 +46,7 @@
       el("div", {},
         el("h2", { text: "Как проходит тест" }),
         el("ul", { class: "placement-list" },
-          el("li", { text: "12 вопросов: по четыре на A1, A2 и B1." }),
+          el("li", { text: "18 вопросов: по три на каждый уровень от A1 до C2." }),
           el("li", { text: "Ответы не показываются сразу — чтобы не подсказывать следующие." }),
           el("li", { text: "Результат — рекомендация уровня, а не оценка." }),
           el("li", { text: "Тест не начисляет опыт и не меняет статистику." })
@@ -111,6 +113,7 @@
         onFinish: function (finished) {
           var rec = recommend(finished.results);
           V.store.savePlacement({ level: rec.level, score: rec.score });
+          if (V.mastery) V.mastery.setPrior(rec.level, rec.score);
           V.achievements.sync();
           V.app.show(renderResult(finished, rec), "Результат теста");
         }
@@ -132,10 +135,10 @@
       V.ui.ring(rec.score, rec.score + "%", "ответов", { size: 132, label: "Результат теста" }),
       el("div", { class: "result-hero-text" },
         el("p", { class: "page-kicker", text: "Проверка уровня" }),
-        el("h1", { text: "Рекомендуем " + level.code + " · " + level.title }),
+        el("h1", { text: "Рекомендуем " + (V.course.levelLabel(level) ? "классы " + V.course.levelLabel(level) : "") + " · " + level.title }),
         el("p", { class: "result-sub", text: "Вы ответили верно на " + (session.results.length - wrong.length) + " из " + session.results.length + ". Это ориентир по грамматике и лексике, а не полная оценка языка." }),
         el("div", { class: "result-badges" },
-          V.ui.badge(level.cefr, "primary"),
+          V.ui.badge(level.grade ? "Классы " + level.grade : level.cefr, "primary"),
           V.ui.badge("Можно изменить уровень", "outline")
         )
       )
@@ -147,12 +150,17 @@
       )
     );
     V.course.levels.forEach(function (l) {
+      var asked = session.results.filter(function (r) {
+        var q = V.course.placement.filter(function (x) { return x.id === r.exerciseId; })[0];
+        return q && q.level === l.id;
+      }).length;
       var got = rec.counts[l.id] || 0;
+      var total = asked || 0;
       breakdown.appendChild(el("div", { class: "placement-level-row" },
         el("span", { class: "level-stat-code", text: l.code }),
         el("span", { class: "placement-level-body" },
-          el("span", { class: "level-stat-head" }, el("b", { text: l.title }), el("small", { text: got + " из 4" })),
-          V.ui.progress(Math.round(got / 4 * 100), { size: "sm", label: l.code })
+          el("span", { class: "level-stat-head" }, el("b", { text: l.title }), el("small", { text: got + " из " + total })),
+          V.ui.progress(total ? Math.round(got / total * 100) : 0, { size: "sm", label: l.code })
         )
       ));
     });
@@ -176,7 +184,7 @@
           V.achievements.sync();
           location.hash = "#/course/" + rec.level;
         }
-      }, "Начать на " + level.code, el("span", { html: icon("arrow-right") })),
+      }, "Начать на классы " + V.course.levelLabel(level), el("span", { html: icon("arrow-right") })),
       el("a", { class: "btn btn-secondary", href: "#/" }, "Оставить текущий уровень"),
       el("button", {
         type: "button", class: "btn btn-ghost",

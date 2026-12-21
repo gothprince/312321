@@ -12,6 +12,18 @@ VERSTA_ADD_LESSONS([
         text: "В русском мы говорим «Я студент» без глагола. В английском между подлежащим и описанием нужен глагол-связка to be: I am a student. Без него предложение неполное."
       },
       {
+        title: "Сначала местоимения",
+        text: "Местоимения — это слова, которыми мы заменяем имена: вместо «Аня» — she, вместо «я» — I. Выучите их таблицу:",
+        formula: "I — я · you — ты/вы · he — он · she — она · it — оно/это · we — мы · they — они",
+        bullets: [
+          "I — пишется с большой буквы всегда: I am Anna.",
+          "You — это и «ты», и «вы» (одна форма).",
+          "He — он (о человеке/мальчике), she — она (о человеке/девочке).",
+          "It — оно, для предметов, животных и природы: It is cold.",
+          "They — они: для людей и предметов."
+        ]
+      },
+      {
         title: "Как устроено",
         text: "Форма to be зависит от местоимения. Запомните три группы:",
         formula: "I am · you / we / they are · he / she / it is",
@@ -43,8 +55,22 @@ VERSTA_ADD_LESSONS([
       { wrong: "He are my brother.", right: "He is my brother.", why: "He — единственное число, поэтому is." },
       { wrong: "She not is from London.", right: "She is not from London.", why: "not ставится после is, а не перед ним." }
     ],
-    vocab: ["hello", "name", "friend", "student", "teacher"],
+    vocab: ["hello", "name", "friend", "student", "teacher", "i", "you", "he", "she", "it", "we", "they"],
     exercises: [
+      {
+        id: "a1-01-e00", type: "choice", skill: "vocabulary",
+        prompt: "Как сказать «я» по-английски?", options: ["I", "you", "he"], answer: "I",
+        hint: "Смотрите на таблицу местоимений: I — я.",
+        explain: "I — «я». Всегда пишется с большой буквы.",
+        audioText: "I"
+      },
+      {
+        id: "a1-01-e00b", type: "choice", skill: "vocabulary",
+        prompt: "Как сказать «она» по-английски?", options: ["he", "she", "it"], answer: "she",
+        hint: "She — про девочку или женщину.",
+        explain: "She — «она». He — «он», it — «оно».",
+        audioText: "she"
+      },
       {
         id: "a1-01-e01", type: "choice", skill: "grammar",
         prompt: "I ___ from Russia.", options: ["am", "is", "are", "be"], answer: "am",
@@ -97,12 +123,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a1-01-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "He are my brother.", answer: "He is my brother.",
         explain: "He — единственное число, поэтому is. Are используется с you, we, they.",
         audioText: "He is my brother."
       },
       {
-        id: "a1-01-e09", type: "listen", skill: "listening", check: true,
+        id: "a1-01-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a1-01-e09", audioText: "She is at home.",
         options: ["She is at home.", "She is at school.", "He is at home.", "They are at home."],
@@ -111,11 +138,30 @@ VERSTA_ADD_LESSONS([
         audioText: "She is at home."
       },
       {
-        id: "a1-01-e10", type: "choice", skill: "grammar", check: true,
-        prompt: "___ they your parents?", options: ["Are", "Is", "Am", "Be"], answer: "Are",
-        explain: "They → are. В вопросе are выходит перед подлежащим: Are they…?",
-        audioText: "Are they your parents?"
+        id: "a1-01-e10",
+        type: "choice",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "Ты хочешь спросить у Сэма, являются ли эти люди его родителями. Какой вопрос составлен правильно?",
+        options: ["Are these your parents?", "Is these your parents?", "Do these your parents?", "Are these your parent?"],
+        answer: "Are these your parents?",
+        hint: "These — множественное число. В вопросе to be ставится перед подлежащим.",
+        explain: "Are these your parents? — правильный вопрос с to be. Are согласуется с множественным числом."
+      },
+      {
+        id: "a1-01-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Мои родители дома, а я в школе.",
+        answer: "My parents are at home, and I am at school.",
+        accept: ["My parents are at home, but I am at school."],
+        hint: "My parents — they, поэтому are. I — am.",
+        explain: "To be согласуется с подлежащим: my parents → are, I → am."
       }
+    
     ]
   },
   {
@@ -214,12 +260,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a1-02-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "I see two childs.", answer: "I see two children.",
         explain: "Child — исключение: множественное число children, а не childs.",
         audioText: "I see two children."
       },
       {
-        id: "a1-02-e09", type: "listen", skill: "listening", check: true,
+        id: "a1-02-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a1-02-e09", audioText: "These are my keys.",
         options: ["These are my keys.", "This is my key.", "Those are my keys.", "They are my keys."],
@@ -228,11 +275,30 @@ VERSTA_ADD_LESSONS([
         audioText: "These are my keys."
       },
       {
-        id: "a1-02-e10", type: "choice", skill: "grammar", check: true,
-        prompt: "There is ___ orange on the table.", options: ["a", "an", "the", "—"], answer: "an",
-        explain: "Orange начинается с гласного звука, поэтому an orange.",
-        audioText: "There is an orange on the table."
+        id: "a1-02-e10",
+        type: "choice",
+        skill: "grammar",
+        check: true,
+        assesses: ["meaning"],
+        prompt: "Ты впервые упоминаешь яблоко, а затем говоришь о нём снова. I can see ___ apple. ___ apple is green.",
+        options: ["an / the", "a / the", "the / an", "an / an"],
+        answer: "an / the",
+        hint: "Первое упоминание предмета и повторное упоминание требуют разных артиклей.",
+        explain: "An используется при первом упоминании одного предмета, начинающегося с гласного звука. The используется, когда говорящий и слушающий уже знают, о каком предмете идёт речь."
+      },
+      {
+        id: "a1-02-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Я вижу одну собаку и трёх кошек.",
+        answer: "I can see a dog and three cats.",
+        accept: ["I see a dog and three cats."],
+        hint: "Перед одним новым предметом нужен a. После three существительное ставится во множественное число.",
+        explain: "A dog — один предмет с неопределённым артиклем. Three cats — множественное число с окончанием -s."
       }
+    
     ]
   },
   {
@@ -332,12 +398,13 @@ VERSTA_ADD_LESSONS([
       },
       {
         id: "a1-03-e08", type: "fix", skill: "grammar", check: true,
+        assesses: ["form"],
         prompt: "She go to school every day.", answer: "She goes to school every day.",
         explain: "She + go → goes. После -o добавляется -es.",
         audioText: "She goes to school every day."
       },
       {
-        id: "a1-03-e09", type: "listen", skill: "listening", check: true,
+        id: "a1-03-e09", type: "listen", skill: "listening", check: false,
         prompt: "Что вы услышали?",
         audio: "listen.a1-03-e09", audioText: "I get up at seven.",
         options: ["I get up at seven.", "I get up at eleven.", "I got up at seven.", "I am getting up at seven."],
@@ -346,11 +413,30 @@ VERSTA_ADD_LESSONS([
         audioText: "I get up at seven."
       },
       {
-        id: "a1-03-e10", type: "gap", skill: "grammar", check: true,
-        prompt: "Water ___ at 100 degrees.", answer: "boils",
-        explain: "Факт природы: water + boil + s → boils. Степени без артикля: at 100 degrees.",
-        audioText: "Water boils at 100 degrees."
+      id: "a1-03-e10",
+      type: "choice",
+      skill: "grammar",
+      check: true,
+      assesses: ["meaning"],
+      prompt: "Какое предложение описывает привычку, а не действие в момент речи?",
+      options: ["I get up at seven every day.", "I am getting up now.", "I got up at seven yesterday.", "I will get up at seven tomorrow."],
+      answer: "I get up at seven every day.",
+      hint: "Привычка повторяется: every day.",
+      explain: "Present Simple описывает регулярные действия и привычки. Every day — маркер привычки."
+      },
+      {
+        id: "a1-03-e11",
+        type: "translate",
+        skill: "grammar",
+        check: true,
+        assesses: ["use"],
+        prompt: "Мой брат обычно ходит в школу пешком.",
+        answer: "My brother usually walks to school.",
+        accept: ["My brother normally walks to school."],
+        hint: "My brother — he. Регулярные действия выражаются Present Simple.",
+        explain: "Present Simple используется для привычек. После подлежащего в третьем лице единственного числа к глаголу добавляется -s."
       }
+    
     ]
   }
 ]);

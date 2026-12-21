@@ -16,7 +16,7 @@
           el("span", { class: "onb-done-mark", html: icon("flag") }),
           el("p", { class: "page-kicker", text: "Профиль готов" }),
           el("h1", { text: "Ваш маршрут уже настроен" }),
-          el("p", { class: "muted", text: "Уровень " + (V.course.levelById(state.profile.level) || {}).code + ", цель — " + state.settings.goal + " упражнений в день. Продолжайте с главной панели." }),
+          el("p", { class: "muted", text: "Классы " + (V.course.levelLabel(V.course.levelById(state.profile.level)) || "") + ", цель — " + state.settings.goal + " упражнений в день. Продолжайте с главной панели." }),
           el("div", { class: "inline", style: { marginTop: "20px" } },
             el("a", { class: "btn btn-primary", href: "#/" }, "На главную"),
             el("a", { class: "btn btn-secondary", href: "#/settings" }, "Настройки")
@@ -34,7 +34,7 @@
       el("h1", { class: "onb-title", text: "Дойдите до цели маленькими шагами" }),
       el("p", { class: "onb-lead", text: "Короткие уроки, объяснение каждой ошибки и повторение слов в нужный день. Без регистрации: прогресс остаётся в этом браузере." }),
       el("ul", { class: "onb-points" },
-        el("li", {}, el("span", { class: "onb-point-icon", html: icon("map") }), el("span", {}, el("b", { text: "Понятный маршрут" }), el("small", { text: "A1 → A2 → B1, от простого к сложному" }))),
+        el("li", {}, el("span", { class: "onb-point-icon", html: icon("map") }), el("span", {}, el("b", { text: "Понятный маршрут" }), el("small", { text: "A1 → A2 → B1 → B2 → C1 → C2, от простого к сложному" }))),
         el("li", {}, el("span", { class: "onb-point-icon", html: icon("lightbulb") }), el("span", {}, el("b", { text: "Разбор, а не только балл" }), el("small", { text: "После ответа видно правило и причину ошибки" }))),
         el("li", {}, el("span", { class: "onb-point-icon", html: icon("repeat") }), el("span", {}, el("b", { text: "Память работает" }), el("small", { text: "Слова возвращаются по интервалам" })))
       ),
@@ -42,7 +42,7 @@
         el("span", { class: "onb-route-line" }),
         V.course.levels.map(function (level) {
           var current = !form.placement && form.level === level.id;
-          return el("span", { class: "onb-route-stop" + (current ? " is-current" : "") }, level.code);
+          return el("span", { class: "onb-route-stop" + (current ? " is-current" : "") }, V.course.levelLabel(level));
         })
       )
     );
@@ -101,8 +101,8 @@
 
     function stepTwo() {
       var box = el("div", {},
-        el("h2", { text: "С какого уровня начать?" }),
-        el("p", { class: "muted", text: "Можно выбрать самостоятельно или пройти короткий тест. Уровень потом меняется в настройках." }),
+        el("h2", { text: "С какого класса начать?" }),
+        el("p", { class: "muted", text: "Выберите класс или пройдите короткий тест. Потом всё можно поменять в настройках." }),
         el("div", { class: "level-choice", role: "group", "aria-label": "Выбор уровня" })
       );
       V.course.levels.forEach(function (level) {
@@ -112,10 +112,10 @@
           "aria-pressed": active ? "true" : "false",
           onclick: function () { form.level = level.id; form.placement = false; draw(); }
         },
-          el("span", { class: "level-choice-code", text: level.code }),
+          el("span", { class: "level-choice-code", text: V.course.levelLabel(level) }),
           el("span", { class: "level-choice-body" },
-            el("b", { text: level.title }),
-            el("small", { text: level.cefr }),
+            el("b", { text: V.course.levelGroupLabel(level) + " · " + level.title }),
+            el("small", { text: level.grade ? "Классы " + level.grade : level.cefr }),
             el("span", { class: "level-choice-desc", text: level.desc })
           ),
           active ? el("span", { class: "level-choice-check", html: icon("check") }) : null
@@ -174,7 +174,7 @@
       var level = V.course.levelById(form.level);
       box.appendChild(el("div", { class: "onb-summary" },
         el("div", { class: "inline" },
-          V.ui.badge(form.placement ? "Уровень по тесту" : (level ? level.code + " · " + level.title : "A1"), "primary", "map"),
+          V.ui.badge(form.placement ? "Уровень по тесту" : (level ? "Классы " + V.course.levelLabel(level) + " · " + level.title : "A1"), "primary", "map"),
           V.ui.badge(form.goal + " упражнений в день", "neutral", "target")
         ),
         el("p", { class: "small muted", text: form.placement ? "Сначала 12 вопросов без подсказок. После теста покажем ориентир и откроем подходящий уровень." : "Первый урок уже открыт. Дальше уроки открываются по мере прохождения." })

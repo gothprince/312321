@@ -13,7 +13,10 @@
   }
 
   function stepHref(step) {
-    if (!step) return "#/course";
+    if (!step) {
+      var totalDue = V.store.dueCount() + V.store.grammarDueCount();
+      return totalDue ? "#/review" : "#/course";
+    }
     if (step.kind === "lesson") return "#/lesson/" + step.lesson.id;
     if (step.kind === "checkpoint") return "#/checkpoint/" + step.module.id;
     if (step.kind === "review") return "#/review";
@@ -21,7 +24,10 @@
   }
 
   function stepTitle(step) {
-    if (!step) return "Карта курса";
+    if (!step) {
+      var totalDue = V.store.dueCount() + V.store.grammarDueCount();
+      return totalDue ? "Повторить сегодня" : "Карта курса";
+    }
     if (step.kind === "lesson") return step.lesson.title;
     if (step.kind === "checkpoint") return step.module.title;
     if (step.kind === "review") return "Повторение слов";
@@ -40,13 +46,16 @@
   }
 
   function stepCta(step) {
-    if (!step) return "К карте курса";
+    if (!step) {
+      var totalDue = V.store.dueCount() + V.store.grammarDueCount();
+      return totalDue ? "Повторить сегодня" : "К карте курса";
+    }
     if (step.kind === "lesson") {
       var st = V.store.lessonState(step.lesson.id);
-      return st && st.attempts ? "Продолжить урок" : "Начать урок";
+      return st && st.attempts ? "Продолжить занятие" : "Начать занятие";
     }
     if (step.kind === "checkpoint") return "Пройти проверку";
-    if (step.kind === "review") return "К повторению";
+    if (step.kind === "review") return "Пора повторить";
     return "Настроить";
   }
 
@@ -54,13 +63,35 @@
     if (type === "checkpoint") return "flag";
     if (type === "reading") return "read";
     if (type === "review") return "repeat";
+    if (type === "practice") return "shuffle";
     return "check";
+  }
+
+  function topicForLesson(lessonId) {
+    var topics = V.course.topics || [];
+    for (var i = 0; i < topics.length; i++) {
+      if (topics[i].lessonId === lessonId) return topics[i];
+    }
+    return null;
+  }
+
+  function wordOfDay() {
+    var all = V.course.vocabulary || [];
+    if (!all.length) return null;
+    var levelId = V.store && V.store.currentLevel ? V.store.currentLevel() : "";
+    var list = all.filter(function (w) { return !levelId || w.level === levelId; });
+    if (!list.length) list = all;
+    var key = U.todayKey();
+    var h = 0;
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 100000;
+    return list[h % list.length];
   }
 
   function historyHref(h) {
     if (h.type === "lesson") return "#/lesson/" + h.id;
     if (h.type === "checkpoint") return "#/checkpoint/" + h.id;
     if (h.type === "reading") return "#/reading/" + h.id;
+    if (h.type === "practice") return "#/practice";
     return "#/review";
   }
 
@@ -72,8 +103,6 @@
     var lp = V.store.levelProgress(level.id);
     var goal = V.store.goalProgress();
     var streak = V.store.streak();
-    var due = V.store.dueCount();
-    var newWords = V.store.newWordsCount();
     var weak = V.store.weakLessons(3);
     var history = state.history.slice(-4).reverse();
     var ach = V.achievements.list();
@@ -97,32 +126,25 @@
         el("p", { class: "dash-date", text: U.todayLabel() }),
         el("h1", { text: greeting(state.profile.name) }),
         el("p", { class: "page-sub", text: headSub })
-      ),
-      el("div", { class: "dash-head-actions" },
-        el("a", { class: "btn btn-secondary", href: "#/course" }, "Карта курса", el("span", { html: icon("arrow-right") }))
       )
     ));
 
     var hero = el("section", { class: "dash-hero card" });
     var heroMain = el("div", { class: "dash-hero-main" },
       el("div", { class: "hero-tags" },
-        V.ui.badge(level.code + " · " + level.title, "primary", "map"),
-        V.ui.badge(level.cefr, "outline"),
+        V.ui.badge(V.course.levelLabel(level) + (level.gradeGroup === "c1-c2" ? " · C1–C2 · " + level.title : " · " + level.title), "primary", "map"),
+        V.ui.badge(level.grade ? "Классы " + level.grade : level.cefr, "outline"),
         state.profile.placement ? V.ui.badge("Тест уровня пройден", "neutral", "target") : null
       ),
       el("p", { class: "page-kicker", text: step.kind === "review" ? "Поддержка" : "Следующий шаг" }),
       el("h2", { class: "hero-title", text: stepTitle(step) }),
       el("p", { class: "hero-sub", text: stepSub(step) }),
-      el("div", { class: "hero-actions" },
-        el("a", { class: "btn btn-primary btn-lg", href: stepHref(step) }, stepCta(step), el("span", { html: icon("arrow-right") })),
-        step.kind === "lesson" ? el("a", { class: "btn btn-ghost", href: "#/course" }, "Все уроки") : null
-      ),
       el("div", { class: "hero-progress" },
         el("div", { class: "hero-progress-top" },
-          el("span", { text: "Уровень " + level.code }),
+          el("span", { text: "Уровень " + V.course.levelLabel(level) }),
           el("span", { class: "muted", text: lp.done + " из " + lp.total + " уроков" })
         ),
-        V.ui.progress(lp.percent, { label: "Прогресс уровня " + level.code })
+        V.ui.progress(lp.percent, { label: "Прогресс уровня " + V.course.levelLabel(level) })
       )
     );
     var heroGoal = el("div", { class: "dash-hero-goal" },
@@ -136,6 +158,69 @@
     hero.appendChild(heroGoal);
     root.appendChild(hero);
 
+    var plan = V.planner ? V.planner.buildPlan() : null;
+    var planActionable = plan ? plan.items.filter(function (it) { return it.kind !== "lesson"; }) : [];
+    if (plan && plan.items.length) {
+      var retentionItem = null;
+      planActionable.forEach(function (it) { if (it.kind === "retention" && !retentionItem) retentionItem = it; });
+      var lessonItem = null;
+      plan.items.forEach(function (it) { if (it.kind === "lesson" && !lessonItem) lessonItem = it; });
+      var planBtn;
+      if (planActionable.length) {
+        planBtn = el("button", {
+          type: "button", class: "btn btn-primary btn-lg",
+          onclick: function () {
+            if (retentionItem) V.screens.practice.startRetention(retentionItem.nodeId);
+            else V.screens.practice.startPlan(plan);
+          }
+        }, retentionItem ? "Пройти проверку темы" : "Начать по плану", el("span", { html: icon("arrow-right") }));
+      } else if (lessonItem) {
+        planBtn = el("a", { class: "btn btn-primary btn-lg", href: "#/lesson/" + lessonItem.lessonId }, "Начать урок", el("span", { html: icon("arrow-right") }));
+      }
+
+      var planCard = el("section", { class: "card card-pad plan-card" },
+        el("div", { class: "card-head" },
+          el("div", {},
+            el("p", { class: "card-kicker", text: "План на сегодня" }),
+            el("div", { class: "card-title", text: plan.items.length + " " + U.plural(plan.items.length, "блок", "блока", "блоков") + " · " + plan.minutes + " мин" })
+          ),
+          el("span", { class: "card-icon", html: icon("target") })
+        ),
+        el("p", { class: "card-text", text: plan.why }),
+        el("ul", { class: "plan-list" },
+          plan.items.map(function (it) {
+            var label = it.title || it.kind;
+            var text = it.count > 1 && it.kind !== "lesson" ? it.count + " · " + label : label;
+            return el("li", { class: "plan-row" },
+              el("span", { class: "plan-dot" }),
+              el("span", { class: "plan-text" },
+                it.kind === "lesson"
+                  ? el("a", { href: "#/lesson/" + it.lessonId, text: text })
+                  : el("span", { text: text })
+              ),
+              el("span", { class: "plan-reason", text: it.reason || "" })
+            );
+          })
+        ),
+        planBtn ? el("div", { class: "card-foot" }, planBtn) : null
+      );
+      root.appendChild(planCard);
+    } else if (plan) {
+      root.appendChild(el("section", { class: "card card-pad plan-card" },
+        el("div", { class: "card-head" },
+          el("div", {},
+            el("p", { class: "card-kicker", text: "План на сегодня" }),
+            el("div", { class: "card-title", text: "На сегодня всё" })
+          ),
+          el("span", { class: "card-icon", html: icon("check") })
+        ),
+        el("p", { class: "card-text", text: "План выполнен. Можно отдохнуть или открыть «Учиться»." }),
+        el("div", { class: "card-foot" },
+          el("a", { class: "btn btn-secondary btn-block", href: "#/course" }, "Перейти к урокам")
+        )
+      ));
+    }
+
     var stats = el("div", { class: "dash-stats" },
       V.ui.statTile("Дней подряд", streak.current, "Лучшая серия: " + streak.best, "spark"),
       V.ui.statTile("Уроков пройдено", course.done, "Из " + course.total + " в курсе", "check"),
@@ -145,22 +230,72 @@
     root.appendChild(stats);
 
     var grid = el("div", { class: "dash-grid" });
+    var moreCards = el("div", { class: "dash-grid" });
 
-    // review
-    var reviewCard = el("section", { class: "card card-pad dash-card" },
-      el("div", { class: "card-head" },
-        el("div", {},
-          el("p", { class: "card-kicker", text: "Повторение" }),
-          el("div", { class: "card-title", text: due ? due + " " + U.plural(due, "слово", "слова", "слов") + " " + U.plural(due, "ждёт", "ждут", "ждут") : "На сегодня всё" })
+    // word of the day
+    var wod = wordOfDay();
+    if (wod) {
+      var inSrs = !!V.store.get().srs[wod.id];
+      var wodCard = el("section", { class: "card card-pad dash-card word-day" },
+        el("div", { class: "card-head" },
+          el("div", {},
+            el("p", { class: "card-kicker", text: "Слово дня" }),
+            el("div", { class: "word-day-word", lang: "en", text: wod.word })
+          ),
+          V.ui.audioButton("word." + wod.id, wod.word, { ariaLabel: "Прослушать " + wod.word })
         ),
-        el("span", { class: "card-icon", html: icon("repeat") })
-      ),
-      el("p", { class: "card-text", text: due ? "Эти слова пора вернуть в память. Сессия займёт несколько минут." : newWords ? "Новых слов в словаре: " + newWords + ". Можно добавить их в повторение." : "Слова появятся после первого урока." }),
-      el("div", { class: "card-foot" },
-        el("a", { class: "btn " + (due ? "btn-primary" : "btn-secondary") + " btn-block", href: "#/review" }, due ? "Повторить слова" : "Открыть повторение")
-      )
-    );
-    grid.appendChild(reviewCard);
+        el("p", { class: "word-day-ipa" },
+          el("span", { class: "ipa", text: wod.transcription }),
+          wod.ru ? el("span", { class: "ipa-ru", text: " [" + wod.ru + "]", lang: "ru" }) : null
+        ),
+        el("p", { class: "word-day-translation", text: wod.translation }),
+        el("p", { class: "word-day-example", lang: "en", text: wod.example }),
+        el("p", { class: "word-day-example-ru", text: wod.exampleRu }),
+        el("div", { class: "card-foot" },
+          inSrs
+            ? el("a", { class: "btn btn-secondary btn-block", href: "#/review" }, "Повторить слово")
+            : el("button", {
+                type: "button", class: "btn btn-secondary btn-block",
+                onclick: function () {
+                  var added = V.store.addWords([wod.id]);
+                  V.ui.toast(added ? "Слово добавлено в очередь на изучение." : "Слово уже в очереди или в повторении.", added ? "success" : "info");
+                  V.app.renderNow();
+                }
+              }, "В очередь")
+        )
+      );
+      grid.appendChild(wodCard);
+    }
+
+    // recommended topic
+    var recTopic = null;
+    var recByWeak = false;
+    if (weak.length) {
+      recTopic = topicForLesson(weak[0].lesson.id);
+      recByWeak = true;
+    }
+    if (!recTopic && step && step.kind === "lesson") {
+      recTopic = topicForLesson(step.lesson.id);
+    }
+    if (recTopic) {
+      var recLevel = V.course.levelById(recTopic.level);
+      var recHref = "#/lesson/" + recTopic.lessonId;
+      var recCard = el("section", { class: "card card-pad dash-card rec-card" },
+        el("div", { class: "card-head" },
+          el("div", {},
+            el("p", { class: "card-kicker", text: "Рекомендуем пройти" }),
+            el("div", { class: "card-title", text: recTopic.title })
+          ),
+          el("span", { class: "card-icon", html: icon("target") })
+        ),
+        el("p", { class: "card-text", text: recByWeak ? "Эта тема недавно вызвала сложность. Стоит повторить." : recTopic.desc }),
+        el("div", { class: "card-foot" },
+          el("span", { class: "muted small", text: (recLevel ? "Классы " + V.course.levelLabel(recLevel) : "") + " · " + recTopic.desc.replace(/^(.{52}).*$/, "$1…") }),
+            el("a", { class: "btn btn-secondary btn-block", href: recHref }, recByWeak ? "Повторить тему" : "Открыть тему")
+        )
+      );
+      moreCards.appendChild(recCard);
+    }
 
     // weak
     var weakCard = el("section", { class: "card card-pad dash-card" },
@@ -192,7 +327,7 @@
         el("a", { class: "btn btn-secondary btn-block", href: "#/stats" }, "Подробная статистика")
       ));
     }
-    grid.appendChild(weakCard);
+    moreCards.appendChild(weakCard);
 
     // recent
     var recentCard = el("section", { class: "card card-pad dash-card" },
@@ -223,7 +358,7 @@
         el("a", { class: "btn btn-secondary btn-block", href: "#/course" }, "Выбрать первый урок")
       ));
     }
-    grid.appendChild(recentCard);
+    moreCards.appendChild(recentCard);
 
     // achievements
     var achCard = el("section", { class: "card card-pad dash-card" },
@@ -250,9 +385,18 @@
     achCard.appendChild(el("div", { class: "card-foot" },
       el("a", { class: "btn btn-secondary btn-block", href: "#/achievements" }, "Все достижения")
     ));
-    grid.appendChild(achCard);
+    moreCards.appendChild(achCard);
 
     root.appendChild(grid);
+
+    var moreWrap = el("details", { class: "dash-more" },
+      el("summary", { class: "dash-more-summary" },
+        el("span", { text: "Подробнее" }),
+        el("span", { class: "dash-more-icon", html: icon("chevron-down") })
+      ),
+      moreCards
+    );
+    if (moreCards.children.length) root.appendChild(moreWrap);
 
     return root;
   }
